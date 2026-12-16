@@ -7550,6 +7550,18 @@ python3 -m http.server 8090
 .math-view .math-events { margin-top:12px; }
 @media(max-width:360px) { .math-grid { grid-template-columns:1fr; } }
 
+.ir {--trace:#a9e9ff;color:#dbe4fc;font-variant-numeric:tabular-nums}
+.ir [hidden] {display:none}
+.ir-reading,.ir-time {display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-transform:uppercase;letter-spacing:.09em}
+.ir-reading {padding:3px 0 12px;font-size:11px}
+.ir-reading [data-score] {color:var(--trace);font-size:22px;font-weight:450;letter-spacing:0}
+.ir-plot {display:block;width:100%;max-height:150px;overflow:visible}
+.ir-plot path {fill:none;stroke:var(--trace);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ir-plot .ir-grid {stroke:#cfddff29;stroke-width:1}
+.ir-plot circle {fill:var(--trace)}
+.ir-time {margin:3px 0 14px;color:#c4cce2;font-size:9.5px}
+#lab-interval {max-width:590px;margin:auto}
+
 </style>
 <script>
 /* Live reference-relative multivariate heuristic, not a clinical model.
@@ -7900,7 +7912,7 @@ python3 -m http.server 8090
     const open=container.querySelector('details')?.open??false;
     container.replaceChildren();container.classList.add('math-view');
     container.append(el('h3',s.viewTitle||'Live mathematical state'));
-    container.append(el('p',`${s.modelVersion||'Multivariate model'} · ${s.weights?.coveredNominal??0} of 100 original weight points supported by this fixed profile. Available terms are normalized once when the reference is formed.`,'math-note'));
+    container.append(el('p',`${s.weights?.coveredNominal??0} of 100 original weight points supported by this fixed profile. Available terms are normalized once when the reference is formed.`,'math-note'));
     if(s.phase==='ready')container.append(el('p',`Current weighted sum ${fmt(s.baseScore,1)} × ${fmt(s.modifierMultiplier,3)} = ${fmt(s.rawScore,1)} after the 0–100 bound. Displayed index ${fmt(s.value,1)} uses the trailing five-second median.`,'math-equation'));
     if(s.reference?.resetNeeded?.length)container.append(el('p','New inputs are available: '+s.reference.resetNeeded.map(k=>names[k]||k).join(', ')+'. Build a new reference to include them.','math-notice'));
     const current=s.phase==='ready',grid=el('div',undefined,'math-grid');
@@ -7950,6 +7962,332 @@ python3 -m http.server 8090
   root.TelemetryAnalysisView=Object.freeze({render});
 })(globalThis);
 
+/* Robust pulse and EEG projection with a fixed personal baseline. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./multivariate-engine.js'));
+  else root.IntervalArousal = factory(root.TelemetryMultivariate);
+})(globalThis, function (original) {
+  'use strict';
+  if (original?.modelVersion !== 'multivariate-1') throw Error('Missing sensor analysis module');
+  const modelVersion = 'interval-iai-2';
+  const keys = ['heart_rate_bpm','pulse_rmssd_ms','pulse_sdnn_ms','eeg_beta_alpha'];
+  const direction = [1,-1,-1,1], floors = [3,5,5,.15];
+  const maxGap = 2000;
+  const sorted = xs => xs.slice().sort((a,b) => a-b);
+  const median = a => (a[(a.length-1)>>1]+a[a.length>>1])/2;
+  const positive = x => Math.max(0,x);
+
+  function fit(rows) {
+    return rows[0].x.map((_,j) => {
+      const center = median(sorted(rows.map(row => row.x[j])));
+      const deviations = sorted(rows.map(row => Math.abs(row.x[j]-center)));
+      return {key:keys[j], center, scale:Math.max(floors[j],1.4826*median(deviations)),
+        quiet:deviations[Math.ceil(.9*rows.length)-1]};
+    });
+  }
+  function project(x,anchor) {
+    const signed = anchor.map(({center,scale,quiet},j) => {
+      const d = direction[j]*(x[j]-center);
+      return Math.sign(d)*Math.min(1,positive(Math.abs(d)-quiet)/(4*scale));
+    });
+    const [rate,rmssd,sdnn,eeg=null] = signed;
+    const optical = (rate+(rmssd+sdnn)/2)/2;
+    const response = eeg===null ? positive(optical) :
+      (positive((optical+eeg)/2)+positive(Math.min(optical,eeg)))/2;
+    return {signed,optical,eeg,response:100*response};
+  }
+  function create({now=Date.now,synthetic=false}={}) {
+    const source=synthetic?'synthetic':'device-reported';
+    const legacy=original.create({now,synthetic});
+    let train,anchors,current,until,last,receipt,eegReceipt,reason,sampleAt;
+    function interrupt() {
+      current=null;sampleAt=null;until=-Infinity;train=[];
+    }
+    function reset() {
+      legacy.reset();interrupt();anchors=null;reason='';
+      last=receipt=eegReceipt=-Infinity;
+    }
+    reset();
+    function hold(message,t=now()) {
+      reason=message;interrupt();
+      if(t>last && legacy.ingest({source,received_at:t,motion:1,quality:{}})) last=t;
+      else if(!anchors) legacy.reset();
+      return false;
+    }
+    function ingest(frame) {
+      const stamp=now(),t=frame?.received_at;
+      if(frame?.type!=='features'||frame.source!==source||!Number.isFinite(t)||t<=last)return false;
+      if(t>stamp+100||t<stamp-5000)return hold('Waiting for current data',stamp);
+      const q=frame.quality||{};
+      const fresh=k=>q[k]?.valid===true && Number.isFinite(q[k].received_at) &&
+        q[k].received_at<=Math.min(t,stamp)+100 && q[k].received_at>=stamp-5000 &&
+        typeof q[k].source==='string' && !!q[k].source.trim() && q[k].source.length<=200 &&
+        (synthetic || q[k].source_kind==='device-reported');
+      const [hr,pulse,sd,eeg]=keys.map(k=>q[k]);
+      if((!synthetic&&!fresh('motion'))||!Number.isFinite(frame.motion)||frame.motion<0||frame.motion>.05)
+        return hold('Keep still · checking motion',t);
+      if(!keys.slice(0,3).every(fresh))
+        return hold('Waiting for two agreeing optical channels · 32 s of quiet data',t);
+      const optical=/^muse:(athena|classic|unknown):optical-channel-\d+$/.exec(pulse.source);
+      if((!synthetic&&(!optical||hr.source!==pulse.source+':pulse-rate'||sd.source!==pulse.source||
+          pulse.corroboration!=='optical-channel agreement'))||
+          hr.received_at!==pulse.received_at||sd.received_at!==pulse.received_at||
+          pulse.received_at<=receipt||!Number.isFinite(frame.heart_rate_bpm)||
+          frame.heart_rate_bpm<25||frame.heart_rate_bpm>240||
+          ![frame.pulse_rmssd_ms,frame.pulse_sdnn_ms].every(v=>Number.isFinite(v)&&v>=0&&v<=500))
+        return hold('Optical support missing or repeated',t);
+      const eegOK=fresh(keys[3]) && (synthetic||(eeg.source.startsWith('muse:'+optical[1]+':eeg:') &&
+        /^[0-3](,[0-3]){1,3}$/.test(eeg.source.split(':')[3]) && eeg.source.split(':').length===4 &&
+        new Set(eeg.source.split(':')[3].split(',')).size===eeg.source.split(':')[3].split(',').length)) &&
+        eeg.received_at>eegReceipt && Number.isFinite(frame.eeg_beta_alpha) &&
+        frame.eeg_beta_alpha>=.000001 && frame.eeg_beta_alpha<=1000;
+      const f={...frame,resp_rate_brpm:null,eeg_beta_alpha:eegOK?frame.eeg_beta_alpha:null};
+      if(!legacy.ingest(f))return false;
+      last=t;
+      const snap=legacy.snapshot(stamp), ref=snap.reference;
+      if(!ref.ready) anchors=null;
+      if(snap.phase!=='ready' && snap.phase!=='calibrating') {
+        interrupt();reason='Signal held · check fit and stay still';return true;
+      }
+      if(snap.research.received_at!==t)return true;
+      receipt=pulse.received_at;
+      const hasEEG=ref.channels.includes(keys[3]);
+      if(hasEEG)eegReceipt=eeg.received_at;
+      const x=keys.slice(0,hasEEG?4:3).map(k=>f[k]);
+      if(!anchors && train[0]?.t!==ref.start)interrupt();
+      const contiguous=current!==null && Math.max(stamp,t)<=until && t-sampleAt<=maxGap;
+      until=Math.min(t,receipt,synthetic?t:q.motion.received_at,hasEEG?eegReceipt:t)+5000;
+      sampleAt=t;reason='';
+      if(!anchors){
+        train.push({t,x});current=null;
+        if(!ref.ready)return true;
+        if(train.length!==ref.count||train[0].t!==ref.start||t!==ref.end)
+          throw Error('Calibration observations differ from the frozen reference');
+        const mid=(ref.start+ref.end)/2;
+        anchors=[train,train.filter(r=>r.t<mid),train.filter(r=>r.t>=mid)].map(fit);
+        train=[];
+        return true;
+      }
+      current={views:anchors.map(a=>project(x,a)),contiguous};
+      return true;
+    }
+    function snapshot(stamp=now()) {
+      const v1=legacy.snapshot(stamp),r=v1.reference;
+      const live=stamp<=until && v1.phase==='ready' && sampleAt===v1.research.received_at;
+      const estimate=live && current ? structuredClone(current) : null;
+      const phase=live ? (estimate?.contiguous?'ready':'warming') :
+        (v1.phase==='ready'||(v1.phase==='calibrating'&&stamp>until)?'held':v1.phase);
+      const {ready,progress,seconds,requiredSeconds,requiredSamples,channels,resetNeeded,start,end,count}=r;
+      return {modelVersion,source,phase,sampleAt,until,reason,
+        reference:{ready,progress,seconds,requiredSeconds,requiredSamples,channels,resetNeeded,start,end,count,
+          anchors:anchors?structuredClone(anchors):null},
+        estimate};
+    }
+    return Object.freeze({ingest,snapshot,reset,hold});
+  }
+  return Object.freeze({modelVersion,create});
+});
+
+(function(root, factory) {
+  if(typeof module==='object' && module.exports)
+    module.exports=factory(require('./arousal-index.js'),require('./multivariate-engine.js'));
+  else root.TelemetryResponse=factory(root.IntervalArousal,root.TelemetryMultivariate);
+})(globalThis, function(V2,V1){
+  'use strict';
+  if(V2.modelVersion!=='interval-iai-2'||V1.modelVersion!=='multivariate-1')throw Error('Unexpected Telemetry engines');
+  const version='telemetry-support-1';
+  const num=Number.isFinite, P='pulse_rmssd_ms', S='pulse_sdnn_ms', H='heart_rate_bpm', E='eeg_beta_alpha';
+  const median=xs=>{const v=xs.slice().sort((a,b)=>a-b);return (v[(v.length-1)>>1]+v[v.length>>1])/2};
+
+  // For every superlevel set, require the current connected run to span
+  // time on ALL clocks. Compute the integral by summing nested shells.
+  function integrate(rows){
+    const end=rows.at(-1);
+    if(!end||rows.length<2)return null;
+    const floors=end.levels.slice(), sums=floors.map(()=>0);
+    let prior=0;
+    for(let k=rows.length-2;k>=0;k--){
+      const row=rows[k];
+      const duration=Math.min(4000,...end.clocks.map((t,i)=>t-row.clocks[i]));
+      for(let j=0;j<sums.length;j++){
+        floors[j]=Math.min(floors[j],row.levels[j]);
+        sums[j]+=floors[j]*(duration-prior)/4000;
+      }
+      prior=duration;
+      if(duration===4000)break;
+    }
+    const values=sums.map(x=>Math.min(100,x));
+    return {values,low:Math.min(...values),high:Math.max(...values),span:prior};
+  }
+  function museFrame(f,synthetic){
+    if(synthetic)return f;
+    const q=f.quality||{},p=q[P],s=q[S],h=q[H];
+    if(q.motion?.source!=='muse:accelerometer-vector-rms')return null;
+    const match=/^muse:(classic|athena|unknown):optical-channel-([0-9]|1[0-5])$/.exec(p?.source);
+    if(!match||p.source!==s?.source||p.corroboration!=='optical-channel agreement'||
+       s.corroboration!=='optical-channel agreement'||s.received_at!==p.received_at||
+       p.source_kind!=='device-reported'||s.source_kind!=='device-reported'||
+       !p.valid||!s.valid||p.channel!==+match[2]||s.channel!==p.channel||
+       p.protocol!==match[1]||s.protocol!==p.protocol||!num(p.pulse_rate_bpm)||
+       s.pulse_rate_bpm!==p.pulse_rate_bpm)return null;
+    if(h?.source===p.source+':pulse-rate'){
+      if(f[H]!==p.pulse_rate_bpm)return null;
+      return f;
+    }
+    if(h?.source!=='hume:device-reported-heart-rate'||h.source_kind!=='device-reported'||
+       h.valid!==true||!num(f[H])||f[H]<25||f[H]>240||!num(h.received_at)||
+       h.received_at>f.received_at+100||f.received_at-h.received_at>5000||
+       Math.abs(f[H]-p.pulse_rate_bpm)>Math.max(8,.15*f[H]))return null;
+    return {...f,[H]:p.pulse_rate_bpm,quality:{...q,[H]:{...p,source:p.source+':pulse-rate'}}};
+  }
+  // Local clock for freshness and frame time. Also preserve unshifted,
+  // server-side receipts when the relay has translated clocks.
+  function clocks(f,withEEG,synthetic){
+    const q=f.quality, pulse=q[P], motion=synthetic?f:q.motion;
+    const picked=[f,pulse,motion,...(withEEG?[q[E]]:[])];
+    let times=picked.map(v=>v?.received_at);
+    if(!times.every(num))return null;
+    const origins=picked.map(v=>v?.origin_received_at);
+    if(origins.some(x=>x!=null)){
+      if(!origins.every(num))return null;
+      const offset=origins[0]-times[0];
+      if(origins.some((t,i)=>Math.abs(t-times[i]-offset)>1)||
+         q[S]?.origin_received_at!==origins[1]||q[H]?.origin_received_at!==origins[1])return null;
+      times=times.concat(origins);
+    }
+    return times;
+  }
+  function create({now=Date.now,synthetic=false,demo=false}={}){
+    let v2,internalNow,seed,selected,rows,previous,result,history,error,token;
+    function reset(preview=false){
+      v2=V2.create({synthetic,now:()=>internalNow??now()});
+      seed=preview&&synthetic;selected=seed;previous=result=null;
+      rows=[];history=[];error='';token=null;
+    }
+    reset(demo);
+    function clearRun(why){
+      rows=[];result=null;history=[];error=why;
+    }
+    function breakStream(){
+      const active=selected;reset(false);selected=active;
+    }
+    function ingest(input){
+      const t=input?.received_at;
+      if(!num(t)||input.source!==(synthetic?'synthetic':'device-reported'))return;
+      const q=input.quality||{};
+      if(!selected&&!synthetic&&q.motion?.source==='muse:accelerometer-vector-rms'&&
+         /^muse:.*:optical-channel-/.test(q[P]?.source||''))selected=true;
+      if(seed){
+        // Fixed synthetic prelude, derived from the first observation time.
+        // Replay uses the same generator. No prelude on personal sessions.
+        seed=false;
+        try{
+          for(let i=122;i>=1;i--){
+            internalNow=t-i*1000;
+            ingest(V1.demoFrame(internalNow,0));
+          }
+        }finally{internalNow=null}
+      }
+      const f=museFrame(input,synthetic);
+      if(!f){
+        if(selected)v2.hold('Waiting for two agreeing Muse optical channels',t);
+        clearRun('Needs two agreeing Muse optical channels');previous=null;
+        return;
+      }
+      const ok=v2.ingest(f),s=v2.snapshot();
+      if(!ok||!s.estimate){
+        clearRun(s.reason||'');previous=null;token=null;return;
+      }
+      if(s.sampleAt!==t)return; // ignored fast frame
+      const stamp=clocks(f,s.reference.channels.includes(E),synthetic);
+      const key=s.reference.start+'|'+s.reference.channels.join();
+      if(key!==token){clearRun('');previous=null;token=key}
+      if(!stamp){clearRun('Inconsistent receipt times');previous=null;return}
+      const gaps=previous&&previous.length===stamp.length?stamp.map((x,i)=>x-previous[i]):null;
+      if(!gaps||gaps.some(x=>x>2000||x<=0)||!s.estimate.contiguous){
+        clearRun(gaps?.some(x=>x<=0||x>2000)?'Signal timing interrupted. Rebuilding the four-second window.':'');
+        if(gaps?.some(x=>x<=0))return; // keep the high-water mark
+      }
+      previous=stamp;
+      rows.push({clocks:stamp,levels:s.estimate.views.map(v=>v.response)});
+      while(rows.length>1&&rows[1].clocks[0]<=t-4000)rows.shift();
+      result=integrate(rows);
+      if(result&&s.phase==="ready"){
+        error='';
+        history.push({timestamp:t,value:result.low});
+        history=history.filter(row=>row.timestamp>=t-70000).slice(-145);
+      }
+    }
+    function snapshot(at=now()){
+      const s=v2.snapshot(at), supported=s.phase==='ready'?result:null;
+      return {selected,reference:s.reference,phase:s.phase,reason:error||s.reason,
+        supported:supported?.low??null,high:supported?.high??null,span:supported?.span??null,
+        sampleAt:s.sampleAt};
+    }
+    function display(original,at=now(),info=snapshot(at)){
+      if(!info.selected)return original;
+      const value=info.supported, ready=num(value), ref=info.reference;
+      const phase=ready?'ready':info.phase==='ready'?'held':info.phase;
+      const series=ready?history.map(p=>({...p})):[];
+      let sustainedSeconds=0;
+      for(let i=series.length-1;i>=0 && series[i].value>=68;i--)
+        sustainedSeconds=(series.at(-1).timestamp-series[i].timestamp)/1000;
+      const recent=series.filter(p=>at-p.timestamp<=10000),prior=series.filter(p=>at-p.timestamp>=50000&&at-p.timestamp<=70000);
+      const delta=recent.length>=3&&prior.length>=3?median(recent.map(p=>p.value))-median(prior.map(p=>p.value)):null;
+      return {modelVersion:version,source:original.source,track:'optical',sustainedSeconds,
+        phase,value,label:'Sustained change',history:series,reference:ref,
+        reason:info.reason||(phase==='warming'?'Collecting a second observation':phase==='stale'||phase==='held'?'Waiting for fresh, aligned signals':
+          !ready?'Waiting for Muse optical data':''),
+        coverage:ref.channels.includes(E)?'Pulse + EEG':'Pulse only',
+        trend:{delta,direction:delta===null?'unavailable':delta>2?'rising':delta< -2?'falling':'steady'}};
+    }
+    return Object.freeze({ingest,snapshot,display,reset,breakStream});
+  }
+  return Object.freeze({create,version});
+});
+
+(function(){
+  'use strict';
+  function mount(el,live){
+    el.innerHTML=`
+      ${live?'<div class="ir-reading"><span data-source></span><span><strong data-score>—</strong> / 100</span></div>':''}
+      <div data-trace hidden>
+        <svg class="ir-plot" viewBox="0 0 300 80" role="img" aria-label="Response over the last 60 seconds">
+          <path class="ir-grid" d="M2 4H298M2 40H298M2 76H298"/>
+          <path data-plot/>
+          <circle r="2.7"/>
+        </svg>
+        <div class="ir-time"><span>60 s ago</span><span>${live?'Now':'Cursor'}</span></div>
+      </div>`;
+  }
+  function render(el,a){
+    const score=el.querySelector('[data-score]');
+    const ready=Number.isFinite(a.value);
+    if(score){
+      const device=a.track==='optical'?a.coverage:a.reference?.channels?.length===1?'Heart rate':'Live signals';
+      el.querySelector('[data-source]').textContent=a.source==='synthetic'?'Demo':ready?device:
+        a.phase==='calibrating'?'Calibrating':a.phase==='held'?'Signal paused':'Waiting for signals';
+      score.textContent=ready?a.value.toFixed(1):'—';
+    }
+    const points=a.history||[], end=points.at(-1)?.timestamp;
+    const trace=el.querySelector('[data-trace]');
+    trace.hidden=!ready||points.length<2;
+    if(trace.hidden)return;
+    let prior=-Infinity,d='',x,y;
+    for(const p of points){
+      if(p.timestamp<end-60000||!Number.isFinite(p.value))continue;
+      x=(298-(end-p.timestamp)*296/60000).toFixed(2);
+      y=(76-p.value*.72).toFixed(2);
+      d+=(p.timestamp-prior>(a.track==='optical'?2000:5000)?'M':'L')+x+' '+y;
+      prior=p.timestamp;
+    }
+    el.querySelector('[data-plot]').setAttribute('d',d);
+    const dot=el.querySelector('circle');
+    dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+  }
+  window.IntervalView=Object.freeze({mount,render});
+})();
+
 </script>
 <style>
   #multivariate-replay { margin:24px 0; padding:clamp(20px,3vw,36px); border:1px solid var(--line); border-radius:24px; background:linear-gradient(135deg,rgba(184,183,255,.11),rgba(137,216,228,.055)); }
@@ -7968,11 +8306,11 @@ python3 -m http.server 8090
   @media(max-width:450px) { #multivariate-replay .multi-row { grid-template-columns:1fr 1fr 45px; gap:8px; } }
 </style>
 <section id="multivariate-replay" aria-labelledby="multi-heading">
-  <div class="multi-head"><div><div class="eyebrow">The same engine as the live visual</div><h2 id="multi-heading">Integrated shift model</h2><p id="multi-status" class="small">Following this recording's cursor.</p></div><div><div class="multi-number" id="multi-value">—</div><span id="multi-label" class="small">Building a reference</span></div></div>
-  <p class="small">The original multivariate structure: directional features, covariance distance, temporal-pattern modifiers, and causal surprise events. The fixed profile shows exactly which inputs are available. The three-signal directional score below remains a separate comparison model.</p>
-  <div class="multi-actions"><button id="multi-open" class="secondary">Open a live analysis session</button><button id="multi-recording" class="ghost" hidden>Follow the recording again</button></div>
+  <div class="multi-head"><div><h2 id="multi-heading">Autonomic response</h2><p id="multi-status" class="small">Following the recording.</p></div><div><div class="multi-number" id="multi-value">—</div><span id="multi-label" class="small">Building a baseline</span></div></div>
+  <div class="multi-actions"><button id="multi-open" class="secondary">Open session</button><button id="multi-recording" class="ghost" hidden>Follow the recording again</button></div>
   <input type="file" id="multi-file" accept=".json,application/json" hidden />
   <label id="multi-cursor-label" hidden>Inspect exported session <input id="multi-cursor" type="range" min="0" max="0" value="0" step="1" /></label>
+  <div class="ir" id="lab-interval" hidden></div>
   <div id="multi-bars" class="multi-bars"></div>
   <div id="multi-analysis"></div>
 </section>
@@ -7982,6 +8320,9 @@ python3 -m http.server 8090
   const $=id=>document.getElementById(id), T=window.Telemetry, M=window.TelemetryMultivariate;
   const panel=$('multivariate-replay'); $('signal-index').before(panel);
   let engine=null, clock=0, lastIndex=-1, dataset=null, external=null, snapshot=null, pending=false;
+  const box=$('lab-interval');
+  IntervalView.mount(box,false);
+  let response=null,breaks=new Set();
   function frameFromSample(s, synthetic) {
     const map={heart_rate_bpm:'heart_rate_bpm',pulse_rmssd_ms:'rmssd_ms',resp_rate_brpm:'resp_rate_brpm',eeg_beta_alpha:'eeg_beta_alpha',pulse_sdnn_ms:'pulse_sdnn_ms'};
     const f={type:'features',received_at:s.timestamp,source:synthetic?'synthetic':'device-reported',motion:s.motion_g,quality:{}};
@@ -8004,23 +8345,38 @@ python3 -m http.server 8090
     if(!engine||source!==dataset||input.cursor<lastIndex){
       dataset=source;clock=(input.frames?(source[0].observed_at??source[0].received_at):source[0].timestamp);
       engine=M.create({synthetic:input.synthetic,now:()=>clock});
+      response=external?.response?TelemetryResponse.create({now:()=>clock,synthetic:input.synthetic,demo:!!input.demo}):null;
+      breaks=new Set(external?.response?.breaks||[]);
       if(input.seed) {const result=engine.importReference(input.seed);if(result===false||result?.available===false)throw Error(result?.reason||'The saved reference is invalid.');}
       else if(input.demo)engine.loadDemoReference();
       lastIndex=-1;
     }
     for(let i=lastIndex+1;i<=input.cursor;i++){
-      const frame=input.frames?source[i]:frameFromSample(source[i],input.synthetic);clock=frame.observed_at??frame.received_at;engine.ingest(frame);
+      const frame=input.frames?source[i]:frameFromSample(source[i],input.synthetic);clock=frame.observed_at??frame.received_at;
+      if(breaks.has(i))response?.breakStream();
+      if(engine.ingest(frame))response?.ingest(frame);
     }
     lastIndex=input.cursor;snapshot=engine.snapshot(clock);
+    box.hidden=!response;
+    let selected=snapshot;
+    if(response){
+      const info=response.snapshot(clock);
+      selected=response.display(snapshot,clock,info);
+      IntervalView.render(box,selected);
+      snapshot.interval=info;
+      snapshot.display={value:selected.value,phase:selected.phase,modelVersion:selected.modelVersion};
+    }
     if(!external)for(const c of snapshot.components||[]) {
       if(c.key==='pulse_rmssd_ms')c.label='Supplied RMSSD';
       if(c.key==='pulse_sdnn_ms')c.label='Supplied SDNN';
     }
-    const ready=snapshot.phase==='ready';
-    $('multi-value').textContent=ready?Math.round(snapshot.value):'—';
-    $('multi-label').textContent=ready?snapshot.label:snapshot.phase==='calibrating'?'Building a reference':snapshot.reason;
-    $('multi-status').textContent=(input.synthetic?'SYNTHETIC':'USER-SUPPLIED')+' · '+(external?'Exported live session':'Recording replay')+' · '+(input.cursor+1)+' / '+source.length+' frames · '+(snapshot.coverage||'')+(snapshot.reference?.ready?'':' · reference '+Math.round((snapshot.reference?.progress||0)*100)+'%');
+    const ready=selected.phase==='ready';
+    $('multi-value').textContent=ready?Math.round(selected.value):'—';
+    $('multi-label').textContent=ready?selected.label:selected.phase==='calibrating'?'Building a baseline':selected.reason;
+    $('multi-status').textContent=(input.synthetic?'Synthetic':'Personal')+' · '+(external?'Session':'Recording')+' · '+(input.cursor+1)+' / '+source.length+' frames'+(ready?' · '+selected.coverage:'')+(selected.phase==='calibrating'?' · Baseline '+Math.round(selected.reference.progress*100)+'%':'');
     const bars=$('multi-bars');bars.replaceChildren();
+    bars.hidden=$('multi-analysis').hidden=selected.track==='optical';
+    if(bars.hidden)return;
     for(const c of snapshot.components||[]){
       const row=document.createElement('div');row.className='multi-row';const name=document.createElement('span');name.textContent=c.label;
       const bar=document.createElement('div');bar.className='multi-bar';const fill=document.createElement('i');fill.style.width=(Number.isFinite(c.contribution)?Math.min(100,Math.max(0,c.contribution*2)):0)+'%';bar.append(fill);
@@ -8037,12 +8393,16 @@ python3 -m http.server 8090
     if(input.frames.some((f,i)=>{const t=f.observed_at??f.received_at, previous=i?(input.frames[i-1].observed_at??input.frames[i-1].received_at):null;return !Number.isFinite(t)||t<f.received_at-100||t>f.received_at+5000||(i&&t<previous);} ))throw Error('Frame observation times must preserve ordered, fresh input delivery.');
     if(input.reference&&Number.isFinite(input.reference.end)&&input.reference.end>input.frames[0].received_at)throw Error('The reference must precede this session; future observations cannot seed a replay.');
     if(input.reference&&!M.create({synthetic:synth,now:()=>input.frames[0].received_at}).importReference(input.reference))throw Error('The saved reference is invalid for this session.');
+    const opt=input.response;
+    if(opt!==undefined&&(!opt||opt.version!==TelemetryResponse.version||
+       !Array.isArray(opt.breaks)||opt.breaks.some((b,j)=>!Number.isInteger(b)||b<1||b>input.frames.length||(j&&opt.breaks[j-1]>=b))))
+      throw Error('Unknown response model or invalid interruption times.');
     external=JSON.parse(JSON.stringify(input));reset();
     $('multi-cursor').max=external.frames.length-1;$('multi-cursor').value=external.frames.length-1;
     $('multi-cursor-label').hidden=false;$('multi-recording').hidden=false;update();return snapshot;
   }
   $('multi-open').onclick=()=>{ $('multi-file').value='';$('multi-file').click(); };
-  $('multi-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>30*1024*1024)throw Error('Session files must be under 30 MB.');openSession(JSON.parse(await f.text()));}catch(err){$('multi-status').textContent=err.message;}};
+  $('multi-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>100*1024*1024)throw Error('Session files must be under 100 MB.');openSession(JSON.parse(await f.text()));}catch(err){$('multi-status').textContent=err.message;}};
   $('multi-cursor').oninput=schedule;
   $('multi-recording').onclick=()=>{external=null;reset();$('multi-cursor-label').hidden=true;$('multi-recording').hidden=true;update();};
   window.addEventListener('telemetry:cursor',()=>{if(!external)schedule();});

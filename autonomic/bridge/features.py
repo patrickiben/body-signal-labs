@@ -25,7 +25,7 @@ not manufacturer validation or a substitute for ECG/contact-quality review.
 
 EEG: a 4 s Hann periodogram at 256 Hz, alpha 8–12 / beta 13–30 Hz inclusive;
 median beta/alpha across >=2 eligible standard channels 0–3, with voltage,
-flatness, low/high-frequency, freshness, and motion gates. It remains context;
+flatness, low/high-frequency, freshness, and motion gates. It can enter the experimental index;
 muscle/eye artifacts can pass these gates, and no mental state is established.
 
 Primary protocol and measurement references (not claims of validation here):
@@ -385,7 +385,7 @@ class FeatureExtractor:
             values["eeg_beta_alpha"] = statistics.median(r["ratio"] for _, _, r in eligible)
             stamp = min(s.last_ms for _, s, _ in eligible)
             channels = [channel for channel, _, _ in eligible]
-            quality["eeg_beta_alpha"] = self._quality(True, "Median eligible-channel Hann PSD ratio; EEG is context, not a validated arousal input.", stamp,
+            quality["eeg_beta_alpha"] = self._quality(True, "Median eligible-channel Hann PSD ratio; eligible for the experimental model.", stamp,
                 "muse:" + eligible[0][1].protocol + ":eeg:" + ",".join(map(str, channels)), channels=channels, sample_rate_hz=EEG_HZ,
                 window_seconds=EEG_SECONDS, alpha_hz=[8, 12], beta_hz=[13, 30], timing_assumed=True, contact_verified=False,
                 source_kind=eligible[0][1].source_kind)
@@ -442,7 +442,7 @@ class FeatureExtractor:
             quality["pulse_rmssd_ms"] = {**pulse_quality, "metric": "pulse rate variability RMSSD; not ECG HRV"}
             quality["pulse_sdnn_ms"] = {**pulse_quality, "metric": "pulse-interval sample SDNN; not ECG HRV"}
         values["quality"] = quality
-        values["method"] = {"version": 1, "experimental": True, "eeg_context_only": True,
+        values["method"] = {"version": 1, "experimental": True, "eeg_context_only": False,
                             "nominal_sample_timing": True, "small_packet_losses_may_be_undetected": True,
                             "prv_is_not_ecg_hrv": True, "no_respiration_inferred": True}
         return values

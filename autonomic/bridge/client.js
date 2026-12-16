@@ -53,20 +53,21 @@
   }
 
   function features(payload) {
-    if (!Number.isFinite(payload.received_at) || offsetUpper === null || Date.now() - syncAt > 60000) return;
-    const observedAge = Date.now() + offsetUpper - payload.received_at;
+    // All fields in a frame share one clock translation. Sampling Date.now()
+    // twice per field could split identical Muse receipts across milliseconds.
+    const seen = Date.now();
+    if (!Number.isFinite(payload.received_at) || offsetUpper === null || seen - syncAt > 60000) return;
+    const observedAge = seen + offsetUpper - payload.received_at;
     if (observedAge < -100 || observedAge > 5000) return;
-    const age = Math.max(0, observedAge);
     const quality = {};
     for (const [key, value] of Object.entries(payload.quality || {})) {
       const componentAge = Number.isFinite(value.received_at)
-        ? Math.max(0, Date.now() + offsetUpper - value.received_at) : Infinity;
-      quality[key] = {...value, received_at: Number.isFinite(componentAge) ? Date.now() - componentAge : null,
-        origin_received_at: value.received_at, valid: value.valid === true && componentAge <= 5000 &&
-          value.received_at <= Date.now() + offsetUpper + 100};
+        ? seen + offsetUpper - value.received_at : Infinity;
+      quality[key] = {...value, received_at: Number.isFinite(componentAge) ? seen - componentAge : null,
+        origin_received_at: value.received_at, valid: value.valid === true && componentAge <= 5000 && componentAge >= -100};
     }
     live.features?.({...payload, quality, source, simulated: synthetic, transport: 'relay',
-      origin_received_at: payload.received_at, received_at: Date.now() - age});
+      origin_received_at: payload.received_at, received_at: seen - observedAge});
   }
 
   function open() {

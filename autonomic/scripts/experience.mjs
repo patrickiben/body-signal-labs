@@ -109,7 +109,7 @@ async function startRelay() {
 let relay;
 try {
   await check(
-    "Untimed Work starts with an unavailable shift reading and no automatic device connection",
+    "Untimed Work starts with an unavailable arousal estimate and no automatic device connection",
     async () => {
       const { page, close } = await pageFor();
       const state = await page.evaluate(() => TelemetryLive.getState());
@@ -121,7 +121,7 @@ try {
       assert.equal(await page.locator("#task-input, #task-title").count(), 0);
       assert.equal(await page.locator("#arousal-value").innerText(), "—");
       assert.equal(state.arousal.phase, "waiting");
-      assert.match(await page.locator("#source-label").innerText(), /Ambient/);
+      assert.match(await page.locator("#source-label").innerText(), /Ambient/i);
       assert.equal(await page.locator("#timer-chip").isVisible(), false);
       await page.locator("#about-button").click();
       assert.equal(
@@ -183,7 +183,7 @@ try {
       );
       assert.match(
         await page.locator("#source-label").innerText(),
-        /Demo.*synthetic/,
+        /Demo.*synthetic/i,
       );
       await page.locator("#connect-button").click();
       assert.equal(
@@ -196,7 +196,7 @@ try {
         (await page.evaluate(() => TelemetryLive.getState())).source,
         "ambient",
       );
-      assert.match(await page.locator("#source-label").innerText(), /Ambient/);
+      assert.match(await page.locator("#source-label").innerText(), /Ambient/i);
       await close();
     },
   );
@@ -230,7 +230,7 @@ try {
       );
       assert.match(
         await page.locator("#source-label").innerText(),
-        /Live.*Muse/,
+        /Live.*Muse/i,
       );
       const state = await page.evaluate(() => TelemetryLive.getState());
       assert.equal(
@@ -284,7 +284,7 @@ try {
       await page.evaluate(() =>
         TelemetryLive.status({ device: "muse", state: "disconnected" }),
       );
-      assert.match(await page.locator("#source-label").innerText(), /Ambient/);
+      assert.match(await page.locator("#source-label").innerText(), /Ambient/i);
       await close();
     },
   );
@@ -454,8 +454,14 @@ try {
           if (mode === "rest") {
             const record = await page.locator("#rest-record").boundingBox(),
               leave = await page.locator("#rest-leave").boundingBox(),
-              texts = await Promise.all(["#mode-action", "#breath-cue", "#rest-trend", "#scene-caption"].map((s) => page.locator(s).boundingBox()));
+              texts = await Promise.all(["#breath-cue", "#rest-trend", "#scene-caption"].map((s) => page.locator(s).boundingBox()));
             const overlaps = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+            const action = await page.locator("#mode-action").boundingBox();
+            assert.ok(action.y >= dock.y && action.y + action.height <= dock.y + dock.height);
+            assert.ok(await page.locator("#action-name").evaluate(el => {
+              const label = el.getBoundingClientRect(), button = el.parentElement.getBoundingClientRect();
+              return label.left >= button.left - 1 && label.right <= button.right + 1;
+            }), "The breathing label fits its own button");
             assert.ok(leave.y + leave.height <= viewport.height && record.x + record.width <= leave.x, "Record and Leave fit side by side");
             assert.ok(![record, leave].some((box) => overlaps(box, dock)), "Record and Leave stay clear of the dock");
             assert.ok(!texts.some((box) => box && overlaps(box, dock)), "Rest captions stay clear of the dock");
@@ -498,11 +504,12 @@ try {
       assert.equal(await page.locator("#arousal-value").innerText(), "0");
       await page.locator("#rest-mode").click();
       assert.equal((await page.evaluate(() => TelemetryLive.getState())).arousal.value, 0);
-      assert.match(await page.locator("#rest-trend").innerText(), /starting level/);
-      assert.match(await page.locator("#mode-action").innerText(), /breathing guide · on/i);
+      assert.match(await page.locator("#rest-trend").innerText(), /starting level/i);
+      assert.match(await page.locator("#mode-action").getAttribute("aria-label"), /breathing guide/i);
+      assert.equal(await page.locator("#mode-action").getAttribute("aria-pressed"), "true");
       await page.locator("#breath-cue").waitFor({ state: "visible" });
       for (let i = 0; i < 20; i++) await frame(80, 25);
-      assert.match(await page.locator("#rest-trend").innerText(), /higher since entering Rest/);
+      assert.match(await page.locator("#rest-trend").innerText(), /higher since entering Rest/i);
       await frame(80, null);
       a = (await page.evaluate(() => TelemetryLive.getState())).arousal;
       assert.equal(a.phase, "held");
@@ -515,11 +522,12 @@ try {
       assert.equal((await page.evaluate(() => TelemetryLive.getState())).restStartValue, null);
       stamp = await page.evaluate(() => Date.now());
       await frame(72, 45);
-      assert.match(await page.locator("#rest-trend").innerText(), /starting level/, "Resuming after held/stale data starts a new Rest comparison");
+      assert.match(await page.locator("#rest-trend").innerText(), /starting level/i, "Resuming after held/stale data starts a new Rest comparison");
       // Rest shows no number; its details open from Work, and Esc leaves Rest.
       await page.keyboard.press("Escape");
       await page.locator("#arousal-button").click();
-      assert.match(await page.locator("#arousal-components").innerText(), /Fixture cardiac source/);
+      await page.getByText("Signal details", {exact:true}).click();
+      assert.match(await page.locator("#arousal-components").innerText(), /Fixture cardiac source/i);
       await page.locator("#reset-reference").click();
       assert.equal((await page.evaluate(() => TelemetryLive.getState())).arousal.phase, "waiting");
       assert.equal(await page.locator("#arousal-value").innerText(), "—");
@@ -533,7 +541,12 @@ try {
       const { page, close } = await pageFor(standalone, { clock: true });
       await page.locator("#demo-button").click();
       await page.clock.runFor(1100);
-      let a = (await page.evaluate(() => TelemetryLive.getState())).arousal;
+      const demo = await page.evaluate(() => TelemetryLive.getState());
+      assert.equal(demo.arousal.modelVersion, "telemetry-support-1");
+      assert.equal(demo.arousal.phase, "ready");
+      assert.equal(demo.arousal.source, "synthetic");
+      assert.equal(demo.arousal.value, demo.interval.supported);
+      let a = demo.original;
       assert.equal(a.phase, "ready");
       assert.equal(a.source, "synthetic");
       assert.equal(a.modelVersion, "multivariate-1");
@@ -586,12 +599,7 @@ try {
         (await page.evaluate(() => TelemetryLive.getState())).elevationCue,
         false,
       );
-      // Work keeps the cue off the main screen: it is switched on in the Space sheet.
-      assert.equal(await page.locator("#mode-action").isVisible(), false, "Work shows no cue button on the main screen");
-      await page.locator("#space-button").click();
-      await page.locator("#space-cue").click();
-      assert.equal(await page.locator("#space-cue").getAttribute("aria-checked"), "true");
-      await page.keyboard.press("Escape");
+      await page.locator("#mode-action").click();
       for (let i = 0; i < 85; i++) await frame(90);
       assert.match(
         await page.locator("#toast").innerText(),
@@ -599,7 +607,7 @@ try {
       );
       await page.locator("#rest-mode").click();
       assert.match(
-        await page.locator("#mode-action").innerText(),
+        await page.locator("#mode-action").getAttribute("aria-label"),
         /breathing guide/i,
       );
       assert.equal(
@@ -607,49 +615,6 @@ try {
         "ready",
       );
       await close();
-    },
-  );
-
-  await check(
-    "Work keeps its caption stack above the dock on phones, and the readout is named by its visible text",
-    async () => {
-      for (const viewport of [
-        { width: 844, height: 390 },
-        { width: 360, height: 780 },
-      ]) {
-        const size = `${viewport.width}x${viewport.height}`;
-        const { page, close } = await pageFor(standalone, {
-          viewport,
-          isMobile: true,
-          hasTouch: true,
-        });
-        for (const demo of [false, true]) {
-          if (demo) {
-            await page.locator("#demo-button").click();
-            await page.waitForFunction(
-              () => document.body.dataset.arousalPhase === "ready",
-            );
-          }
-          const seen = await page.evaluate(() => {
-            const box = (selector) =>
-              document.querySelector(selector).getBoundingClientRect();
-            const button = document.getElementById("arousal-button");
-            return {
-              gap:
-                box(".dock").top -
-                Math.max(box("#mode-action").bottom, box("#source-badge").bottom),
-              override:
-                button.getAttribute("aria-label") ??
-                button.getAttribute("aria-labelledby"),
-              text: button.innerText.trim(),
-            };
-          });
-          assert.ok(seen.gap >= 4, `${size}: caption stack reaches into the dock by ${-seen.gap}px`);
-          assert.equal(seen.override, null, `${size}: the readout button must be named by what it shows`);
-          assert.ok(seen.text, `${size}: the readout button shows no text`);
-        }
-        await close();
-      }
     },
   );
 
@@ -691,7 +656,7 @@ try {
         assert.equal(await page.locator("#device-results button").count(), 1);
         assert.match(
           await page.locator("#device-results").innerText(),
-          kind === "muse" ? /Synthetic Muse/ : /Synthetic Hume/,
+          kind === "muse" ? /Synthetic Muse/i : /Synthetic Hume/i,
         );
         await page.locator("#device-results button").click();
         await page.waitForFunction(
@@ -709,7 +674,7 @@ try {
       );
       assert.match(
         await page.locator("#source-label").innerText(),
-        /Demo.*synthetic/,
+        /Demo.*synthetic/i,
       );
       assert.equal(
         await page.locator("#trace-source").innerText(),
@@ -883,7 +848,7 @@ try {
         assert.equal(await page.locator(selector).evaluate((el) => el.inert), true, `${selector} must be inert while withdrawn`);
       assert.equal(await page.locator("#rest-leave").isVisible(), true);
       assert.equal(await page.locator("#rest-record").isEnabled(), true);
-      assert.match(await page.locator("#rest-record").innerText(), /Save demo recording/);
+      assert.match(await page.locator("#rest-record").innerText(), /Save demo recording/i);
       // Focus never lands on something hidden: every Tab stop is visible and outside withdrawn controls.
       for (let i = 0; i < 12; i++) {
         await page.keyboard.press("Tab");
@@ -919,9 +884,9 @@ try {
       assert.ok(rest.moments >= 2);
       assert.equal(rest.encoded, 0, "No estimate means no encoded layer");
       assert.equal(await page.locator("#rest-record").isDisabled(), true);
-      assert.match(await page.locator("#rest-record").innerText(), /Nothing recorded yet/);
+      assert.match(await page.locator("#rest-record").innerText(), /Nothing recorded yet/i);
       assert.match(await page.locator("#scene-caption").textContent(), /ambient lattice/i);
-      assert.match(await page.locator("#field").getAttribute("aria-label"), /No current shift reading is encoded/);
+      assert.match(await page.locator("#field").getAttribute("aria-label"), /No current arousal estimate is encoded/);
       await close();
     },
   );

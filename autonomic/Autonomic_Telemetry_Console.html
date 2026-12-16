@@ -12,7 +12,7 @@
       name="description"
       content="A quiet, living space for work and rest. Ambient by default; responsive to your wearable when connected."
     />
-    <title>Autonomic — a little space for you</title>
+    <title>Autonomic Telemetry</title>
     <style>
       :root {
         color-scheme: dark;
@@ -117,1305 +117,202 @@
         height: 100%;
         z-index: -2;
       }
-      .vignette {
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        background: radial-gradient(
-          ellipse at 50% 48%,
-          transparent 25%,
-          var(--bg) 95%
-        );
-        opacity: 0.4;
-      }
-      .header {
-        position: absolute;
-        left: 42px;
-        right: 42px;
-        top: max(30px, env(safe-area-inset-top));
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 20px;
-      }
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        color: var(--ink);
-        font-size: 16px;
-        letter-spacing: -0.35px;
-      }
-      .brand svg {
-        width: 24px;
-        height: 28px;
-        stroke: var(--accent);
-        fill: none;
-        stroke-width: 1.15;
-      }
-      .brand span {
-        font-weight: 500;
-      }
-      .top-action {
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 10px 15px;
-        color: var(--muted);
-        font-size: 12px;
-        background: var(--soft);
-        min-height: 40px;
-      }
-      .top-action:hover {
-        color: var(--ink);
-        border-color: var(--accent);
-      }
-      .mode-switch {
-        position: absolute;
-        top: 27px;
-        left: 50%;
-        transform: translateX(-50%);
-        display: flex;
-        padding: 4px;
-        border: 1px solid var(--line);
-        border-radius: 30px;
-        background: var(--glass);
-        backdrop-filter: blur(12px);
-      }
-      .mode-switch button {
-        padding: 10px 27px;
-        min-height: 38px;
-        border-radius: 25px;
-        font-size: 13px;
-        color: var(--muted);
-        transition:
-          background 0.35s,
-          color 0.35s;
-      }
-      .mode-switch button[aria-pressed="true"] {
-        background: var(--soft);
-        color: var(--ink);
-        box-shadow: inset 0 0 0 1px var(--line);
-      }
-      .intro {
-        position: absolute;
-        top: 18%;
-        left: 20px;
-        right: 20px;
-        text-align: center;
-        pointer-events: none;
-      }
-      .eyebrow {
-        font-size: 10px;
-        letter-spacing: 3.3px;
-        color: var(--muted);
-        text-transform: uppercase;
-        margin: 0 0 17px;
-      }
-      .intro h1 {
-        font-family: inherit;
-        font-size: clamp(34px, 4.3vw, 62px);
-        font-weight: 400;
-        letter-spacing: -1.6px;
-        line-height: 1.15;
-        margin: 0;
-      }
-      .intro p:last-child {
-        color: var(--muted);
-        font-size: 13px;
-        letter-spacing: 0.05px;
-        margin: 15px 0 0;
-      }
-      .scene-caption {
-        position: absolute;
-        left: 20px;
-        right: 20px;
-        bottom: 22%;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 12px;
-      }
-      .source-badge {
-        display: inline-flex;
-        gap: 8px;
-        align-items: center;
-        font-size: 11px;
-        color: var(--muted);
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        background: var(--soft);
-        padding: 9px 12px;
-        backdrop-filter: blur(8px);
-      }
-      .dot {
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--faint);
-        box-shadow: 0 0 12px var(--soft);
-      }
-      .source-badge[data-source="live"] .dot {
-        background: #c3e6a5;
-        box-shadow: 0 0 12px #c3e6a555;
-      }
-      .source-badge[data-source="demo"] .dot {
-        background: #dbc2a4;
-      }
-      .caption {
-        font-size: 11px;
-        color: var(--faint);
-        letter-spacing: 0.1px;
-        min-height: 15px;
-        margin: 0;
-      }
-      .breath-cue {
-        font-family: inherit;
-        font-size: 22px;
-        color: var(--accent);
-        letter-spacing: 0.4px;
-        margin: 0 0 5px;
-        min-height: 26px;
-      }
-      .dock-wrap {
-        position: absolute;
-        bottom: max(31px, calc(env(safe-area-inset-bottom) + 17px));
-        left: 0;
-        right: 0;
-        display: flex;
-        align-items: center;
-        flex-direction: column;
-        gap: 16px;
-      }
-      .dock {
-        display: flex;
-        align-items: center;
-        padding: 7px 9px;
-        border: 1px solid var(--line);
-        background: var(--glass);
-        border-radius: 24px;
-        box-shadow: 0 16px 60px var(--shadow);
-        backdrop-filter: blur(24px);
-        gap: 4px;
-      }
-      .dock button {
-        display: flex;
-        align-items: center;
-        flex-direction: column;
-        gap: 7px;
-        padding: 11px 23px 10px;
-        border-radius: 17px;
-        min-width: 78px;
-        transition: background 0.2s;
-      }
-      .dock button:hover,
-      .dock button[aria-expanded="true"] {
-        background: var(--soft);
-      }
-      .dock button span {
-        font-size: 10px;
-        letter-spacing: 0.2px;
-        color: var(--muted);
-      }
-      .dock button.connected svg {
-        color: var(--accent);
-      }
-      .dock-divider {
-        height: 30px;
-        width: 1px;
-        background: var(--line);
-        margin: 0 5px;
-      }
-      .footer-note {
-        margin: 0;
-        font-size: 10px;
-        letter-spacing: 0.6px;
-        color: var(--faint);
-      }
-      /* the same-tab bar shared with the suite's home page and its other two apps, in the same order everywhere */
-      .family {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 2px 4px;
-        font-size: 10px;
-        letter-spacing: 0.3px;
-      }
-      .family a {
-        color: var(--muted);
-        text-decoration: none;
-        padding: 7px 8px;
-        border-radius: 12px;
-      }
-      .family a:hover,
-      .family a[aria-current="page"] {
-        color: var(--ink);
-      }
-      .timer-chip {
-        position: absolute;
-        right: 42px;
-        top: 95px;
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        background: var(--soft);
-        border: 1px solid var(--line);
-        border-radius: 22px;
-        padding: 9px 13px;
-        color: var(--muted);
-        font-size: 12px;
-        font-variant-numeric: tabular-nums;
-      }
-      .timer-chip svg {
-        width: 14px;
-        height: 14px;
-      }
-      .sheet {
-        color: var(--ink);
-        background: var(--sheet);
-        border: 1px solid var(--line);
-        border-radius: 28px;
-        padding: 30px;
-        width: calc(100% - 32px);
-        max-width: 450px;
-        max-height: min(83svh, 760px);
-        overflow-y: auto;
-        box-shadow: 0 25px 100px #0005;
-      }
-      .sheet::backdrop {
-        background: #060c1690;
-        backdrop-filter: blur(9px);
-      }
-      body[data-mode="rest"] .sheet::backdrop {
-        background: #06140c80;
-      }
-      .sheet-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 7px;
-        gap: 16px;
-      }
-      .sheet h2 {
-        font-family: inherit;
-        font-size: 30px;
-        letter-spacing: -0.5px;
-        font-weight: 400;
-        margin: 0;
-      }
-      .close {
-        width: 36px;
-        height: 36px;
-        display: grid;
-        place-items: center;
-        border-radius: 50%;
-        color: var(--muted);
-        background: var(--soft);
-        flex: none;
-      }
-      .close svg {
-        width: 17px;
-        height: 17px;
-      }
-      .sheet-intro {
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.65;
-        margin: 12px 0 24px;
-      }
-      .section-label {
-        font-size: 10px;
-        text-transform: uppercase;
-        letter-spacing: 1.8px;
-        color: var(--muted);
-        margin: 24px 0 12px;
-      }
-      .device-card {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        padding: 16px 0;
-        border-top: 1px solid var(--line);
-      }
-      .device-icon {
-        width: 42px;
-        height: 42px;
-        display: grid;
-        place-items: center;
-        border: 1px solid var(--line);
-        border-radius: 13px;
-        flex: none;
-        color: var(--accent);
-      }
-      .device-icon svg {
-        width: 25px;
-        height: 25px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.2;
-      }
-      .device-info {
-        flex: 1;
-        min-width: 0;
-      }
-      .device-info strong {
-        font-size: 13px;
-        font-weight: 500;
-      }
-      .device-info p {
-        font-size: 11px;
-        color: var(--muted);
-        line-height: 1.5;
-        margin: 5px 0 0;
-      }
-      .pill {
-        border: 1px solid var(--line);
-        border-radius: 30px;
-        padding: 9px 12px;
-        font-size: 11px;
-        background: var(--soft);
-        white-space: nowrap;
-        min-height: 38px;
-      }
-      .primary {
-        border: 1px solid var(--line);
-        background: var(--accent);
-        color: var(--bg);
-        padding: 13px 18px;
-        border-radius: 13px;
-        font-size: 13px;
-        font-weight: 500;
-        min-height: 46px;
-      }
-      .wide {
-        width: 100%;
-        margin-top: 8px;
-      }
-      .secondary {
-        border: 1px solid var(--line);
-        padding: 12px 16px;
-        border-radius: 13px;
-        font-size: 13px;
-        background: var(--soft);
-        min-height: 44px;
-      }
-      .quiet-link {
-        font-size: 12px;
-        color: var(--muted);
-        text-decoration: underline;
-        text-decoration-color: var(--line);
-        text-underline-offset: 4px;
-        padding: 9px 0;
-      }
-      .connection-note {
-        font-size: 12px;
-        color: var(--muted);
-        line-height: 1.65;
-        background: var(--soft);
-        padding: 14px 16px;
-        border-radius: 13px;
-        margin: 8px 0 20px;
-      }
-      .status-message {
-        font-size: 12px;
-        line-height: 1.6;
-        color: var(--accent);
-        margin: 12px 0;
-        overflow-wrap: anywhere;
-      }
-      .device-results {
-        display: grid;
-        gap: 8px;
-        margin: 12px 0 20px;
-      }
-      .device-result {
-        text-align: left;
-        border: 1px solid var(--line);
-        background: var(--soft);
-        padding: 13px;
-        border-radius: 12px;
-        font-size: 13px;
-        display: flex;
-        justify-content: space-between;
-        gap: 8px;
-      }
-      .device-result small {
-        color: var(--muted);
-        font-size: 11px;
-      }
-      .row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 20px;
-        padding: 17px 0;
-        border-top: 1px solid var(--line);
-        font-size: 13px;
-      }
-      .row p {
-        color: var(--muted);
-        font-size: 11px;
-        line-height: 1.6;
-        margin: 6px 0 0;
-      }
-      .switch {
-        width: 42px;
-        height: 25px;
-        border-radius: 20px;
-        background: var(--soft);
-        border: 1px solid var(--line);
-        padding: 3px;
-        flex: none;
-        transition: background 0.25s;
-      }
-      .switch::after {
-        content: "";
-        display: block;
-        width: 17px;
-        height: 17px;
-        border-radius: 50%;
-        background: var(--muted);
-        transition:
-          transform 0.25s,
-          background 0.25s;
-      }
-      .switch[aria-checked="true"] {
-        background: var(--accent);
-      }
-      .switch[aria-checked="true"]::after {
-        background: var(--bg);
-        transform: translateX(16px);
-      }
-      .color-choice {
-        display: flex;
-        flex: none;
-        border: 1px solid var(--line);
-        border-radius: 22px;
-        padding: 3px;
-        background: var(--soft);
-      }
-      .color-choice button {
-        padding: 8px 10px;
-        border-radius: 18px;
-        font-size: 11px;
-        color: var(--muted);
-      }
-      .color-choice button[aria-pressed="true"] {
-        background: var(--accent);
-        color: var(--bg);
-      }
-      .timer-options {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 9px;
-        margin: 22px 0;
-      }
-      .timer-options button {
-        border: 1px solid var(--line);
-        background: var(--soft);
-        border-radius: 15px;
-        padding: 17px 4px;
-        font-size: 21px;
-        color: var(--ink);
-        font-family: inherit;
-      }
-      .timer-options button small {
-        display: block;
-        font-family: ui-sans-serif, system-ui;
-        font-size: 10px;
-        margin-top: 8px;
-        color: var(--muted);
-      }
-      .timer-options button[aria-pressed="true"] {
-        border-color: var(--accent);
-        background: var(--soft);
-      }
-      .timer-custom {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 12px;
-        color: var(--muted);
-        margin-bottom: 21px;
-      }
-      .timer-custom input {
-        width: 85px;
-        color: var(--ink);
-        background: var(--soft);
-        border: 1px solid var(--line);
-        padding: 10px;
-        border-radius: 10px;
-      }
-      .timer-state {
-        font-family: inherit;
-        font-size: 47px;
-        margin: 20px 0;
-        text-align: center;
-        font-variant-numeric: tabular-nums;
-      }
-      .two-buttons {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-      }
-      .about-text {
-        font-size: 13px;
-        line-height: 1.8;
-        color: var(--muted);
-        margin: 20px 0;
-      }
-      .about-text strong {
-        color: var(--ink);
-        font-weight: 500;
-      }
-      .about-list {
-        padding: 0;
-        list-style: none;
-      }
-      .about-list li {
-        padding: 15px 0;
-        border-top: 1px solid var(--line);
-        font-size: 12px;
-        line-height: 1.75;
-        color: var(--muted);
-      }
-      .about-list strong {
-        color: var(--ink);
-        font-weight: 500;
-      }
-      .trace-block {
-        border-top: 1px solid var(--line);
-        padding-top: 14px;
-        margin-top: 20px;
-      }
-      .trace-title {
-        display: flex;
-        justify-content: space-between;
-        gap: 10px;
-        font-size: 11px;
-        color: var(--muted);
-      }
-      #signal-trace {
-        width: 100%;
-        height: 65px;
-        display: block;
-        margin: 12px 0 0;
-      }
-      .signal-summary {
-        font-size: 11px;
-        color: var(--muted);
-        line-height: 1.6;
-        margin: 0;
-      }
-      .toast {
-        position: absolute;
-        bottom: 155px;
-        left: 50%;
-        transform: translateX(-50%);
-        max-width: calc(100% - 40px);
-        width: max-content;
-        background: var(--sheet);
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        box-shadow: 0 10px 50px var(--shadow);
-        padding: 12px 17px;
-        color: var(--ink);
-        font-size: 12px;
-        text-align: center;
-        z-index: 2;
-      }
-      .quiet-mode .intro,
-      .quiet-mode .footer-note,
-      .quiet-mode .family {
-        opacity: 0;
-        transition: opacity 0.6s;
-      }
-      .quiet-mode .scene-caption {
-        bottom: 22%;
-      }
-      .quiet-mode .header,
-      .quiet-mode .mode-switch {
-        opacity: 0.5;
-      }
-      .quiet-mode .header:hover,
-      .quiet-mode .mode-switch:hover {
-        opacity: 1;
-      }
-      @media (min-width: 1600px) {
-        .intro {
-          top: 19%;
-        }
-        .scene-caption {
-          bottom: 23%;
-        }
-      }
-      @media (max-width: 600px) {
-        .scene {
-          min-height: 520px;
-        }
-        .header {
-          top: max(22px, env(safe-area-inset-top));
-          left: 23px;
-          right: 23px;
-          gap: 10px;
-        }
-        .brand {
-          font-size: 15px;
-          gap: 8px;
-        }
-        .brand svg {
-          width: 21px;
-        }
-        .top-action {
-          font-size: 11px;
-          padding: 8px 12px;
-          min-height: 36px;
-        }
-        .mode-switch {
-          top: 86px;
-        }
-        .mode-switch button {
-          padding: 9px 28px;
-          font-size: 12px;
-          min-height: 36px;
-        }
-        .intro {
-          top: 23%;
-        }
-        .eyebrow {
-          font-size: 9px;
-          letter-spacing: 2.6px;
-          margin-bottom: 13px;
-        }
-        .intro h1 {
-          font-size: 37px;
-          letter-spacing: -1.25px;
-        }
-        .intro p:last-child {
-          font-size: 12px;
-          max-width: 270px;
-          margin: 12px auto 0;
-          line-height: 1.6;
-        }
-        .scene-caption {
-          bottom: 23%;
-          gap: 10px;
-        }
-        .source-badge {
-          font-size: 10px;
-          padding: 8px 11px;
-        }
-        .caption {
-          font-size: 10px;
-        }
-        .dock-wrap {
-          bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
-          gap: 14px;
-        }
-        .dock {
-          padding: 5px;
-          gap: 0;
-          border-radius: 22px;
-        }
-        .dock button {
-          padding: 11px 17px 10px;
-          min-width: 67px;
-          gap: 7px;
-        }
-        .dock button svg {
-          width: 19px;
-          height: 19px;
-        }
-        .dock-divider {
-          margin: 0 3px;
-        }
-        .footer-note {
-          font-size: 9px;
-        }
-        .timer-chip {
-          top: 143px;
-          left: 50%;
-          right: auto;
-          transform: translateX(-50%);
-          padding: 7px 11px;
-          font-size: 10px;
-        }
-        .sheet {
-          padding: 24px;
-          position: fixed;
-          margin: auto auto 0;
-          border-bottom-left-radius: 0;
-          border-bottom-right-radius: 0;
-          width: 100%;
-          max-width: 500px;
-          max-height: 88svh;
-          padding-bottom: calc(26px + env(safe-area-inset-bottom));
-        }
-        .sheet::before {
-          content: "";
-          display: block;
-          width: 30px;
-          height: 3px;
-          border-radius: 3px;
-          background: var(--line);
-          margin: -11px auto 21px;
-        }
-        .sheet h2 {
-          font-size: 28px;
-        }
-        .toast {
-          bottom: 145px;
-          font-size: 11px;
-        }
-      }
-      @media (max-height: 690px) {
-        .intro {
-          top: 23%;
-        }
-        .intro h1 {
-          font-size: 31px;
-        }
-        .intro p:last-child {
-          margin-top: 8px;
-        }
-        .eyebrow {
-          display: none;
-        }
-        .scene-caption {
-          bottom: 25%;
-        }
-        .caption {
-          display: none;
-        }
-        .footer-note {
-          display: none;
-        }
-        .dock-wrap {
-          bottom: max(15px, env(safe-area-inset-bottom));
-        }
-        .mode-switch {
-          top: 72px;
-        }
-        .timer-chip {
-          top: 121px;
-        }
-        .breath-cue {
-          font-size: 18px;
-          margin-bottom: 0;
-        }
-      }
-      @media (max-height: 690px) {
-        .intro p:last-child {
-          display: none;
-        }
-        .timer-chip {
-          top: auto;
-          bottom: calc(25% + 45px);
-        }
-      }
-      @media (max-width: 360px) {
-        .intro h1 {
-          font-size: 28px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        * {
-          scroll-behavior: auto !important;
-          transition: none !important;
-        }
-      }
+      :root {--inset:clamp(20px,3.3vw,52px); --pad:max(20px,env(safe-area-inset-bottom)); --rail:min(510px,calc(100% - 24px));--muted:#c6cce3;--accent:#c6c6ff;--glaze:#090e219e;--rule:#e4ebff26}
+      body {font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+      .scene {height:100dvh;min-height:0}
+      .sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+      #rest-field,.vignette {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
+      #rest-field {opacity:0}
+      .vignette {z-index:-1;background:linear-gradient(#05071695,transparent 18%,transparent 68%,#050718ab)}
+      .header,.mode-switch,.dock-wrap,.scene-caption,.timer-chip,#recover-view,.toast,.rest-edge {position:absolute}
+      .header,.hud-actions,.brand,.mode-switch,.dock,.scene button,.timer-chip,.rest-edge {display:flex;align-items:center}
+      .header {left:var(--inset);right:var(--inset);top:max(24px,env(safe-area-inset-top));justify-content:space-between;pointer-events:none}
+      .header>*{pointer-events:auto}
+      .brand {margin:0;gap:11px;color:#f5f5ff;text-transform:uppercase;font-size:15px;letter-spacing:.155em;font-weight:450}
+      .brand b {font-weight:400;color:#c8cbe1}
+      .brand svg {width:35px;height:35px;fill:none;stroke-width:.9;filter:drop-shadow(0 1px 5px #9dcfff45)}
+      .scene button, .sheet :is(button,select,summary) {font-variant-numeric:tabular-nums;letter-spacing:.075em;text-transform:uppercase;font-weight:450;font-size:11px}
+      .scene button {min-height:37px;padding:0 13px;gap:8px;justify-content:center;color:#c9cce0;border-radius:7px;transition:color .15s,background-color .15s}
+      button svg{width:17px;height:17px;stroke-width:1.45}
+      .scene button:hover, .sheet button:not(:disabled):hover,.sheet summary:hover {color:#fff;background-color:#dadcff15}
+      :is(button,select,summary,a,input):focus-visible {outline:2px solid #b9eaff;outline-offset:2px}
+      .hud-actions {gap:7px}
+      .scene .glyph {padding:0;width:36px}
+      .source-badge .dot,.rec-dot {background:#b5bbd7;width:6px;height:6px;border-radius:50%;flex:none}
+      .source-badge[data-source=live] .dot {background:#97f4dc;box-shadow:0 0 10px #96f4dc80}
+      .source-badge[data-source=demo] .dot,.rec-dot {background:#ffbb85;box-shadow:0 0 10px #ffbb8570}
+      #demo-button {padding-inline:16px;border:1px solid #d4d5ff3d;background:#d9d2ff11}
+      #demo-button svg {fill:currentColor;stroke:none;width:14px}
+      #demo-button[data-active=true] {color:#ffcd9f}
+      #demo-button:hover {background:#dbd8ff25}
+      .mode-switch {top:max(24px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);gap:3px}
+      .mode-switch button {min-width:90px;letter-spacing:.1em}
+      .mode-switch button[aria-pressed=true], .color-choice button[aria-pressed=true],.timer-options button[aria-pressed=true] {background:#c8c2ff19;box-shadow:inset 0 0 0 1px #ccccfb24;color:#f5f3ff}
+      .mode-switch [aria-pressed=true] svg {color:#baf6f0}
+      .timer-chip,#recover-view {top:80px;right:var(--inset)}
+      #recover-view {top:max(24px,env(safe-area-inset-top))}
+      .scene-caption,.dock-wrap,.toast {left:50%;transform:translateX(-50%);text-align:center}
+      .scene-caption {bottom:calc(var(--pad) + 133px);width:min(91%,640px);pointer-events:none;text-shadow:0 1px 6px #040415}
+      .caption,#rest-trend,#rest-guide {font-size:10.5px;letter-spacing:.095em;color:#e1e4f9;text-transform:uppercase;line-height:1.55;margin:0}
+      .dock-wrap {bottom:var(--pad);width:var(--rail);display:grid;gap:10px}
+      .dock,.arousal-center,.timer-chip,#recover-view,.edge-button,.toast {background:var(--glaze);border:1px solid var(--rule);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px #02031420}
+      .dock {border-radius:15px;padding:7px;gap:2px}
+      .dock button {padding:8px 3px;min-width:0;flex:1;flex-direction:column;gap:6px;min-height:57px;font-size:9.5px;letter-spacing:.055em;white-space:nowrap}
+      .dock button svg {width:20px;height:20px}
+      .dock [aria-expanded=true],.dock [aria-pressed=true],.dock .connected {color:#a2f3df;background:#91f2e211}
+      .dock-divider {width:1px;height:28px;background:var(--rule);margin:0 3px}
+      .arousal-center {border-radius:12px;position:relative}
+      .scene .arousal-button {width:100%;gap:14px;justify-content:space-between;font-size:10.5px;letter-spacing:.06em;min-height:38px;border-radius:11px;padding-inline:16px}
+      .arousal-kicker {color:#f1f0ff;white-space:nowrap}
+      .arousal-number {color:#b7eeff;min-width:55px;text-align:right;font-size:12px}
+      body[data-arousal-phase=ready] .arousal-number::after {content:" / 100";font-size:10px;color:#b8c4da}
+      .arousal-label {color:#bac0dc;margin-left:auto}
+      #arousal-trend,#arousal-legend,body[data-arousal-phase=ready] .arousal-label {display:none}
+      .reference-track {flex:1;position:relative;background:linear-gradient(90deg,#8fdaee,#bbaef9,#f6b39c);height:2px;border-radius:1px}
+      #arousal-position {position:absolute;top:50%;width:10px;height:10px;border-radius:50%;background:#f1efff;box-shadow:0 1px 5px #040621;transform:translate(-50%,-50%)}
+      .toast {bottom:calc(var(--pad) + 176px);padding:10px 16px;width:max-content;max-width:90%;color:#f3f2ff;font-size:12px;border-radius:9px;z-index:2}
+      .quiet-mode :is(.header,.mode-switch,.dock-wrap):not(:hover,:focus-within) {opacity:.62}
+      .quiet-mode .caption,.art-only :is(.header,.mode-switch,.scene-caption,.dock-wrap,.timer-chip) {visibility:hidden}
+      body[data-mode=rest] .arousal-center,body[data-mode=work] #rest-trend {display:none}
+      body[data-mode=rest] .scene-caption {bottom:calc(var(--pad) + 94px)}
+      .breath-cue {margin:0 0 10px;font-size:17px;letter-spacing:.18em;text-transform:uppercase;color:#e5f9ed}
+      #rest-trend {margin-bottom:5px;min-height:12px}
+      #rest-trend:empty{min-height:0}
+      #rest-guide[hidden], #guide-heart[hidden], body[data-mode=work] #rest-guide {display:none}
+      #rest-guide {margin-bottom:4px}
+      .rest-edge {left:var(--inset);right:var(--inset);bottom:calc(var(--pad) + 9px);gap:8px;pointer-events:none;justify-content:space-between}
+      .scene .edge-button {pointer-events:auto;min-height:44px;font-size:10px;letter-spacing:.06em}
+      .edge-button:disabled {opacity:1;color:#bcc1ce}
+      .edge-button:disabled .rec-dot {background:#727c91;box-shadow:none}
+      .edge-key {padding:2px 4px;border:1px solid var(--rule);border-radius:4px}
+      body[data-mode=rest] :is(.header,.mode-switch,.dock-wrap,.timer-chip,#scene-caption,#rest-trend,#rest-guide) {transition:opacity .8s}
+      body[data-withdrawn=true] :is(.header,.mode-switch,.dock-wrap,.timer-chip,#scene-caption,#rest-trend,#rest-guide) {opacity:0;pointer-events:none}
+      body[data-withdrawn=true] .edge-button {background:#0608183a;border-color:#c7cfff20}
+      dialog.sheet {position:fixed;inset:max(88px,calc(env(safe-area-inset-top) + 64px)) auto auto var(--inset);margin:0;padding:13px 21px 16px;width:min(352px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 112px);border:1px solid var(--rule);border-radius:18px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9c7f34d transparent;color:#eeefff;background:#0c1022a8;backdrop-filter:blur(13px) saturate(115%);-webkit-backdrop-filter:blur(13px) saturate(115%);box-shadow:0 15px 45px #01041042;text-shadow:0 1px 5px #0104146b}
+      dialog.sheet::backdrop {background:#04061908}
+      .sheet-head,.timer-custom,.component-head,.trace-title,.row,.device-card,.sheet .fold>summary {display:flex;align-items:center;justify-content:space-between;gap:9px}
+      .sheet-head {min-height:33px;margin-bottom:8px}
+      .sheet h2,.sheet h3,.sheet h4,.sheet .reference-summary strong,.device-info strong,.component-head,.trace-title {margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:550}
+      .sheet :is(button,select,input) {border-radius:7px;color:#edefff;text-shadow:inherit;min-height:35px;border:none}
+      .sheet .close {display:grid;place-items:center;min-height:32px;width:32px;flex:none;background:none;padding:0;color:#d2d6ed;margin-right:-6px}
+      .sheet .close svg {width:18px;height:18px;stroke-width:1.4}
+      dialog.sheet :is(p,li,small,.connection-note,.related,.math-cell>span) {
+        font-family:inherit;font-weight:400;font-size:10.5px;line-height:1.6;
+        letter-spacing:.055em;text-transform:uppercase;text-wrap:pretty;overflow-wrap:anywhere
+      }
+      .sheet :is(p,li,small,.connection-note) {color:#d6dbee;margin:9px 0}
+      .sheet :is(p,li) strong {color:#f5f6ff;font-weight:550}
+      .sheet .component-head strong {text-transform:none}
+      .sheet #phone-url {text-transform:none;font-size:10.5px;overflow-wrap:anywhere}
+      .sheet .row,.sheet .device-card,.sheet .reference-summary,.sheet .component,.sheet .trace-block,.sheet .panel-base,.sheet .about-list li {border-top:1px solid var(--rule);padding:12px 0;margin:0}
+      .sheet .reference-summary {padding:12px 0}
+      .sheet .reference-summary strong,.sheet .fold>summary,.sheet .two-buttons button {font-size:11px;font-weight:450;letter-spacing:.075em}
+      .sheet .reference-summary p {margin-bottom:0}
+      .sheet #reference-progress{width:100%;height:4px;accent-color:var(--accent)}
+      .sheet .fold {border-top:1px solid var(--rule);padding:3px 0}
+      .sheet .fold>summary {cursor:pointer;list-style:none;min-height:34px;color:#e1e6f9}
+      .sheet .fold>summary::-webkit-details-marker {display:none}
+      .sheet .fold>summary:after {content:"";border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);width:6px;height:6px;margin:0 7px 3px 8px;flex:none}
+      .sheet .fold[open]>summary:after {transform:rotate(225deg)}
+      .sheet .component-head {font-size:10.5px;letter-spacing:.05em}
+      .component-head strong {color:#b9dfff;font-weight:450;white-space:nowrap}
+      .sheet .component p {margin-bottom:0}
+      .sheet .math-view {margin:10px 0;padding-top:10px}
+      .sheet .math-cell {padding:7px;border:0;border-radius:6px;background:#d7deff09}
+      .sheet .math-grid {gap:6px}
+      .sheet .math-cell strong {font-size:17px;overflow-wrap:anywhere}
+      .sheet .math-view h3,.sheet .math-view h4 {margin:16px 0 10px;font-size:11px}
+      .sheet .wide {width:100%;margin-top:9px}
+      .sheet :is(.primary,.secondary,.pill,.device-result,.timer-options button) {padding:8px 10px;background:#d0d5ff0d;font-size:10.5px}
+      .sheet .primary,.sheet .pill {background:#d8d9ff22;box-shadow:inset 0 0 0 1px #d8d9ff29}
+      .sheet .two-buttons,.sheet .timer-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+      .sheet .two-buttons button {min-height:36px;padding:8px 6px;background:#d8d9ff13;box-shadow:inset 0 0 0 1px #d8d9ff29}
+      .sheet .panel-base {padding-bottom:0}
+      .sheet .timer-options {grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 13px}
+      .sheet .timer-options button {font-size:16px;letter-spacing:.03em}
+      .timer-options small {display:block;font-size:9px;margin:5px 0 1px}
+      .sheet .timer-custom,.sheet .row {font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+      .sheet .timer-custom input {width:70px;padding:0 8px;background:#050a2059;border:1px solid var(--rule);margin-bottom:6px}
+      .timer-state {font-size:32px;font-weight:350;text-align:center;margin:20px 0}
+      .sheet .row p,.device-info p {margin:5px 0 0;color:#c3cbe5}
+      .sheet .switch {width:34px;min-height:32px;background:transparent;position:relative;flex:none}
+      .switch::before,.switch::after {content:"";position:absolute;border-radius:9px;top:8px;left:4px;width:26px;height:16px;background:#edf1ff40}
+      .switch::after {top:11px;left:7px;height:10px;width:10px;background:#fff;transition:transform .2s}
+      .switch[aria-checked=true]::before {background:#c4c4fa}
+      .switch[aria-checked=true]::after {transform:translateX(10px);background:#161f34}
+      .color-choice {display:flex;gap:2px;background:#dcdcff0a;border-radius:8px;padding:2px}
+      .color-choice button {padding-inline:10px;min-height:31px}
+      .device-icon svg {width:24px;height:24px;stroke:#cacdfc;stroke-width:1.35;fill:none}
+      .device-info {flex:1;min-width:0}
+      .device-results {display:grid;gap:5px}
+      .device-results button {display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left}
+      .sheet .status-message {color:#b5eaff}
+      .sheet a {color:#c6d9ff;text-decoration-color:#dce5ff55;text-underline-offset:4px;display:inline-block;padding:5px 0}
+      .sheet p:empty,.sheet .status-message:empty {display:none}
+      .sheet #signal-trace {display:block;width:100%;height:58px;margin:10px 0 0}
+      .sheet .trace-title {font-size:10px}
+      .sheet .about-list {padding:0;list-style:none;margin:12px 0}
+      .sheet .related {display:grid;gap:5px}
+      .sheet .guide-links {display:flex;gap:4px 17px;flex-wrap:wrap;border-top:1px solid var(--rule);padding:9px 0}
+      .sheet #session-recording-note {margin:7px 0 12px}
+      .sheet :is(#relay-note,.sheet-intro){margin:8px 0 14px}
+      .sheet [hidden] {display:none!important}
+      .dock #mode-action svg {flex:none}
+      @media(max-width:1180px){
+        .brand b,.edge-meta{display:none}
+        .mode-switch {left:232px;transform:none}
+        .rest-edge {bottom:var(--pad)}
+        body[data-mode=rest] .dock-wrap {bottom:calc(var(--pad) + 54px)}
+        body[data-mode=rest] .scene-caption {bottom:calc(var(--pad) + 143px)}
+      }
+      @media(max-width:900px){
+        .brand span {display:none}
+        .mode-switch {left:80px}
+        .scene .mode-switch button {min-width:72px;padding:0 8px}
+        .scene button {font-size:10px}
+        .scene .dock button {font-size:9px}
+        dialog.sheet::backdrop {background:#03071575;backdrop-filter:blur(4px)}
+        dialog.sheet{background:#0c1229ed}
+      }
+      @media(max-width:720px){
+        :root {--inset:14px;--pad:max(12px,env(safe-area-inset-bottom))}
+        .header,.mode-switch {top:max(14px,env(safe-area-inset-top))}
+        .brand svg {width:30px;height:30px}
+        .mode-switch {left:56px;gap:0}
+        .scene .mode-switch button {padding:0 8px;min-width:49px}
+        .scene .mode-switch svg {display:none}
+        .hud-actions {gap:0}
+        .hud-actions #demo-button {padding:0 9px;gap:4px}
+        .scene .source-badge {position:absolute;right:0;top:43px;padding:0 4px;font-size:9px;min-height:27px}
+        .timer-chip {top:60px;left:var(--inset);right:auto}
+        .scene .glyph {width:31px}
+        .dock {padding:5px;gap:0}
+        .dock-divider {display:none}
+        .scene .dock button {font-size:clamp(8px,2.1vw,9.5px);min-height:49px;letter-spacing:.02em;white-space:normal;line-height:1.3;padding:5px 1px}
+        .dock button svg {width:18px;height:18px}
+        .scene .arousal-button {gap:6px;padding-inline:11px;font-size:9.5px}
+        .arousal-number {min-width:30px;font-size:11px}
+        .arousal-label {letter-spacing:.02em}
+        .scene-caption {bottom:calc(var(--pad) + 125px)}
+        .caption,#rest-trend,#rest-guide {font-size:9.5px}
+        .edge-meta,.edge-key {display:none}
+        .scene .edge-button {padding-inline:10px}
+        dialog.sheet {inset:max(58px,env(safe-area-inset-top)) auto auto 12px;max-height:calc(100dvh - 72px);padding-inline:16px}
+      }
+      @media(max-width:380px){.hud-actions #hud-full{display:none}.scene .arousal-button{font-size:9px}.arousal-label{font-size:8.5px}}
+      @media(max-height:540px){
+        .header,.mode-switch {top:9px}
+        :root {--pad:9px}
+        dialog.sheet {top:8px;max-height:calc(100dvh - 16px)}
+        .scene .dock button {min-height:47px;padding-block:4px}
+        .scene-caption {bottom:111px}
+        body[data-mode=rest] .scene-caption{bottom:135px}
+        .scene .edge-button {min-height:36px}
+        .toast {bottom:auto;top:56px}
+      }
+      @media(prefers-contrast:more){.scene button,dialog.sheet{background-color:#0e1429;color:#fff}}
+      @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 
-      /* The estimate remains visible while the surrounding light stays spacious. */
-      .intro {
-        top: 19%;
-      }
-      .intro h1 {
-        font-size: clamp(29px, 3vw, 43px);
-      }
-      .intro .eyebrow {
-        margin-bottom: 12px;
-      }
-      .arousal-center {
-        position: absolute;
-        top: 51%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: min(90%, 360px);
-        text-align: center;
-      }
-      .arousal-button {
-        display: block;
-        width: 100%;
-        padding: 18px 8px;
-        border-radius: 36px;
-        color: var(--ink);
-        background: radial-gradient(
-          ellipse,
-          rgba(10, 18, 28, 0.45),
-          transparent 72%
-        );
-        text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
-      }
-      .arousal-kicker {
-        display: block;
-        font-size: 10px;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-      .arousal-number {
-        display: block;
-        font-size: clamp(65px, 9vw, 100px);
-        line-height: 1.2;
-        font-weight: 300;
-        letter-spacing: -5px;
-        font-variant-numeric: tabular-nums;
-      }
-      .arousal-label {
-        display: block;
-        font-size: 14px;
-        margin: 1px 0 12px;
-      }
-      .reference-track {
-        display: block;
-        position: relative;
-        width: 160px;
-        height: 3px;
-        margin: 0 auto 12px;
-        background: linear-gradient(90deg, #76dae6, #bca6f5 50%, #f1acb7);
-        border-radius: 3px;
-      }
-      .reference-track:after {
-        content: "";
-        position: absolute;
-        top: -3px;
-        left: 0;
-        height: 9px;
-        width: 1px;
-        background: rgba(255, 255, 255, 0.55);
-      }
-      #arousal-position {
-        position: absolute;
-        top: -3px;
-        left: 50%;
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: var(--ink);
-        box-shadow: 0 0 12px var(--accent);
-        transform: translateX(-50%);
-      }
-      .arousal-detail {
-        display: block;
-        font-size: 11px;
-        color: var(--ink);
-        opacity: 0.95;
-        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95);
-        line-height: 1.65;
-      }
-      #arousal-trend {
-        font-size: 12px;
-        color: var(--ink);
-        margin: 5px 0 0;
-        min-height: 18px;
-      }
-      .scene-caption {
-        bottom: 20%;
-        gap: 8px;
-      }
-      #arousal-trend[data-direction="rising"]:before { content: "↗ "; color: #f1bcc7; }
-      #arousal-trend[data-direction="falling"]:before { content: "↘ "; color: #a6e4ea; }
-      .visual-key { display: flex; justify-content: space-between; gap: 12px; margin: 20px 0 12px; font-size: 12px; color: var(--muted); }
-      .visual-key span { text-align: center; flex: 1; }
-      .visual-key i { display: block; width: 16px; height: 16px; margin: 0 auto 8px; border-radius: 50%; background: #76dae6; box-shadow: 0 0 18px #76dae640; }
-      .visual-key span:nth-child(2) i { width: 23px; height: 23px; margin-top: -4px; margin-bottom: 5px; background: #bca6f5; box-shadow: 0 0 24px #bca6f550; }
-      .visual-key span:nth-child(3) i { width: 30px; height: 30px; margin-top: -8px; margin-bottom: 2px; background: #f1acb7; box-shadow: 0 0 30px #f1acb760; }
-      .mode-action {
-        border: 1px solid var(--line);
-        padding: 9px 16px;
-        border-radius: 24px;
-        color: var(--ink);
-        background: var(--glass);
-        font-size: 12px;
-        min-height: 38px;
-      }
-      .mode-action[aria-pressed="true"] {
-        border-color: var(--accent);
-      }
-      .breath-cue {
-        font-size: 22px;
-        margin: 0;
-      }
-      .reference-summary {
-        padding: 18px;
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        background: var(--soft);
-        margin: 20px 0;
-      }
-      .reference-summary p {
-        font-size: 12px;
-        line-height: 1.7;
-        color: var(--muted);
-        margin: 8px 0 0;
-      }
-      #reference-progress {
-        width: 100%;
-        height: 5px;
-        accent-color: var(--accent);
-        margin-top: 12px;
-      }
-      .component {
-        padding: 15px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .component-head {
-        display: flex;
-        justify-content: space-between;
-        gap: 12px;
-        font-size: 13px;
-      }
-      .component p {
-        margin: 6px 0 0;
-        color: var(--muted);
-        font-size: 11px;
-        line-height: 1.65;
-      }
-      .estimate-footnote {
-        color: var(--muted);
-        font-size: 11px;
-        line-height: 1.7;
-      }
-      #arousal-history {
-        width: 100%;
-        height: 70px;
-        margin: 15px 0 5px;
-      }
-      @media (max-width: 600px) {
-        .intro {
-          top: 22%;
-        }
-        .intro h1 {
-          font-size: 31px;
-        }
-        .intro p:last-child {
-          font-size: 12px;
-          margin-top: 10px;
-        }
-        .arousal-center {
-          top: 49%;
-        }
-        .arousal-number {
-          font-size: 78px;
-        }
-        .scene-caption {
-          bottom: 19%;
-        }
-        .caption {
-          font-size: 10px;
-        }
-      }
-      @media (max-height: 740px) {
-        .intro {
-          top: 22%;
-        }
-        .intro h1 {
-          font-size: 27px;
-        }
-        .intro .eyebrow,
-        .intro p:last-child {
-          display: none;
-        }
-        .arousal-center {
-          top: 47%;
-        }
-        .arousal-number {
-          font-size: 62px;
-        }
-        .arousal-button {
-          padding: 8px;
-        }
-        .arousal-label {
-          font-size: 12px;
-          margin-bottom: 10px;
-        }
-        .scene-caption {
-          bottom: 21%;
-          gap: 6px;
-        }
-        .mode-action {
-          padding: 6px 12px;
-          min-height: 32px;
-        }
-        .breath-cue {
-          font-size: 18px;
-        }
-        .arousal-detail {
-          font-size: 10px;
-        }
-        .timer-chip {
-          top: 122px;
-          bottom: auto;
-        }
-      }
-      /* Work: the suite links made the dock column taller. On phones and short screens they take
-         the tagline's place, and on phones the caption stack sits on the column, not behind it. */
-      @media (max-width: 600px), (max-height: 880px) {
-        body[data-mode="work"] .footer-note {
-          display: none;
-        }
-      }
-      @media (max-width: 600px) and (min-height: 691px) {
-        body[data-mode="work"] .scene-caption {
-          /* dock offset + dock 71 + gap 14 + two lines of suite links 56 + 12 */
-          bottom: calc(max(20px, calc(env(safe-area-inset-bottom) + 12px)) + 153px);
-        }
-      }
-      @media (max-width: 600px) and (min-height: 660px) and (max-height: 690px) {
-        body[data-mode="work"] .scene-caption {
-          bottom: calc(max(15px, env(safe-area-inset-bottom)) + 153px);
-        }
-      }
-      /* Phones up to 820px tall drop the eyebrow and caption line, as shorter screens already do. */
-      @media (max-width: 600px) and (min-height: 691px) and (max-height: 820px) {
-        body[data-mode="work"] .intro .eyebrow,
-        body[data-mode="work"] .scene-caption .caption {
-          display: none;
-        }
-      }
-      @media (max-height: 500px) and (min-width: 600px) {
-        body[data-mode="work"] .scene-caption {
-          /* dock offset 12 + dock 76 + gap 16 + two lines of suite links 54 + 10 */
-          bottom: 168px;
-        }
-      }
-
-      @media (max-height: 500px) and (min-width: 600px) {
-        .scene {
-          min-height: 0;
-        }
-        .intro {
-          left: 5%;
-          right: auto;
-          top: 23%;
-          width: 42%;
-        }
-        .intro h1 {
-          font-size: 24px;
-        }
-        .arousal-center {
-          left: 26%;
-          top: 60%;
-          width: 43%;
-        }
-        .arousal-number {
-          font-size: 52px;
-          line-height: 1.1;
-        }
-        .arousal-kicker {
-          font-size: 9px;
-          letter-spacing: 1.2px;
-        }
-        .arousal-label {
-          margin-bottom: 8px;
-        }
-        .arousal-detail {
-          font-size: 10px;
-        }
-        .arousal-button {
-          padding: 4px;
-        }
-        #arousal-trend {
-          font-size: 10px;
-          margin: 0;
-        }
-        .scene-caption,
-        .quiet-mode .scene-caption {
-          left: 53%;
-          right: 3%;
-          bottom: 30%;
-          gap: 7px;
-        }
-        .scene-caption .caption {
-          display: none;
-        }
-        .dock-wrap {
-          left: 53%;
-          right: 3%;
-          bottom: 12px;
-        }
-        .dock {
-          padding: 7px 12px;
-        }
-        .dock button {
-          min-width: 50px;
-        }
-        .mode-switch {
-          top: 20px;
-        }
-        .timer-chip {
-          top: 82px;
-          left: 76%;
-        }
-      }
-
-      /* Rest: the session as a lattice of moments, seen through a gravitational lens. */
-      #rest-field {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        z-index: -2;
-        opacity: 0;
-        pointer-events: none;
-      }
-      body[data-mode="rest"] .vignette {
-        opacity: 0.55;
-      }
-      body[data-mode="rest"] .arousal-center,
-      .rest-trend {
-        display: none;
-      }
-      /* Hidden but still holding their space, so the dock stays where Work puts it and Record and
-         Leave take the row the suite links leave empty. */
-      body[data-mode="rest"] .family,
-      body[data-mode="rest"] .footer-note {
-        visibility: hidden;
-      }
-      body[data-mode="rest"] .rest-trend {
-        display: block;
-        font-size: 12px;
-        color: var(--ink);
-        margin: 0;
-        min-height: 18px;
-      }
-      .rest-trend[data-direction="rising"]:before { content: "↗ "; color: #f1bcc7; }
-      .rest-trend[data-direction="falling"]:before { content: "↘ "; color: #a6e4ea; }
-      #rest-guide[hidden], #guide-heart[hidden] { display: none !important; }
-      body[data-mode="rest"] :is(.header, .mode-switch, .intro, .arousal-center,
-          #mode-action, #source-badge, #rest-trend, #rest-guide, #scene-caption, .dock-wrap, .timer-chip) {
-        transition: opacity 1.2s ease;
-      }
-      body[data-withdrawn="true"] :is(.header, .mode-switch, .intro, .arousal-center,
-          #mode-action, #source-badge, #rest-trend, #rest-guide, #scene-caption, .dock-wrap, .timer-chip) {
-        opacity: 0;
-        pointer-events: none;
-      }
-      .rest-edge {
-        position: absolute;
-        left: max(20px, env(safe-area-inset-left));
-        right: max(20px, env(safe-area-inset-right));
-        bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px));
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 12px;
-        pointer-events: none;
-        z-index: 1;
-      }
-      .edge-button {
-        pointer-events: auto;
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        min-height: 44px;
-        padding: 0 16px;
-        border-radius: 22px;
-        border: 1px solid rgba(205, 230, 189, 0.16);
-        background: rgba(8, 12, 18, 0.45);
-        color: #c3d1c9;
-        font-size: 12px;
-        letter-spacing: 0.5px;
-        transition:
-          color 0.6s,
-          background 0.6s,
-          border-color 0.6s;
-      }
-      body[data-withdrawn="true"] .edge-button {
-        background: transparent;
-        border-color: rgba(205, 230, 189, 0.08);
-        color: #a3b3ab;
-      }
-      .edge-button:hover,
-      .edge-button:focus-visible,
-      body[data-withdrawn="true"] .edge-button:hover,
-      body[data-withdrawn="true"] .edge-button:focus-visible {
-        color: var(--ink);
-        background: rgba(16, 24, 30, 0.8);
-        border-color: rgba(205, 230, 189, 0.4);
-      }
-      .edge-button:disabled {
-        opacity: 1;
-        color: #98a8a0;
-      }
-      .rec-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #e59b97;
-        box-shadow: 0 0 10px rgba(229, 155, 151, 0.55);
-      }
-      .edge-button:disabled .rec-dot {
-        background: #6f7d76;
-        box-shadow: none;
-      }
-      .edge-key {
-        font-size: 10px;
-        padding: 1px 5px;
-        border: 1px solid rgba(205, 230, 189, 0.3);
-        border-radius: 5px;
-        color: #a9b8b0;
-      }
-      @media (pointer: coarse) {
-        .edge-key {
-          display: none;
-        }
-      }
-      .edge-meta {
-        margin-left: -5px;
-      }
-      @media (max-width: 900px) {
-        .edge-meta {
-          display: none;
-        }
-      }
-      @media (max-width: 600px) {
-        /* Rest's caption stack sits clear of the dock on narrow screens. */
-        body[data-mode="rest"] .scene-caption {
-          bottom: calc(max(31px, calc(env(safe-area-inset-bottom) + 17px)) + 162px);
-        }
-      }
-      @media (max-height: 500px) and (min-width: 600px) {
-        /* Short landscape: the dock holds the right half, so Record and Leave share the left. */
-        body[data-mode="rest"] .family,
-        body[data-mode="rest"] .footer-note {
-          display: none;
-        }
-        .rest-edge {
-          right: 50%;
-          justify-content: flex-start;
-        }
-      }
-
-    </style>
-    <style id="work-declutter">
-      /* Work, decluttered: the headline, the number with one label and its scale, and the source badge stay on
-         screen. The rest lives in the sheets: the 0-100 line in the number's sheet, the cue in Space, the legend
-         and the suite links in About. Rest is unchanged. */
-      body[data-mode="work"] #eyebrow,
-      body[data-mode="work"] #scene-subtitle,
-      body[data-mode="work"] #arousal-kicker,
-      body[data-mode="work"] #arousal-legend,
-      body[data-mode="work"] #arousal-coverage,
-      body[data-mode="work"] #arousal-inspect,
-      body[data-mode="work"] #arousal-trend,
-      body[data-mode="work"] #mode-action,
-      body[data-mode="work"] #scene-caption,
-      body[data-mode="work"] .footer-note,
-      body[data-mode="work"] .dock-wrap > .family { display: none !important; }
-      #about-sheet .about-family { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 12px; }
-      #about-sheet .about-family a { color: var(--muted, #a8b0c8); }
     </style>
   </head>
   <body data-mode="work">
@@ -1428,18 +325,20 @@
       <canvas id="rest-field" aria-hidden="true" hidden></canvas>
       <div class="vignette"></div>
       <header class="header">
-        <div class="brand">
-          <svg viewBox="0 0 24 28" aria-hidden="true">
-            <path d="M12 2C5 7 2 13 4 19c2 6 14 6 16 0 2-6-1-12-8-17Z" />
-            <path d="M12 8c-4 4-6 8-4 12s7 3 8-1c1-4-1-8-4-11Z" /></svg
-          ><span>Autonomic</span>
-        </div>
-        <button class="top-action" id="demo-button">Try a demo</button>
+        <h1 class="brand"><svg class="emblem" viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="18" rx="6" ry="16" transform="rotate(-72 18 18)" stroke="#8de0ff"/><ellipse cx="18" cy="18" rx="6.35" ry="16" transform="rotate(-48 18 18)" stroke="#8de0ff"/><ellipse cx="18" cy="18" rx="6.7" ry="16" transform="rotate(-24 18 18)" stroke="#cec8ff"/><ellipse cx="18" cy="18" rx="7.05" ry="16" transform="rotate(0 18 18)" stroke="#cec8ff"/><ellipse cx="18" cy="18" rx="7.4" ry="16" transform="rotate(24 18 18)" stroke="#cec8ff"/><ellipse cx="18" cy="18" rx="7.75" ry="16" transform="rotate(48 18 18)" stroke="#ffc499"/><ellipse cx="18" cy="18" rx="8.1" ry="16" transform="rotate(72 18 18)" stroke="#ffc499"/></svg><span>Autonomic <b>Telemetry</b></span></h1>
+        <nav class="hud-actions" aria-label="Session">
+          <button class="source-badge" id="source-badge" data-source="ambient" aria-haspopup="dialog"><span class="dot" aria-hidden="true"></span><span id="source-label">Ambient</span></button>
+          <button id="demo-button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span id="demo-label">Try a demo</span></button>
+          <button id="hud-eye" class="glyph" aria-label="Hide controls" title="Hide controls (H)" aria-keyshortcuts="H"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12Q12-3 22.5 12Q12 27 1.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button id="hud-full" class="glyph" title="Full screen" aria-label="Enter full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg></button>
+        </nav>
       </header>
       <nav class="mode-switch" aria-label="Choose your space">
-        <button id="work-mode" aria-pressed="true">Work</button
-        ><button id="rest-mode" aria-pressed="false">Rest</button>
+        <button id="work-mode" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg>Work</button>
+        <button id="rest-mode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z"/></svg>Rest</button>
       </nav>
+      <button id="recover-view" hidden aria-keyshortcuts="H"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/></svg><span>Show controls</span></button>
+
       <button
         class="timer-chip"
         id="timer-chip"
@@ -1451,103 +350,37 @@
           <path d="M12 9v4l2 2M9 2h6" /></svg
         ><span id="timer-chip-text"></span>
       </button>
-      <div class="intro">
-        <p class="eyebrow" id="eyebrow">A space for attention</p>
-        <h1 id="scene-title">Stay with the moment.</h1>
-        <p id="scene-subtitle">
-          A quiet companion for whatever has your attention.
-        </p>
-      </div>
-      <div class="arousal-center">
-        <button
-          class="arousal-button"
-          id="arousal-button"
-          aria-haspopup="dialog"
-        >
-          <span class="arousal-kicker" id="arousal-kicker">Shift · from your first 2 minutes</span>
-          <span class="arousal-number" id="arousal-value">—</span>
-          <span class="arousal-label" id="arousal-label"
-            >Waiting for your rhythm</span
-          >
-          <span class="reference-track" id="arousal-scale" hidden
-            ><span id="arousal-position"></span
-          ></span>
-          <span class="arousal-detail" id="arousal-legend" hidden
-            >0–100 · shift from your reference</span
-          >
-          <span class="arousal-detail" id="arousal-coverage"
-            >Connect a device to build your reference</span
-          >
-          <span class="arousal-detail" id="arousal-inspect"
-            >Experimental · reference &amp; signals ↗</span
-          >
-        </button>
-        <p id="arousal-trend"></p>
-      </div>
       <div class="scene-caption">
-        <button class="mode-action" id="mode-action" aria-pressed="false">
-          Elevation cue · off
-        </button>
         <p class="breath-cue" id="breath-cue" hidden></p>
-        <button class="source-badge" id="source-badge" data-source="ambient">
-          <span class="dot" aria-hidden="true"></span
-          ><span id="source-label">Ambient · no device connected</span>
-        </button>
         <p class="rest-trend" id="rest-trend"></p>
         <p class="rest-trend" id="rest-guide" hidden></p>
-        <p class="caption" id="scene-caption">Let the light move with you.</p>
+        <p class="caption" id="scene-caption"></p>
       </div>
       <div class="dock-wrap">
+        <div class="arousal-center">
+          <button class="arousal-button" id="arousal-button" aria-haspopup="dialog" aria-controls="arousal-sheet">
+            <span class="arousal-kicker" id="score-model">Inferred arousal</span>
+            <span class="reference-track" id="arousal-scale" hidden><span id="arousal-position"></span></span>
+            <span class="arousal-label" id="arousal-label">Waiting for a signal</span>
+            <span class="arousal-number" id="arousal-value">—</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>
+          </button>
+          <p id="arousal-trend"></p>
+          <span id="arousal-legend" hidden>0–100</span>
+          <span id="arousal-coverage" class="sr-only"></span>
+        </div>
         <nav class="dock" aria-label="Space controls">
-          <button
-            id="connect-button"
-            aria-haspopup="dialog"
-            aria-expanded="false"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 8v8M16 8v8M5 11v2M19 11v2M12 4v16" /></svg
-            ><span>Connect</span></button
-          ><button
-            id="timer-button"
-            aria-haspopup="dialog"
-            aria-expanded="false"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="13" r="8" />
-              <path d="M12 9v4l3 2M9 2h6" /></svg
-            ><span>Timer</span></button
-          ><button
-            id="space-button"
-            aria-haspopup="dialog"
-            aria-expanded="false"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 8h16M4 16h16" />
-              <circle cx="9" cy="8" r="2" fill="var(--sheet)" />
-              <circle cx="16" cy="16" r="2" fill="var(--sheet)" /></svg
-            ><span>Space</span>
-          </button>
-          <div class="dock-divider"></div>
-          <button
-            id="about-button"
-            aria-haspopup="dialog"
-            aria-label="About this space"
-            aria-expanded="false"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="8" />
-              <path d="M12 11v5M12 7h.01" /></svg
-            ><span>About</span>
-          </button>
-        </nav>
-        <p class="footer-note" id="footer-note">YOUR PACE. YOUR SPACE.</p>
-        <nav class="family" aria-label="Body Signal Labs">
-          <a href="../index.html">Body Signal Labs</a>
-          <a href="Autonomic_Telemetry_Console.html" aria-current="page">Autonomic Telemetry</a>
-          <a href="../endless-cockpit.html">Endless Cockpit</a>
-          <a href="../biofeedback-path-cockpit.html">Biofeedback Path Cockpit</a>
+          <button id="connect-button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></svg><span>Connect</span></button>
+          <button id="inspect-button" aria-haspopup="dialog" aria-expanded="false" aria-controls="arousal-sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg><span>Signals</span></button>
+          <button id="timer-button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 4V3m6 5 2-2m-8 4v4l3 2"/></svg><span>Timer</span></button>
+          <i class="dock-divider"></i>
+          <button class="mode-action" id="mode-action" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="action-icon" d="M5 17h14c-4-6 1-13-7-13s-3 7-7 13M11 20h2"/></svg><span id="action-name">Cue off</span></button>
+          <button id="space-button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><span>Space</span></button>
+          <button id="lab-button" title="Open Signal Lab in a new window"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14h18M6 14l5-5 3 3 7-8m-6 0h6v6"/></svg><span>Signal Lab</span></button>
+          <button id="about-button" aria-haspopup="dialog" aria-expanded="false" aria-label="About this space"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.6 2.6q-1.6 1-1.6 2.4m0 3h.01"/></svg><span>Guide</span></button>
         </nav>
       </div>
+
       <div class="rest-edge" id="rest-edge" role="group" aria-label="Rest controls" hidden>
         <button class="edge-button" id="rest-record" disabled>
           <span class="rec-dot" aria-hidden="true"></span
@@ -1562,12 +395,11 @@
     </main>
     <dialog class="sheet" id="connect-sheet" aria-labelledby="connect-title">
       <div class="sheet-head">
-        <h2 id="connect-title">Bring your rhythm.</h2>
+        <h2 id="connect-title">Wearables</h2>
         <button class="close" data-close aria-label="Close connection settings">
           <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
       </div>
-      <p class="sheet-intro">Wear your device. Let the light respond.</p>
       <div class="connection-note" id="relay-note">
         On iPhone, open the address shown by your nearby Mac bridge. On a
         supported computer, Muse can also connect directly.
@@ -1584,10 +416,10 @@
           height="140"
           style="border-radius: 12px; background: white; padding: 8px"
         />
-        <p style="font-size: 12px; color: var(--muted)">
+        <p style="color:var(--muted)">
           Open this space on your iPhone
         </p>
-        <a id="phone-url" style="font-size: 11px; overflow-wrap: anywhere"></a>
+        <a id="phone-url"></a>
       </div>
       <div class="device-card">
         <div class="device-icon">
@@ -1633,31 +465,29 @@
       <p style="margin: 20px 0 0">
         <a
           class="quiet-link"
-          href="https://patrickiben.github.io/body-signal-labs/field-guide.html#autonomic-apple-watch"
+          href="../field-guide.html#autonomic-apple-watch"
           target="_blank"
           rel="noopener"
           >Using Apple Watch? Setup notes ↗</a
         >
       </p>
-      <p class="section-label">Just exploring?</p>
       <button class="secondary wide" id="sheet-demo">
         Try synthetic signals
       </button>
-      <p class="sheet-intro" style="font-size: 11px; margin-bottom: 0">
+      <p class="sheet-intro" style="margin-bottom:0">
         Ambient light works without a wearable. Demo signals are generated
         examples, never measurements.
       </p>
     </dialog>
     <dialog class="sheet" id="timer-sheet" aria-labelledby="timer-title">
       <div class="sheet-head">
-        <h2 id="timer-title">A little time.</h2>
+        <h2 id="timer-title">Session timer</h2>
         <button class="close" data-close aria-label="Close timer">
           <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
       </div>
       <p class="sheet-intro">
-        Give this moment an ending, if you’d like. Your space stays open when
-        the time is up.
+        Choose a duration in minutes. The session stays open when the timer ends.
       </p>
       <div id="timer-setup">
         <div class="timer-options">
@@ -1670,7 +500,7 @@
           </button>
         </div>
         <label class="timer-custom"
-          >Or choose your own
+          >Custom duration
           <span
             ><input
               id="custom-minutes"
@@ -1685,9 +515,9 @@
         ><button class="primary wide" id="start-timer">Start timer</button>
         <p
           class="sheet-intro"
-          style="text-align: center; margin: 15px 0 0; font-size: 11px"
+          style="text-align:center;margin:15px 0 0"
         >
-          No timer is running until you choose one.
+          1 to 360 minutes
         </p>
       </div>
       <div id="timer-running" hidden>
@@ -1700,16 +530,14 @@
     </dialog>
     <dialog class="sheet" id="space-sheet" aria-labelledby="space-title">
       <div class="sheet-head">
-        <h2 id="space-title">Make it yours.</h2>
+        <h2 id="space-title">Space</h2>
         <button class="close" data-close aria-label="Close space settings">
           <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
       </div>
-      <p class="sheet-intro">A few small ways to settle in.</p>
       <div class="row">
         <div>
-          Rich color
-          <p>Luminous layers of color. Turn off for a softer field.</p>
+          Color intensity
         </div>
         <div class="color-choice" role="group" aria-label="Color intensity">
           <button id="soft-color" aria-pressed="false">Soft</button
@@ -1718,8 +546,8 @@
       </div>
       <div class="row">
         <div>
-          Less on screen
-          <p>Settle into the light. Hide the welcome text.</p>
+          Quiet mode
+          <p>Hide the tips and dim the controls.</p>
         </div>
         <button
           class="switch"
@@ -1755,22 +583,9 @@
           id="pause-toggle"
         ></button>
       </div>
-      <div class="row" id="space-cue-row">
-        <div>
-          Elevation cue
-          <p>In Work, an optional cue if your shift stays high.</p>
-        </div>
-        <button
-          class="switch"
-          role="switch"
-          aria-label="Elevation cue"
-          aria-checked="false"
-          id="space-cue"
-        ></button>
-      </div>
       <div class="row" id="breathing-row">
         <div>
-          A breath to follow
+          Breathing guide
           <p>4 seconds in, 6 seconds out. Optional pacing.</p>
         </div>
         <button
@@ -1787,145 +602,68 @@
     </dialog>
     <dialog class="sheet" id="arousal-sheet" aria-labelledby="arousal-title">
       <div class="sheet-head">
-        <h2 id="arousal-title">Your reference, your rhythm.</h2>
-        <button class="close" data-close aria-label="Close shift details">
+        <h2 id="arousal-title">Autonomic response</h2>
+        <button class="close" data-close aria-label="Close arousal details">
           <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
       </div>
-      <p class="sheet-intro">
-        An experimental estimate of physiological activation relative to your
-        own reference.
-      </p>
-      <p class="sheet-intro" id="arousal-scale-note">0–100 · shift from your reference</p>
+      <div class="ir" id="live-interval"></div>
       <div class="reference-summary">
-        <strong id="reference-state">Waiting for usable signals</strong>
-        <p id="reference-description">
-          Keep your wearable on while a fixed two-minute reference is gathered.
-          It stays fixed until you reset it.
-        </p>
-        <progress id="reference-progress" max="1" value="0"></progress>
+        <strong id="reference-state"></strong>
+        <progress id="reference-progress" max="1" value="0" aria-label="Calibration"></progress>
+        <p id="reference-description"></p>
       </div>
       <div class="reference-summary" id="guide-heart" hidden>
         <strong>With the breathing guide</strong>
         <p id="guide-heart-text"></p>
       </div>
-      <p class="estimate-footnote" id="model-explanation">
-        The original multivariate architecture combines cardiac, respiratory,
-        EEG, and covariance changes, with temporal-pattern modifiers. Zero is
-        the reference origin; higher values reflect a stronger response under those
-        terms. Covariance distance can respond to changes in either direction. The active terms and their weights are shown below.
-      </p>
-      <svg
-        id="arousal-history"
-        viewBox="0 0 300 70"
-        role="img"
-        aria-label="Recent shift readings"
-      >
-        <path
-          d="M0 65H300"
-          stroke="currentColor"
-          opacity=".2"
-          stroke-dasharray="3 5"
-        />
-        <path
-          id="arousal-history-line"
-          fill="none"
-          stroke="var(--accent)"
-          stroke-width="2"
-        />
-      </svg>
-      <p class="estimate-footnote" id="arousal-quality"></p>
-      <div id="arousal-components"></div>
-      <div id="live-analysis"></div>
-      <button class="secondary wide" id="export-live-session" style="margin:18px 0 4px">Export this analysis session</button>
-      <p class="estimate-footnote" id="session-recording-note">A local JSON download of feature frames and this model's provenance. Open it in Signal Lab to replay the same calculation.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0">
-        <button class="secondary" id="save-live-reference">Save reference</button>
-        <button class="secondary" id="open-live-reference">Open reference</button>
+      <details class="fold"><summary>Signal details</summary>
+        <div id="arousal-components"></div>
+      </details>
+      <details class="fold" id="analysis-fold"><summary>Signal analysis</summary><div id="live-analysis"></div></details>
+      <details class="fold" id="files-fold"><summary>Saved baselines</summary>
+        <div class="two-buttons">
+          <button class="secondary" id="save-live-reference">Save baseline</button>
+          <button class="secondary" id="open-live-reference">Load baseline</button>
+        </div>
+        <input type="file" id="live-reference-file" accept=".json,application/json" hidden />
+      </details>
+      <p id="session-recording-note" class="estimate-footnote"></p>
+      <div class="two-buttons panel-base">
+      <button class="primary" id="export-live-session">Export session</button>
+
+      <button class="secondary" id="reset-reference">New baseline</button>
       </div>
-      <input type="file" id="live-reference-file" accept=".json,application/json" hidden />
-      <div class="visual-key" aria-label="Visual key: smaller and cooler at lower index values; wider, brighter, warmer at higher values">
-        <span><i aria-hidden="true"></i>Lower · cooler</span>
-        <span><i aria-hidden="true"></i>Middle range</span>
-        <span><i aria-hidden="true"></i>Higher · warmer</span>
-      </div>
-      <p class="estimate-footnote">
-        A wider, brighter, warmer nebula means a higher estimate. The faint
-        dotted orbit marks the reference origin of zero. The cloud expands
-        beyond that orbit as the index rises; drifting stars are decorative.
-        Work shows a slowly orbiting galaxy. Rest softens it into a cloud, with
-        an optional separate breathing ring: 4 seconds in, 6 seconds out.
-      </p>
-      <button
-        class="secondary wide"
-        id="reset-reference"
-        style="margin-top: 18px"
-      >
-        Build a new reference
-      </button>
+
     </dialog>
     <dialog class="sheet" id="about-sheet" aria-labelledby="about-title">
       <div class="sheet-head">
-        <h2 id="about-title">Room to just be.</h2>
+        <h2 id="about-title">About Autonomic Telemetry</h2>
         <button class="close" data-close aria-label="Close about">
           <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
       </div>
-      <p class="about-text">
-        Keep this space beside your work, or let it fill the screen while you
-        rest. <strong>You don’t have to do anything to use it.</strong>
-      </p>
+      <p class="sheet-intro">Open Signals to see your reading and the past minute. Press H to hide or show controls.</p>
       <ul class="about-list">
-        <li>
-          <strong>Work</strong> watches your shift from your first 2 minutes continuously,
-          with an optional sustained-elevation cue. <strong>Rest</strong> adds
-          guided breathing and change since you entered. Both use the same
-          estimate.
-        </li>
-        <li>
-          <strong>With wearables,</strong> eligible cardiac and EEG features
-          feed a fixed-reference multivariate model. Covariance, temporal
-          patterns, and causal surprise are calculated alongside the estimate.
-          Respiratory input contributes when supplied. The estimate does
-          not directly measure thoughts; the light does not show individual
-          heartbeats.
-        </li>
-        <li>
-          <strong>Without a wearable,</strong> the light is ambient. Demo mode
-          uses synthetic signals and is always labeled.
-        </li>
-        <li>
-          <strong>Your space stays local.</strong> This page sends no readings
-          to a cloud service. A connected Mac relays nearby device data over
-          your local network.
-        </li>
+        <li><strong>Work</strong> moves the bright point clockwise as your reading rises. Turn on Cue for a reminder after a sustained rise.</li>
+        <li><strong>Rest</strong> shows your recent readings as layers of light. The passage widens and narrows with the breathing guide.</li>
+        <li><strong>Wearables</strong> let the light respond to changes from your baseline. Without a device, the light is ambient. Demo uses simulated signals.</li>
+        <li><strong>Privacy</strong> · Readings stay on your device or travel over your local network when you use the bridge.</li>
       </ul>
-      <p class="about-text">
-        <a
-          href="Autonomic_Telemetry_Signal_Lab.html"
-          target="_blank"
-          rel="noopener"
-          >Open Signal Lab ↗</a
-        ><br /><span style="font-size: 11px"
-          >Explore recordings, models, and device details.</span
-        >
+      <p class="guide-links">
+        <a href="Autonomic_Telemetry_Signal_Lab.html" target="_blank" rel="noopener">Signal Lab ↗</a>
+        <a href="../offline.html" target="_blank" rel="noopener">Offline Workbench ↗</a>
+        <a href="../field-guide.html#autonomic" target="_blank" rel="noopener">Field guide ↗</a>
       </p>
-      <p class="about-text" style="font-size: 11px">
-        Experimental device support. Not a medical instrument. Device setup and
-        signal details live in
-        <a
-          href="https://patrickiben.github.io/body-signal-labs/field-guide.html#autonomic"
-          target="_blank"
-          rel="noopener"
-          >the field guide ↗</a
-        >.
-      </p>
-      <p class="about-text" style="font-size: 11px">Work: wider, brighter, warmer = higher · orbit = reference</p>
-      <nav class="about-family" aria-label="Body Signal Labs">
-        <a href="../index.html">Body Signal Labs</a>
-        <a href="../endless-cockpit.html">Endless Cockpit</a>
-        <a href="../biofeedback-path-cockpit.html">Biofeedback Path Cockpit</a>
-      </nav>
+      <p>Experimental estimate. It cannot identify emotions or diagnose a condition.</p>
+      <details class="fold"><summary>Body Signal Labs</summary>
+        <nav class="related" aria-label="Body Signal Labs">
+          <a href="../index.html">Body Signal Labs</a>
+          <a href="../endless-cockpit.html">Endless Cockpit</a>
+          <a href="../biofeedback-path-cockpit.html">Biofeedback Path Cockpit</a>
+        </nav>
+      </details>
+
     </dialog>
     <!-- AROUSAL_ENGINE_START -->
 <style>
@@ -1948,6 +686,18 @@
 .math-lags p,.math-events p { font-size:12px; color:var(--muted); line-height:1.65; }
 .math-view .math-events { margin-top:12px; }
 @media(max-width:360px) { .math-grid { grid-template-columns:1fr; } }
+
+.ir {--trace:#a9e9ff;color:#dbe4fc;font-variant-numeric:tabular-nums}
+.ir [hidden] {display:none}
+.ir-reading,.ir-time {display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-transform:uppercase;letter-spacing:.09em}
+.ir-reading {padding:3px 0 12px;font-size:11px}
+.ir-reading [data-score] {color:var(--trace);font-size:22px;font-weight:450;letter-spacing:0}
+.ir-plot {display:block;width:100%;max-height:150px;overflow:visible}
+.ir-plot path {fill:none;stroke:var(--trace);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ir-plot .ir-grid {stroke:#cfddff29;stroke-width:1}
+.ir-plot circle {fill:var(--trace)}
+.ir-time {margin:3px 0 14px;color:#c4cce2;font-size:9.5px}
+#lab-interval {max-width:590px;margin:auto}
 
 </style>
 <script>
@@ -3485,7 +2235,7 @@
     const open=container.querySelector('details')?.open??false;
     container.replaceChildren();container.classList.add('math-view');
     container.append(el('h3',s.viewTitle||'Live mathematical state'));
-    container.append(el('p',`${s.modelVersion||'Multivariate model'} · ${s.weights?.coveredNominal??0} of 100 original weight points supported by this fixed profile. Available terms are normalized once when the reference is formed.`,'math-note'));
+    container.append(el('p',`${s.weights?.coveredNominal??0} of 100 original weight points supported by this fixed profile. Available terms are normalized once when the reference is formed.`,'math-note'));
     if(s.phase==='ready')container.append(el('p',`Current weighted sum ${fmt(s.baseScore,1)} × ${fmt(s.modifierMultiplier,3)} = ${fmt(s.rawScore,1)} after the 0–100 bound. Displayed index ${fmt(s.value,1)} uses the trailing five-second median.`,'math-equation'));
     if(s.reference?.resetNeeded?.length)container.append(el('p','New inputs are available: '+s.reference.resetNeeded.map(k=>names[k]||k).join(', ')+'. Build a new reference to include them.','math-notice'));
     const current=s.phase==='ready',grid=el('div',undefined,'math-grid');
@@ -3535,18 +2285,340 @@
   root.TelemetryAnalysisView=Object.freeze({render});
 })(globalThis);
 
+/* Robust pulse and EEG projection with a fixed personal baseline. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./multivariate-engine.js'));
+  else root.IntervalArousal = factory(root.TelemetryMultivariate);
+})(globalThis, function (original) {
+  'use strict';
+  if (original?.modelVersion !== 'multivariate-1') throw Error('Missing sensor analysis module');
+  const modelVersion = 'interval-iai-2';
+  const keys = ['heart_rate_bpm','pulse_rmssd_ms','pulse_sdnn_ms','eeg_beta_alpha'];
+  const direction = [1,-1,-1,1], floors = [3,5,5,.15];
+  const maxGap = 2000;
+  const sorted = xs => xs.slice().sort((a,b) => a-b);
+  const median = a => (a[(a.length-1)>>1]+a[a.length>>1])/2;
+  const positive = x => Math.max(0,x);
+
+  function fit(rows) {
+    return rows[0].x.map((_,j) => {
+      const center = median(sorted(rows.map(row => row.x[j])));
+      const deviations = sorted(rows.map(row => Math.abs(row.x[j]-center)));
+      return {key:keys[j], center, scale:Math.max(floors[j],1.4826*median(deviations)),
+        quiet:deviations[Math.ceil(.9*rows.length)-1]};
+    });
+  }
+  function project(x,anchor) {
+    const signed = anchor.map(({center,scale,quiet},j) => {
+      const d = direction[j]*(x[j]-center);
+      return Math.sign(d)*Math.min(1,positive(Math.abs(d)-quiet)/(4*scale));
+    });
+    const [rate,rmssd,sdnn,eeg=null] = signed;
+    const optical = (rate+(rmssd+sdnn)/2)/2;
+    const response = eeg===null ? positive(optical) :
+      (positive((optical+eeg)/2)+positive(Math.min(optical,eeg)))/2;
+    return {signed,optical,eeg,response:100*response};
+  }
+  function create({now=Date.now,synthetic=false}={}) {
+    const source=synthetic?'synthetic':'device-reported';
+    const legacy=original.create({now,synthetic});
+    let train,anchors,current,until,last,receipt,eegReceipt,reason,sampleAt;
+    function interrupt() {
+      current=null;sampleAt=null;until=-Infinity;train=[];
+    }
+    function reset() {
+      legacy.reset();interrupt();anchors=null;reason='';
+      last=receipt=eegReceipt=-Infinity;
+    }
+    reset();
+    function hold(message,t=now()) {
+      reason=message;interrupt();
+      if(t>last && legacy.ingest({source,received_at:t,motion:1,quality:{}})) last=t;
+      else if(!anchors) legacy.reset();
+      return false;
+    }
+    function ingest(frame) {
+      const stamp=now(),t=frame?.received_at;
+      if(frame?.type!=='features'||frame.source!==source||!Number.isFinite(t)||t<=last)return false;
+      if(t>stamp+100||t<stamp-5000)return hold('Waiting for current data',stamp);
+      const q=frame.quality||{};
+      const fresh=k=>q[k]?.valid===true && Number.isFinite(q[k].received_at) &&
+        q[k].received_at<=Math.min(t,stamp)+100 && q[k].received_at>=stamp-5000 &&
+        typeof q[k].source==='string' && !!q[k].source.trim() && q[k].source.length<=200 &&
+        (synthetic || q[k].source_kind==='device-reported');
+      const [hr,pulse,sd,eeg]=keys.map(k=>q[k]);
+      if((!synthetic&&!fresh('motion'))||!Number.isFinite(frame.motion)||frame.motion<0||frame.motion>.05)
+        return hold('Keep still · checking motion',t);
+      if(!keys.slice(0,3).every(fresh))
+        return hold('Waiting for two agreeing optical channels · 32 s of quiet data',t);
+      const optical=/^muse:(athena|classic|unknown):optical-channel-\d+$/.exec(pulse.source);
+      if((!synthetic&&(!optical||hr.source!==pulse.source+':pulse-rate'||sd.source!==pulse.source||
+          pulse.corroboration!=='optical-channel agreement'))||
+          hr.received_at!==pulse.received_at||sd.received_at!==pulse.received_at||
+          pulse.received_at<=receipt||!Number.isFinite(frame.heart_rate_bpm)||
+          frame.heart_rate_bpm<25||frame.heart_rate_bpm>240||
+          ![frame.pulse_rmssd_ms,frame.pulse_sdnn_ms].every(v=>Number.isFinite(v)&&v>=0&&v<=500))
+        return hold('Optical support missing or repeated',t);
+      const eegOK=fresh(keys[3]) && (synthetic||(eeg.source.startsWith('muse:'+optical[1]+':eeg:') &&
+        /^[0-3](,[0-3]){1,3}$/.test(eeg.source.split(':')[3]) && eeg.source.split(':').length===4 &&
+        new Set(eeg.source.split(':')[3].split(',')).size===eeg.source.split(':')[3].split(',').length)) &&
+        eeg.received_at>eegReceipt && Number.isFinite(frame.eeg_beta_alpha) &&
+        frame.eeg_beta_alpha>=.000001 && frame.eeg_beta_alpha<=1000;
+      const f={...frame,resp_rate_brpm:null,eeg_beta_alpha:eegOK?frame.eeg_beta_alpha:null};
+      if(!legacy.ingest(f))return false;
+      last=t;
+      const snap=legacy.snapshot(stamp), ref=snap.reference;
+      if(!ref.ready) anchors=null;
+      if(snap.phase!=='ready' && snap.phase!=='calibrating') {
+        interrupt();reason='Signal held · check fit and stay still';return true;
+      }
+      if(snap.research.received_at!==t)return true;
+      receipt=pulse.received_at;
+      const hasEEG=ref.channels.includes(keys[3]);
+      if(hasEEG)eegReceipt=eeg.received_at;
+      const x=keys.slice(0,hasEEG?4:3).map(k=>f[k]);
+      if(!anchors && train[0]?.t!==ref.start)interrupt();
+      const contiguous=current!==null && Math.max(stamp,t)<=until && t-sampleAt<=maxGap;
+      until=Math.min(t,receipt,synthetic?t:q.motion.received_at,hasEEG?eegReceipt:t)+5000;
+      sampleAt=t;reason='';
+      if(!anchors){
+        train.push({t,x});current=null;
+        if(!ref.ready)return true;
+        if(train.length!==ref.count||train[0].t!==ref.start||t!==ref.end)
+          throw Error('Calibration observations differ from the frozen reference');
+        const mid=(ref.start+ref.end)/2;
+        anchors=[train,train.filter(r=>r.t<mid),train.filter(r=>r.t>=mid)].map(fit);
+        train=[];
+        return true;
+      }
+      current={views:anchors.map(a=>project(x,a)),contiguous};
+      return true;
+    }
+    function snapshot(stamp=now()) {
+      const v1=legacy.snapshot(stamp),r=v1.reference;
+      const live=stamp<=until && v1.phase==='ready' && sampleAt===v1.research.received_at;
+      const estimate=live && current ? structuredClone(current) : null;
+      const phase=live ? (estimate?.contiguous?'ready':'warming') :
+        (v1.phase==='ready'||(v1.phase==='calibrating'&&stamp>until)?'held':v1.phase);
+      const {ready,progress,seconds,requiredSeconds,requiredSamples,channels,resetNeeded,start,end,count}=r;
+      return {modelVersion,source,phase,sampleAt,until,reason,
+        reference:{ready,progress,seconds,requiredSeconds,requiredSamples,channels,resetNeeded,start,end,count,
+          anchors:anchors?structuredClone(anchors):null},
+        estimate};
+    }
+    return Object.freeze({ingest,snapshot,reset,hold});
+  }
+  return Object.freeze({modelVersion,create});
+});
+
+(function(root, factory) {
+  if(typeof module==='object' && module.exports)
+    module.exports=factory(require('./arousal-index.js'),require('./multivariate-engine.js'));
+  else root.TelemetryResponse=factory(root.IntervalArousal,root.TelemetryMultivariate);
+})(globalThis, function(V2,V1){
+  'use strict';
+  if(V2.modelVersion!=='interval-iai-2'||V1.modelVersion!=='multivariate-1')throw Error('Unexpected Telemetry engines');
+  const version='telemetry-support-1';
+  const num=Number.isFinite, P='pulse_rmssd_ms', S='pulse_sdnn_ms', H='heart_rate_bpm', E='eeg_beta_alpha';
+  const median=xs=>{const v=xs.slice().sort((a,b)=>a-b);return (v[(v.length-1)>>1]+v[v.length>>1])/2};
+
+  // For every superlevel set, require the current connected run to span
+  // time on ALL clocks. Compute the integral by summing nested shells.
+  function integrate(rows){
+    const end=rows.at(-1);
+    if(!end||rows.length<2)return null;
+    const floors=end.levels.slice(), sums=floors.map(()=>0);
+    let prior=0;
+    for(let k=rows.length-2;k>=0;k--){
+      const row=rows[k];
+      const duration=Math.min(4000,...end.clocks.map((t,i)=>t-row.clocks[i]));
+      for(let j=0;j<sums.length;j++){
+        floors[j]=Math.min(floors[j],row.levels[j]);
+        sums[j]+=floors[j]*(duration-prior)/4000;
+      }
+      prior=duration;
+      if(duration===4000)break;
+    }
+    const values=sums.map(x=>Math.min(100,x));
+    return {values,low:Math.min(...values),high:Math.max(...values),span:prior};
+  }
+  function museFrame(f,synthetic){
+    if(synthetic)return f;
+    const q=f.quality||{},p=q[P],s=q[S],h=q[H];
+    if(q.motion?.source!=='muse:accelerometer-vector-rms')return null;
+    const match=/^muse:(classic|athena|unknown):optical-channel-([0-9]|1[0-5])$/.exec(p?.source);
+    if(!match||p.source!==s?.source||p.corroboration!=='optical-channel agreement'||
+       s.corroboration!=='optical-channel agreement'||s.received_at!==p.received_at||
+       p.source_kind!=='device-reported'||s.source_kind!=='device-reported'||
+       !p.valid||!s.valid||p.channel!==+match[2]||s.channel!==p.channel||
+       p.protocol!==match[1]||s.protocol!==p.protocol||!num(p.pulse_rate_bpm)||
+       s.pulse_rate_bpm!==p.pulse_rate_bpm)return null;
+    if(h?.source===p.source+':pulse-rate'){
+      if(f[H]!==p.pulse_rate_bpm)return null;
+      return f;
+    }
+    if(h?.source!=='hume:device-reported-heart-rate'||h.source_kind!=='device-reported'||
+       h.valid!==true||!num(f[H])||f[H]<25||f[H]>240||!num(h.received_at)||
+       h.received_at>f.received_at+100||f.received_at-h.received_at>5000||
+       Math.abs(f[H]-p.pulse_rate_bpm)>Math.max(8,.15*f[H]))return null;
+    return {...f,[H]:p.pulse_rate_bpm,quality:{...q,[H]:{...p,source:p.source+':pulse-rate'}}};
+  }
+  // Local clock for freshness and frame time. Also preserve unshifted,
+  // server-side receipts when the relay has translated clocks.
+  function clocks(f,withEEG,synthetic){
+    const q=f.quality, pulse=q[P], motion=synthetic?f:q.motion;
+    const picked=[f,pulse,motion,...(withEEG?[q[E]]:[])];
+    let times=picked.map(v=>v?.received_at);
+    if(!times.every(num))return null;
+    const origins=picked.map(v=>v?.origin_received_at);
+    if(origins.some(x=>x!=null)){
+      if(!origins.every(num))return null;
+      const offset=origins[0]-times[0];
+      if(origins.some((t,i)=>Math.abs(t-times[i]-offset)>1)||
+         q[S]?.origin_received_at!==origins[1]||q[H]?.origin_received_at!==origins[1])return null;
+      times=times.concat(origins);
+    }
+    return times;
+  }
+  function create({now=Date.now,synthetic=false,demo=false}={}){
+    let v2,internalNow,seed,selected,rows,previous,result,history,error,token;
+    function reset(preview=false){
+      v2=V2.create({synthetic,now:()=>internalNow??now()});
+      seed=preview&&synthetic;selected=seed;previous=result=null;
+      rows=[];history=[];error='';token=null;
+    }
+    reset(demo);
+    function clearRun(why){
+      rows=[];result=null;history=[];error=why;
+    }
+    function breakStream(){
+      const active=selected;reset(false);selected=active;
+    }
+    function ingest(input){
+      const t=input?.received_at;
+      if(!num(t)||input.source!==(synthetic?'synthetic':'device-reported'))return;
+      const q=input.quality||{};
+      if(!selected&&!synthetic&&q.motion?.source==='muse:accelerometer-vector-rms'&&
+         /^muse:.*:optical-channel-/.test(q[P]?.source||''))selected=true;
+      if(seed){
+        // Fixed synthetic prelude, derived from the first observation time.
+        // Replay uses the same generator. No prelude on personal sessions.
+        seed=false;
+        try{
+          for(let i=122;i>=1;i--){
+            internalNow=t-i*1000;
+            ingest(V1.demoFrame(internalNow,0));
+          }
+        }finally{internalNow=null}
+      }
+      const f=museFrame(input,synthetic);
+      if(!f){
+        if(selected)v2.hold('Waiting for two agreeing Muse optical channels',t);
+        clearRun('Needs two agreeing Muse optical channels');previous=null;
+        return;
+      }
+      const ok=v2.ingest(f),s=v2.snapshot();
+      if(!ok||!s.estimate){
+        clearRun(s.reason||'');previous=null;token=null;return;
+      }
+      if(s.sampleAt!==t)return; // ignored fast frame
+      const stamp=clocks(f,s.reference.channels.includes(E),synthetic);
+      const key=s.reference.start+'|'+s.reference.channels.join();
+      if(key!==token){clearRun('');previous=null;token=key}
+      if(!stamp){clearRun('Inconsistent receipt times');previous=null;return}
+      const gaps=previous&&previous.length===stamp.length?stamp.map((x,i)=>x-previous[i]):null;
+      if(!gaps||gaps.some(x=>x>2000||x<=0)||!s.estimate.contiguous){
+        clearRun(gaps?.some(x=>x<=0||x>2000)?'Signal timing interrupted. Rebuilding the four-second window.':'');
+        if(gaps?.some(x=>x<=0))return; // keep the high-water mark
+      }
+      previous=stamp;
+      rows.push({clocks:stamp,levels:s.estimate.views.map(v=>v.response)});
+      while(rows.length>1&&rows[1].clocks[0]<=t-4000)rows.shift();
+      result=integrate(rows);
+      if(result&&s.phase==="ready"){
+        error='';
+        history.push({timestamp:t,value:result.low});
+        history=history.filter(row=>row.timestamp>=t-70000).slice(-145);
+      }
+    }
+    function snapshot(at=now()){
+      const s=v2.snapshot(at), supported=s.phase==='ready'?result:null;
+      return {selected,reference:s.reference,phase:s.phase,reason:error||s.reason,
+        supported:supported?.low??null,high:supported?.high??null,span:supported?.span??null,
+        sampleAt:s.sampleAt};
+    }
+    function display(original,at=now(),info=snapshot(at)){
+      if(!info.selected)return original;
+      const value=info.supported, ready=num(value), ref=info.reference;
+      const phase=ready?'ready':info.phase==='ready'?'held':info.phase;
+      const series=ready?history.map(p=>({...p})):[];
+      let sustainedSeconds=0;
+      for(let i=series.length-1;i>=0 && series[i].value>=68;i--)
+        sustainedSeconds=(series.at(-1).timestamp-series[i].timestamp)/1000;
+      const recent=series.filter(p=>at-p.timestamp<=10000),prior=series.filter(p=>at-p.timestamp>=50000&&at-p.timestamp<=70000);
+      const delta=recent.length>=3&&prior.length>=3?median(recent.map(p=>p.value))-median(prior.map(p=>p.value)):null;
+      return {modelVersion:version,source:original.source,track:'optical',sustainedSeconds,
+        phase,value,label:'Sustained change',history:series,reference:ref,
+        reason:info.reason||(phase==='warming'?'Collecting a second observation':phase==='stale'||phase==='held'?'Waiting for fresh, aligned signals':
+          !ready?'Waiting for Muse optical data':''),
+        coverage:ref.channels.includes(E)?'Pulse + EEG':'Pulse only',
+        trend:{delta,direction:delta===null?'unavailable':delta>2?'rising':delta< -2?'falling':'steady'}};
+    }
+    return Object.freeze({ingest,snapshot,display,reset,breakStream});
+  }
+  return Object.freeze({create,version});
+});
+
+(function(){
+  'use strict';
+  function mount(el,live){
+    el.innerHTML=`
+      ${live?'<div class="ir-reading"><span data-source></span><span><strong data-score>—</strong> / 100</span></div>':''}
+      <div data-trace hidden>
+        <svg class="ir-plot" viewBox="0 0 300 80" role="img" aria-label="Response over the last 60 seconds">
+          <path class="ir-grid" d="M2 4H298M2 40H298M2 76H298"/>
+          <path data-plot/>
+          <circle r="2.7"/>
+        </svg>
+        <div class="ir-time"><span>60 s ago</span><span>${live?'Now':'Cursor'}</span></div>
+      </div>`;
+  }
+  function render(el,a){
+    const score=el.querySelector('[data-score]');
+    const ready=Number.isFinite(a.value);
+    if(score){
+      const device=a.track==='optical'?a.coverage:a.reference?.channels?.length===1?'Heart rate':'Live signals';
+      el.querySelector('[data-source]').textContent=a.source==='synthetic'?'Demo':ready?device:
+        a.phase==='calibrating'?'Calibrating':a.phase==='held'?'Signal paused':'Waiting for signals';
+      score.textContent=ready?a.value.toFixed(1):'—';
+    }
+    const points=a.history||[], end=points.at(-1)?.timestamp;
+    const trace=el.querySelector('[data-trace]');
+    trace.hidden=!ready||points.length<2;
+    if(trace.hidden)return;
+    let prior=-Infinity,d='',x,y;
+    for(const p of points){
+      if(p.timestamp<end-60000||!Number.isFinite(p.value))continue;
+      x=(298-(end-p.timestamp)*296/60000).toFixed(2);
+      y=(76-p.value*.72).toFixed(2);
+      d+=(p.timestamp-prior>(a.track==='optical'?2000:5000)?'M':'L')+x+' '+y;
+      prior=p.timestamp;
+    }
+    el.querySelector('[data-plot]').setAttribute('d',d);
+    const dot=el.querySelector('circle');
+    dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+  }
+  window.IntervalView=Object.freeze({mount,render});
+})();
+
 </script>
 <!-- AROUSAL_ENGINE_END -->
 <!-- REST_LATTICE_START -->
 <script>
-/* Rest scene: a lattice of light strands seen through a point-mass gravitational lens.
-   Depth is session time. Each layer of cross strands is one moment of the session, newest
-   nearest; long threads run back through every layer. A moment's estimate sets its warmth and
-   how many of its strands are lit. Every view ray is bent by the thin-lens deflection of a
-   point mass, alpha = thetaE^2 / theta, which weakens with angular distance from the mass. That
-   gives the Einstein ring, the doubled and smeared images near it, and a dark core where light
-   is captured. A per-region limiter, ported from the generative AV labs, caps how fast any large
-   area may change brightness, so slow light never becomes a flash. Browser only. */
+/* Rest scene. The estimate sets warmth and density. Newer session samples sit
+   closer to the camera. A thin lens, differential rotation and ribbons of
+   light surround the passage. Breath changes geometry independently of the
+   measure. Float targets allow region-by-region luminance limiting. */
 (function (root) {
   "use strict";
   const MAX_MOMENTS = 256;
@@ -3562,7 +2634,7 @@ in vec2 vUv; out vec4 o;
 uniform vec2 uRes, uLens, uDrift;
 uniform vec3 uCam;
 uniform float uThetaE, uShadow, uWave, uWaveGain, uShift, uFirst, uMomentCount, uHashBase,
-  uWarm, uFade, uPix, uStars, uBand, uDirect;
+  uWarm, uFade, uTime, uGain, uPix, uStars, uBand, uDirect;
 uniform int uPlanes, uSteps;
 uniform sampler2D uMoments;
 
@@ -3575,39 +2647,114 @@ float fbm(vec2 p, float octaves){ float a = .5, s = 0.;
   for (int i = 0; i < 4; i++) { if (float(i) >= octaves) break; s += a * vnoise(p); p = p * 2.03 + 17.1; a *= .5; }
   return s; }
 
-const vec3 COOL = vec3(.16, .52, 1.0), WARM = vec3(1.0, .46, .14), NONE = vec3(.34, .36, .50), THREAD = vec3(.42, .52, .86);
+const vec3 ICE = vec3(.076,.58,1.), FIRE = vec3(1.,.376,.064), IRIS = vec3(.465,.117,.89);
+
+mat2 rotate(float a) { float c=cos(a),s=sin(a); return mat2(c,s,-s,c); }
+float bell(float x){return exp(-x*x);}
+float fall(float x){return 1./(1.+x*x);}
+float distLine(float x){return abs(fract(x+.5)-.5);}
+vec3 temperature(float s){
+  return s<0.?vec3(.43,.46,.76):mix(mix(ICE,vec3(.7,.36,.95),smoothstep(.02,.58,s)),FIRE,smoothstep(.45,.99,s));
+}
+
+// A ray hits each ribbon at a different depth. Evaluate in turns so the
+// two sides of the angular seam share the same contours, including the knots.
+vec3 weave(vec2 ray, float layer, float travel, float level, vec3 dye){
+  vec2 p=rotate(layer*1.73+.16*sin(travel*.43+layer))*ray;
+  float range=sqrt(dot(p,p)+.0003);
+  float z=(.86+.33*layer)/range;
+  vec2 n=p/range;
+  float phi=atan(p.y,p.x+1e-8);
+  float winding=phi+.26*z+.11*sin(.83*z+layer)-.085*travel;
+  float side=cos(winding);
+  float strength=smoothstep(-.62,.94,side);
+  float along=18.*winding/6.28318531+.46*n.y+.48*layer;
+  float across=2.75*log(1.+z)+1.55*n.x+.45*sin(2.*phi+layer+.4*z)+.54*travel;
+  float a=distLine(along), b=distLine(across);
+  float du=clamp(fwidth(along),.001,1.), dv=clamp(fwidth(across),.001,1.);
+  // Use the unit vector for the angular derivative across atan's cut.
+  if (du>.8) du=min(1.,length(fwidth(vec2(sin(winding),cos(winding))))*2.865);
+  float x=.016+.53*du, y=.018+.55*dv;
+  float strand=fall(a/x)*.016/x, gate=fall(b/y)*.018/y;
+  float fringe=.011*fall(a/.135)+.011*fall(b/.13);
+  float knot=fall(a/(x+.065))*fall(b/(y+.058));
+  float pin=fall(a/(x+.004))*fall(b/(y+.005));
+  float fold=cos(winding+.5*sin(.59*z-travel*.23)+.53*layer);
+  float ridge=fall((fold-.78)/.083);
+  float fine=distLine(3.*along+.19*n.x+.23*sin(.8*across));
+  vec3 tint=layer<.5?ICE:layer<1.5?FIRE:IRIS;
+  tint=mix(tint,dye,.08+.28*level);
+  float light=(.17+.53*strength)*(.86+1.73*ridge);
+  float weaveLight=.34*strand+.24*gate+fringe+.36*knot+.017*ridge;
+  float silk=fall(fine/(.024+du))*(.024/(.024+du));
+  float fog=exp(-z*.105)*smoothstep(.34,1.36,z);
+  float flash=1.+uWaveGain*.87*bell((z-uWave)/1.7);
+  return fog*light*flash*(tint*(weaveLight+(.028+.16*ridge)*silk)+mix(tint,vec3(1.),.58)*(1.72*pin+.068*knot));
+}
+
+// Drifting particles lie at a sequence of depths, so nearby ones pass
+// overhead while the background sky remains at optical infinity.
+vec3 motes(vec2 ray, float phase){
+  vec3 dust=vec3(0.);
+  float f=fract(phase), base=floor(phase);
+  for(int i=0;i<6;i++){
+    float z=float(i)+1.-f;
+    vec2 point=(ray*z+uCam.xy)*3.9+(base+float(i))*vec2(8.3,18.9);
+    vec2 cell=floor(point), j=h22(cell);
+    vec2 offset=fract(point)-(.18+.64*h22(cell+5.2));
+    vec2 rad=normalize(ray+vec2(.00001));
+    float aa=min(length(fwidth(point)),.28);
+    float w=.009+j.x*j.x*.014;
+    float sigma=sqrt(w*w+.18*aa*aa);
+    float tail=dot(offset,rad)/(.011+sigma);
+    float crosswise=dot(offset,vec2(rad.y,-rad.x))/sigma;
+    float m=tail*tail+crosswise*crosswise;
+    float amp=smoothstep(.15,.88,z)*(1.-smoothstep(3.1,6.,z))*pow(j.y,4.);
+    vec3 tint=mix(vec3(.46,.71,1.),vec3(1.,.77,.49),j.x);
+    dust+=amp*tint*(1.45*exp(-m)+.085*exp(-m*.087))*w*w/(sigma*sigma);
+  }
+  return dust;
+}
 
 void main(){
-  float side = min(uRes.x, uRes.y);
-  vec2 p = (gl_FragCoord.xy - .5 * uRes) / side * 1.15;
-  // Thin-lens deflection of a point mass: beta = theta - thetaE^2 theta / |theta|^2.
-  vec2 th = p - uLens;
-  float r = length(th);
-  vec2 q = p;
-  float captured = 1.;
-  if (uThetaE > 0.) {
-    q = uLens + th - uThetaE * uThetaE * th / max(r * r, 1e-6);
-    captured = smoothstep(uShadow * uThetaE * .78, uShadow * uThetaE * 1.22, r);
-  }
-  // Source-plane size of this pixel: the lens squeezes some regions hard, and detail there is
-  // averaged instead of aliasing into shimmer.
-  float squeeze = clamp(length(fwidth(q)) / max(length(fwidth(p)), 1e-6), .05, 60.);
-  float pix = uPix * squeeze;
-  vec3 d = normalize(vec3(q, 1.));
-  float cy = cos(uDrift.x), sy = sin(uDrift.x), cp = cos(uDrift.y), sp = sin(uDrift.y);
-  d = vec3(cy * d.x + sy * d.z, d.y, -sy * d.x + cy * d.z);
-  d = vec3(d.x, cp * d.y - sp * d.z, sp * d.y + cp * d.z);
-  float dz = max(d.z, .2);
-  vec3 col = vec3(0.);
-  float w = .0075;
-  vec2 home = floor(uCam.xy);
-
+  float side=min(uRes.x,uRes.y);
+  vec2 p=(gl_FragCoord.xy-.5*uRes)/side*1.15;
+  vec2 th=p-uLens;
+  float r=length(th), ein=uThetaE, clock=uTime;
+  float level=max(0.,uWarm);
+  vec3 dye=temperature(uWarm);
+  float power=uWarm<0.?1.07:.82+level*1.12;
+  // Point-mass bending, followed by differential rotation as rays pass
+  // the throat. The opposite sign gives the inverted image inside it.
+  float rotation=(1.38+2.24*ein+.11*sin(clock*.135))/(1.+7.4*r*r)-.24;
+  vec2 q=uLens+rotate(rotation)*th*(1.-ein*ein/max(r*r,1e-6));
+  float captured=smoothstep(uShadow*ein*.72,uShadow*ein*1.26,r);
+  float squeeze=clamp(length(fwidth(q))/max(length(fwidth(p)),1e-6),.05,60.);
+  float pix=uPix*squeeze;
+  vec3 d=normalize(vec3(q,1.));
+  d.xz=rotate(-uDrift.x)*d.xz;
+  d.yz=rotate(uDrift.y)*d.yz;
+  float dz=max(d.z,.2);
+  vec2 sv=d.xy/dz;
+  float travel=clock*.41;
+  vec3 col=vec3(0.);
+  // Sweeping planes along three different axes. They share the lens,
+  // with a closer band of filaments passing between it and the viewer.
+  vec2 foreground=rotate(rotation*.76)*th+uLens+vec2(uDrift.x,-uDrift.y);
+  col+=weave(foreground+vec2(.10,-.025),0.,travel,level,dye);
+  col+=weave(sv+vec2(-.065,.074),1.,travel,level,dye);
+  col+=weave(sv+vec2(.038,-.093),2.,travel,level,dye)*.64;
+  col*=power;
+  col+=motes(mix(foreground,sv,.36),travel)*(.7+.6*level);
+  float w=.0031;
+  vec2 home=floor(uCam.xy);
   // Moment layers: square frames of cross strands, one layer per moment, newest nearest.
   for (int k = 0; k < 64; k++) {
     if (k >= uPlanes) break;
     float z = .55 + float(k) + uShift;
     float t = (z - uCam.z) / dz;
     vec2 hp = uCam.xy + d.xy * t;
+    if (dot(hp-uCam.xy,hp-uCam.xy)>48.) break;
     vec4 m = float(k) < uMomentCount ? texelFetch(uMoments, ivec2(k, 0), 0) : vec4(0.);
     bool encoded = m.g > .5;
     float fp = t * pix;
@@ -3617,33 +2764,34 @@ void main(){
     vec2 cell = floor(hp);
     float key = uHashBase - float(k);
     float density = encoded ? .04 + .30 * m.r : .03;
-    // The frame around the viewer's own corridor is always lit, so every moment reads as a layer.
-    vec2 rl = floor(hp + .5) - home;
-    float frameX = cell.x == home.x && (rl.y == 0. || rl.y == 1.) ? 1. : 0.;
-    float frameY = cell.y == home.y && (rl.x == 0. || rl.x == 1.) ? 1. : 0.;
-    float litX = max(frameX, step(h31(vec3(cell.x, floor(hp.y + .5), key + .37)), density));
-    float litY = max(frameY, step(h31(vec3(floor(hp.x + .5), cell.y, key + .71)), density));
-    vec2 off = hp - uCam.xy;
-    float radial = exp(-dot(off, off) / 7.);
-    float lx = a * exp(-g.y * g.y / (we * we)) * litX;
-    float ly = a * exp(-g.x * g.x / (we * we)) * litY;
-    float node = a * a * exp(-dot(g, g) / (5. * we * we)) * max(litX, litY) * 1.7;
-    vec3 c = encoded ? mix(COOL, WARM, m.r) : NONE;
-    float bright = (encoded ? .5 + .5 * m.r : .26) * radial;
-    float fog = exp(-t * .072);
-    float near = smoothstep(.3, 1.25, t);
-    float e = (z - uWave) / 1.5;
-    float wave = 1. + uWaveGain * exp(-e * e);
-    float first = k == 0 ? uFirst : 1.;
-    col += c * ((lx + ly) * .42 + node * (encoded ? 1.1 : .45)) * bright * fog * near * wave * first;
+    // Round caps extend through all four quadrants of a crossing.
+    // The random transverse strands taper at both ends of their own segment.
+    vec2 nearest=floor(hp+.5), rel=nearest-home;
+    vec2 outside=max(abs(hp-home-.5)-.5,0.);
+    bool insideX=rel.x==0.||rel.x==1., insideY=rel.y==0.||rel.y==1.;
+    vec2 fade=smoothstep(vec2(0.),vec2(.072),g);
+    float litX=max(insideY?bell(outside.x/we):0.,fade.x*step(h31(vec3(cell.x,nearest.y,key+.37)),density));
+    float litY=max(insideX?bell(outside.y/we):0.,fade.y*step(h31(vec3(nearest.x,cell.y,key+.71)),density));
+    float joint=(insideX&&insideY)?1.:step(h31(vec3(nearest,key+.28)),density);
+    vec2 off=hp-uCam.xy;
+    float radial=exp(-dot(off,off)/5.);
+    float lx=a*bell(g.y/we)*litX, ly=a*bell(g.x/we)*litY;
+    float dist2=dot(g,g)/(we*we);
+    float node=joint*a*a*(exp(-dist2*.22)*2.7+.21*exp(-dist2*.012));
+    vec3 c=encoded?temperature(m.r):mix(IRIS,ICE,.52);
+    float bright=(encoded?.58+.57*m.r:.29)*radial;
+    float fog=exp(-t*.086);
+    float near=smoothstep(.3,1.26,t);
+    float wave=1.+uWaveGain*bell((z-uWave)/1.45);
+    float first=k==0?uFirst:1.;
+    col+=(c*(lx+ly)*.39+mix(c,vec3(1.),.22)*node)*bright*fog*near*wave*first;
   }
-
   // Threads: long strands along depth through every layer, found by walking grid cells along
   // the ray's sideways path. Each thread is counted once, from the cell holding its closest point.
   float len2 = length(d.xy);
   if (len2 > 1e-4) {
     vec2 u = d.xy / len2, ro = uCam.xy;
-    float smax = 46. * len2;
+    float smax = min(46. * len2, 8.6);
     vec2 cell = floor(ro);
     vec2 sgn = vec2(u.x >= 0. ? 1. : -1., u.y >= 0. ? 1. : -1.);
     vec2 inv = 1. / max(abs(u), vec2(1e-5));
@@ -3665,45 +2813,51 @@ void main(){
         float strength = .35 + .65 * h21(P + 17.);
         float e = (z - uWave) / 1.5;
         float wave = 1. + uWaveGain * 1.2 * exp(-e * e);
-        col += THREAD * I * strength * exp(-t * .072 - dot(rel, rel) / 10.) * smoothstep(.3, 1.4, t) * wave * .22;
+        col += mix(ICE,dye,.4) * power * I * strength * exp(-t * .072 - dot(rel, rel) / 10.) * smoothstep(.3, 1.4, t) * wave * .28;
       }
       if (sNext.x < sNext.y) { sIn = sNext.x; cell.x += sgn.x; sNext.x += inv.x; }
       else { sIn = sNext.y; cell.y += sgn.y; sNext.y += inv.y; }
     }
   }
 
-  // Far light and sky, behind the lattice. The light at the far end sits close to the mass, so
-  // the lens draws it into the Einstein ring.
-  vec2 sv = d.xy / dz;
-  float cr2 = dot(sv, sv);
-  vec3 coreC = uWarm < 0. ? vec3(.58, .62, .80) : mix(vec3(.42, .70, 1.), vec3(1., .60, .30), uWarm);
-  col += coreC * (exp(-cr2 / .0024) * .7 + exp(-cr2 / .024) * .11) * (1. + uWaveGain * .6 * smoothstep(8., 14., uWave));
-  if (uBand > 0.) {
-    vec2 bv = vec2(sv.x * .97 + sv.y * .24, -sv.x * .24 + sv.y * .97);
-    float n = fbm(bv * 3.1 + 4.2, uBand);
-    float by = (bv.y + .05 * sin(bv.x * 2.3)) / .16;
-    float band = exp(-by * by) * (.45 + .9 * n) * (1. - .55 * smoothstep(.55, .75, fbm(bv * 7.3, uBand)));
-    col += vec3(.30, .40, .78) * band * .07;
+  // A deep background on the far side of the throat, visible even
+  // in the shadow. Different parallax at each distance preserves depth.
+  vec2 sky=rotate(-.37)*sv;
+  vec2 hole=rotate(1.15+rotation*.64)*th/max(ein,.01);
+  vec2 farRay=mix(hole,sky,captured);
+  float y=sky.y+.048+.12*sin(sky.x*3.5+.04*clock);
+  float cloud=fbm(sky*3.6+vec2(1.4,5.3),max(1.,uBand));
+  float wisps=fbm(sky*13.+5.4*cloud,max(1.,uBand));
+  float gas=bell((y+.21*(cloud-.51))/.139)*(.27+cloud)*(1.-.68*smoothstep(.25,.71,wisps));
+  vec3 skyColor=mix(vec3(.21,.21,.66),mix(vec3(.73,.32,.47),dye,.44),cloud);
+  col+=skyColor*power*(.089*gas+.007*cloud);
+  float gap=length(sv);
+  col+=dye*(.52*bell(gap/.031)+.066*bell(gap/.116))*(1.+.35*uWaveGain*smoothstep(8.,14.,uWave));
+  float depth=length(hole);
+  vec2 dust=rotate(.53+.47/(depth+.22))*hole;
+  float streak=dust.y+.03*sin(dust.x*16.+clock*.115);
+  float dustCloud=fbm(dust*21.+clock*.017,3.);
+  vec3 beyond=mix(vec3(.095,.24,.75),vec3(.76,.38,.15),dustCloud);
+  beyond*=.22*bell(streak/.074)*dustCloud+.36*bell(streak/.016)*bell(depth/.21);
+  beyond+=vec3(.69,.78,1.)*(2.21*bell(depth/.011)+.25*bell(depth/.06));
+  col=mix(beyond,col,captured);
+  float pixel=min(.03,length(fwidth(farRay))*.707);
+  for(int l=0;l<2;l++){
+    if(float(l)>=uStars)break;
+    float N=l==0?31.:83.;
+    vec2 g=farRay*N+float(l)*41.7;
+    vec2 id=floor(g), f=fract(g);
+    vec2 hs=h22(id);
+    vec2 pos=.22+.56*h22(id+3.1);
+    float sigma=(l==0?.00095:.00052)*N;
+    float se2=sigma*sigma+.42*pixel*pixel*N*N;
+    float dd=dot(f-pos,f-pos)/se2;
+    float b=(l==0?1.25:.54)*pow(hs.y,6.)*sigma*sigma/se2*(exp(-dd)+.064*exp(-dd*.096));
+    vec3 tint=mix(vec3(.58,.77,1.),vec3(1.,.79,.57),h21(id+9.));
+    col+=tint*b;
   }
-  for (int l = 0; l < 2; l++) {
-    if (float(l) >= uStars) break;
-    float N = l == 0 ? 34. : 95.;
-    vec2 g = sv * N + float(l) * 41.7;
-    vec2 id = floor(g), f = fract(g);
-    vec2 hs = h22(id);
-    if (hs.x < (l == 0 ? .16 : .10)) {
-      vec2 pos = .22 + .56 * h22(id + 3.1);
-      float sigma = (l == 0 ? .0011 : .0007) * N;
-      float px = pix * N / dz;
-      float se = sqrt(sigma * sigma + .5 * px * px);
-      float dd = length(f - pos);
-      float b = (l == 0 ? 1.1 : .45) * (.35 + hs.y) * (sigma / se) * (sigma / se) * exp(-dd * dd / (se * se));
-      vec3 tint = mix(vec3(.75, .84, 1.), vec3(1., .86, .7), h21(id + 9.));
-      col += tint * b;
-    }
-  }
-
-  col *= captured;
+  col*=mix(.56,1.,uGain)*mix(vec3(.85,.99,1.16),vec3(1.26,.93,.74),level)*(1.-.28*smoothstep(.38,1.08,length(p)));
+  col=col*col/(col+vec3(.008)) + vec3(.0014,.002,.006);
   col = (1. - exp(-col * 1.1)) * uFade;
   if (uDirect > .5) {
     col = pow(col, vec3(1. / 2.2));
@@ -3837,6 +2991,8 @@ void main(){
       gl.uniform1f(L("uHashBase"), u.hashBase);
       gl.uniform1f(L("uWarm"), u.warm);
       gl.uniform1f(L("uFade"), u.fade);
+      gl.uniform1f(L("uTime"), u.time ?? 0);
+      gl.uniform1f(L("uGain"), u.gain ?? 1);
       gl.uniform1f(L("uPix"), 1.15 / Math.min(width, height));
       gl.uniform1f(L("uStars"), u.stars);
       gl.uniform1f(L("uBand"), u.band);
@@ -3882,39 +3038,111 @@ void main(){
     };
   }
 
-  // Without WebGL2: the same lattice drawn flat, with no lens. A faint ring still keeps the breath.
+  // Project the same lens in the opposite direction for a Canvas-only display.
+  // The two roots of r² - beta*r - thetaE² give direct and inverted images.
   function draw2D(ctx, w, h, u, timeline) {
-    const side = Math.min(w, h), k = side / 1.15, cx = w / 2, cy = h / 2;
-    ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, w, h);
-    const project = (x, y, z) => [cx + ((x - u.cam[0]) / z) * k, cy - ((y - u.cam[1]) / z) * k];
-    const color = (m, a) => {
-      if (!m || !Number.isFinite(m.value)) return `rgba(107,115,148,${a * 0.6})`;
-      const v = Math.min(1, Math.max(0, m.value)), c = [0.4 + 0.6 * v, 0.7 - 0.12 * v, 1 - 0.72 * v];
-      return `rgba(${c.map((x) => Math.round(x * 255)).join(",")},${a})`;
+    const unit = Math.min(w, h) / 1.15, [lx, ly] = u.lens, ein = u.thetaE;
+    const cx = w*.5 + unit*lx, cy = h*.5 - unit*ly, time = u.time || 0;
+    const turn = 1.38 + 2.24*ein + .11*Math.sin(time*.135);
+    const amount = Math.max(0, u.warm), power = u.warm < 0 ? .94 : .68 + amount*.99;
+    const mix = (a,b,x) => a.map((v,i) => Math.round(v+(b[i]-v)*x));
+    const ice=[72,182,255], fire=[255,158,74], iris=[181,116,255];
+    const tint = v => v < 0 ? [149,154,240] : v < .5 ? mix(ice,iris,v*2) : mix(iris,fire,2*v-1);
+    const dye=tint(u.warm);
+    const rgba=(c,a) => "rgba("+c.join(",")+","+Math.min(1,Math.max(0,a))+")";
+    const project = (x,y,other=false) => {
+      x -= lx+u.drift[0]; y -= ly-u.drift[1];
+      const beta=Math.sqrt(x*x+y*y+.0000001), disc=Math.sqrt(beta*beta+4*ein*ein);
+      const r=.5*(beta+(other ? -disc : disc)), theta=.24-turn/(1+7.4*r*r);
+      const s=Math.sin(theta), c=Math.cos(theta);
+      return [cx+unit*(x*c-y*s)*r/beta, cy-unit*(y*c+x*s)*r/beta];
     };
-    ctx.lineWidth = 1;
-    for (let i = -3; i <= 4; i++) for (let j = -3; j <= 4; j++) {
-      const [x0, y0] = project(i, j, 0.9), [x1, y1] = project(i, j, 40);
-      ctx.strokeStyle = "rgba(158,178,235,.16)";
-      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    ctx.fillStyle="#080c1b"; ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation="lighter";
+    ctx.globalAlpha=u.fade*(.57+.43*(u.gain??1));
+    const glow=(x,y,size,color,a) => {
+      const g=ctx.createRadialGradient(x,y,0,x,y,size);
+      g.addColorStop(0,rgba(color,a)); g.addColorStop(.28,rgba(color,a*.29)); g.addColorStop(1,rgba(color,0));
+      ctx.fillStyle=g; ctx.fillRect(x-size,y-size,size*2,size*2);
+    };
+    const stroke=(color,width,alpha) => {
+      for (const [scale,opacity] of [[9,.069],[3,.17],[1,1]]) {
+        ctx.lineWidth=scale*width; ctx.strokeStyle=rgba(color,opacity*alpha); ctx.stroke();
+      }
+    };
+    ctx.lineJoin=ctx.lineCap="round";
+    const span=unit*ein;
+    glow(cx,cy,span*4,dye,.105*power);
+    // Stars at different depths pass at different apparent speeds.
+    let seed=63421;
+    const random=() => (seed=seed*16807%2147483647)/2147483647;
+    for(let i=0;i<2180;i++) {
+      const a=random()*Math.PI*2, d=.38+random()*2.45;
+      const z=.5+((random()*6+6-(time*.41)%6)%6);
+      const [x,y]=project(d*Math.cos(a)/z,d*Math.sin(a)/z,i%9===0);
+      const size=.6+random()**4*1.45;
+      const alpha=power*Math.min(1,z-.5,6.5-z)*size*.36;
+      ctx.fillStyle=rgba(i%3?[162,198,255]:[255,202,170],alpha);
+      ctx.fillRect(x,y,size,size);
+      if(size>1.8)glow(x,y,size*4,[165,199,255],alpha*.48);
     }
-    for (let s = Math.min(u.planes, 40) - 1; s >= 0; s--) {
-      const z = 0.55 + s + u.shift, fog = Math.exp(-z * 0.072) * (s === 0 ? u.first : 1),
-        wave = 1 + u.waveGain * Math.exp(-(((z - u.wave) / 1.5) ** 2)),
-        m = s === 0 ? timeline.current : timeline.list[s - 1];
-      ctx.strokeStyle = color(m, Math.min(1, 0.55 * fog * wave));
-      ctx.lineWidth = Math.max(0.6, 2.2 / z);
-      for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) {
-        const lit = ((i * 73856093) ^ (j * 19349663) ^ ((u.hashBase - s) * 83492791)) >>> 0;
-        if ((lit % 1000) / 1000 > (m && Number.isFinite(m.value) ? 0.14 + 0.64 * m.value : 0.1)) continue;
-        const [a, b] = project(i, j, z), [c, d] = project(i + 1, j + 1, z);
-        ctx.strokeRect(Math.min(a, c), Math.min(b, d), Math.abs(c - a), Math.abs(d - b));
+    for(let layer=0;layer<3;layer++){
+      const color=mix([ice,fire,iris][layer],dye,u.warm<0?.04:.08+.42*amount);
+      const path=(a,z) => {
+        const f=a+.085*time-.235*z+.28*Math.sin(z*.54+layer);
+        const radius=(.9+layer*.29+.14*Math.sin(2*a+.29*z))/z;
+        return project(Math.cos(f)*radius+.09*Math.sin(layer*2.3),
+                       Math.sin(f)*radius-.064*Math.cos(layer*2.3),layer===2);
+      };
+      for(let i=0;i<22;i++){
+        const a=i*Math.PI/11+layer*1.84;
+        ctx.beginPath();
+        for(let k=0;k<=128;k++){
+          const z=.58*Math.exp(k*.027), [x,y]=path(a,z);
+          if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        }
+        const bright=(.25+.75*Math.cos(a*.5-layer+.1*time)**4)*power;
+        stroke(color,(i%4?1:1.9)*Math.min(1.5,unit/600),bright*(layer===2?.35:.65));
+      }
+      for(let j=0;j<12;j++){
+        const z=.85*Math.exp((j-(time*.23)%1)*.273);
+        const wave=1+u.waveGain*Math.exp(-(((z-u.wave)/1.6)**2));
+        const bright=power*wave*Math.min(1,Math.max(0,(z-.65)*3))*Math.max(0,1-z/17);
+        ctx.beginPath();
+        for(let k=0;k<=132;k++){
+          const a=k*Math.PI/66+layer*1.84, [x,y]=path(a,z);
+          if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+          if(k%6===0 && k<132){
+            const weight=bright*(.19+.76*Math.cos(.5*a-layer+.1*time)**4);
+            glow(x,y,Math.max(3,unit*.028/z),color,weight);
+            glow(x,y,Math.max(1.7,unit*.007/z),[255,248,237],weight);
+          }
+        }
+        stroke(color,Math.max(.42,1.5/z),bright*.46);
       }
     }
-    if (u.thetaE > 0) {
-      ctx.strokeStyle = "rgba(225,230,255,.28)"; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(cx + u.lens[0] * k, cy - u.lens[1] * k, u.thetaE * k, 0, Math.PI * 2); ctx.stroke();
+    for(let j=Math.min(u.planes,28)-1;j>=0;j--){
+      const m=j===0?timeline.current:timeline.list[j-1];
+      const v=Number.isFinite(m?.value)?m.value:-1, z=.55+j+u.shift;
+      const wave=1+u.waveGain*Math.exp(-(((z-u.wave)/1.5)**2));
+      const alpha=(v<0?.14:.38+.55*v)*Math.exp(-z*.16)*wave*(j===0?u.first:1);
+      const corners=[[0,0],[1,0],[1,1],[0,1],[0,0]];
+      ctx.beginPath();
+      for(let i=0;i<4;i++){
+        const a=corners[i],b=corners[i+1];
+        for(let k=0;k<32;k++){
+          const [x,y]=project((a[0]+(b[0]-a[0])*k/32-u.cam[0])/z,(a[1]+(b[1]-a[1])*k/32-u.cam[1])/z);
+          if(i+k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+          if(k===0)glow(x,y,14/z,tint(v),alpha);
+        }
+      }
+      ctx.closePath(); stroke(tint(v),Math.max(.55,2.15/z),alpha);
     }
+    ctx.globalCompositeOperation="source-over";
+    const aperture=ctx.createRadialGradient(cx,cy,0,cx,cy,span*.64);
+    aperture.addColorStop(0,"#060919"); aperture.addColorStop(.49,"#08081a"); aperture.addColorStop(1,"rgba(7,8,26,0)");
+    ctx.fillStyle=aperture;ctx.fillRect(cx-span,cy-span,span*2,span*2);
+    glow(cx,cy,span*.28,[84,159,249],.42);glow(cx,cy,span*.064,[232,242,255],.97);
   }
 
   const api = Object.freeze({ create, draw2D, MAX_MOMENTS });
@@ -4361,9 +3589,9 @@ void main(){
           vivid: true,
           elevationCue: false,
           arousal: null,
+          guideHeart: null,
           restStartValue: null,
           restComparisonKey: null,
-          guideHeart: null,
           relay: { available: false, simulated: false },
           devices: {
             muse: { state: "idle", lastAt: 0 },
@@ -4403,6 +3631,13 @@ void main(){
           cueLatched = false;
         let featureObservedAt = null;
         const featureClock = () => featureObservedAt ?? Date.now();
+        const response = [
+          TelemetryResponse.create({now:featureClock}),
+          TelemetryResponse.create({now:featureClock,synthetic:true,demo:true})
+        ];
+        const intervalPanel = $("live-interval");
+        IntervalView.mount(intervalPanel,true);
+        const seriesFor = synthetic => response[Number(synthetic)];
         const recordingContexts = {
           live: {frames: [], demoReference: false, truncated: false, reference: null},
           demo: {frames: [], demoReference: true, truncated: false, reference: null},
@@ -4417,6 +3652,7 @@ void main(){
         }
         function resetRecording(synthetic, demoReference = false, reference = null) {
           recordingContexts[synthetic ? "demo" : "live"] = {frames: [], demoReference, truncated: false, reference};
+          seriesFor(synthetic).reset(demoReference);
           timelines[synthetic ? "demo" : "live"] = freshTimeline();
         }
         function ensureIndex() {
@@ -4436,9 +3672,9 @@ void main(){
           let accepted;
           featureObservedAt = observedAt;
           try {
-            accepted = (synthetic ? demoIndex : liveIndex).ingest(
-              synthetic ? { ...frame, source: "synthetic" } : frame,
-            );
+            const row = synthetic ? { ...frame, source:"synthetic" } : frame;
+            accepted = (synthetic ? demoIndex : liveIndex).ingest(row);
+            if(accepted) seriesFor(synthetic).ingest(row);
           } finally { featureObservedAt = null; }
           if (accepted) {
             const recording = recordingContext(synthetic);
@@ -4460,8 +3696,9 @@ void main(){
           const synthetic =
             state.demo || state.relay.simulated || state.source === "demo";
           const index = synthetic ? demoIndex : liveIndex;
-          const a = index
-            ? index.snapshot(Date.now())
+          const now=Date.now();
+          const original = index
+            ? index.snapshot(now)
             : {
                 phase: "waiting",
                 value: null,
@@ -4469,7 +3706,22 @@ void main(){
                 components: [],
                 history: [],
               };
+          const stream=seriesFor(synthetic);
+          const info=stream.snapshot(now);
+          const a=stream.display(original,now,info);
+          const optical=a.track==="optical";
+          state.interval=info;
+          state.original=original;
+          IntervalView.render(intervalPanel,a);
           const previous = state.arousal;
+          // Keep the timeline's time origin while collecting the first baseline.
+          // Only discard painted history when replacing an existing reference or model.
+          if(previous?.modelVersion && (previous.modelVersion!==a.modelVersion ||
+             (previous.reference?.ready && previous.reference.start!==a.reference?.start))){
+            timelines[synthetic?"demo":"live"]=freshTimeline();
+            state.restStartValue=null;
+            priorReady=false;
+          }
           const previousTime = previous?.history?.at(-1)?.timestamp;
           const firstCurrentTime = a.history?.[0]?.timestamp;
           const interrupted = finite(previousTime) && finite(firstCurrentTime) && firstCurrentTime - previousTime > 5000;
@@ -4491,27 +3743,18 @@ void main(){
           const ready = a.phase === "ready" && finite(a.value);
           if (ready && state.mode === "rest" && state.restStartValue === null)
             state.restStartValue = a.value;
-          // Name only what was measured: the signals in the fixed reference. No "arousal", no channel counts.
-          const prof = (a.reference && a.reference.profile) || [];
-          const heart = prof.some((k) => /heart_rate|rmssd|sdnn/.test(k)), breath = prof.includes("resp_rate_brpm"), eeg = prof.includes("eeg_beta_alpha");
-          const listed = (xs) => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
-          const named = listed([heart && "heart", breath && "breathing", eeg && "EEG"].filter(Boolean));
-          $("arousal-kicker").textContent = (named ? named[0].toUpperCase() + named.slice(1) + " shift" : "Shift") + " · from your first 2 minutes";
-          const hrIn = prof.includes("heart_rate_bpm"), prvIn = prof.some((k) => /rmssd|sdnn/.test(k));
-          const items = [hrIn && "heart rate", prvIn && "pulse variability", breath && "breathing rate", eeg && "EEG beta/alpha"].filter(Boolean);
-          const inputsLine = "from " + (items.length === 1 && hrIn ? "heart rate only" : listed(items)) +
-            (synthetic && breath ? " · the live bridge supplies no breathing" : "");
-          const shiftLabel = (l) => ({ "Low model response": "Near your first 2 minutes", "Mild model response": "Mild shift", "Raised model response": "Raised shift", "Elevated model response": "Large shift" })[l] || l;
-          $("arousal-value").textContent = ready ? Math.round(a.value) : "—";
+          $("arousal-value").textContent = ready ? Number(a.value.toFixed(1)) : "—";
           $("arousal-label").textContent = ready
-            ? shiftLabel(a.label) + (state.mode === "work" ? " · " + ({ rising: "rising", falling: "easing" }[a.trend?.direction] || "steady") : "")
+            ? a.label
             : a.phase === "calibrating"
-              ? "Learning your reference"
+              ? "Learning your baseline"
+              : a.phase === "warming"
+                ? "Building a response"
               : a.phase === "stale"
                 ? "Waiting for fresh signals"
                 : a.phase === "held"
                   ? "Estimate paused"
-                  : "Waiting for your rhythm";
+                  : "Waiting for signals";
           $("arousal-scale").hidden = !ready;
           $("arousal-legend").hidden = !ready;
           $("arousal-position").style.left =
@@ -4519,10 +3762,12 @@ void main(){
           $("arousal-coverage").textContent =
             a.phase === "calibrating"
               ? Math.round((a.reference?.progress || 0) * 100) +
-                "% of your two-minute reference"
+                "% of your two-minute baseline"
               : ready
-                ? (synthetic ? "Synthetic demo · " : "") + inputsLine
-                : a.reason || "Connect a device to build your reference";
+                ? (synthetic ? "Synthetic demo · " : "") +
+                  (a.coverage || "") +
+                  (a.limited ? " · limited" : "")
+                : a.phase==="waiting" ? "Connect a wearable" : a.reason || "Waiting for signals";
           let trend = "";
           if (ready && state.mode === "rest") {
             const delta = a.value - state.restStartValue;
@@ -4552,28 +3797,22 @@ void main(){
           $("arousal-trend").textContent = trend;
           $("arousal-trend").dataset.direction = ready ? a.trend?.direction || "steady" : "unavailable";
           $("scene-caption").textContent = state.paused
-            ? ready ? "Image paused · the number keeps updating" : "Image paused · estimate unavailable"
-            : ready
-              ? "Wider, brighter, warmer = higher · orbit = reference"
-              : a.phase === "calibrating"
-                ? "Ambient sky · building your personal reference"
-                : a.phase === "stale" || a.phase === "held"
-                  ? "Ambient sky · waiting for a usable estimate"
-                  : "An ambient sky until your estimate is ready.";
+            ? ready ? "Image paused · Readings continue" : "Image paused"
+            : ready ? (synthetic?"Synthetic demo":a.coverage||"Live signals") + " · "+trend
+            : a.phase==="calibrating" ? $("arousal-coverage").textContent
+            : a.phase==="held"||a.phase==="stale" ? a.reason||"Waiting for a fresh signal"
+            : "Connect a wearable or try a demo";
+
           $("field").setAttribute("aria-label", ready
-            ? `${synthetic ? "Synthetic demo" : "Experimental personal"} shift ${Math.round(a.value)} of 100. ${a.value > 1 ? "Expanded beyond" : "At"} the reference-origin orbit. ${a.coverage || ""}.${state.paused ? " Image paused." : ""}`
-            : "Ambient galaxy. No current shift reading is encoded.");
+            ? `${synthetic ? "Synthetic demo" : "Experimental personal"} arousal ${Number(a.value.toFixed(1))} of 100. ${a.value > 1 ? "Expanded beyond" : "At"} the baseline orbit. ${a.coverage || ""}.${state.paused ? " Image paused." : ""}`
+            : "Ambient galaxy. No current arousal estimate is encoded.");
           if (state.mode === "rest") describeRest(a, ready, synthetic);
-          $("space-cue").setAttribute("aria-checked", String(!!state.elevationCue));
-          $("space-cue-row").hidden = state.mode !== "work";
-          $("mode-action").textContent =
-            state.mode === "rest"
-              ? state.breathing
-                ? "Breathing guide · on"
-                : "Start breathing guide"
-              : state.elevationCue
-                ? "Elevation cue · on"
-                : "Elevation cue · off";
+          const resting=state.mode==="rest";
+          $("action-name").textContent=resting ? "Breathe" : state.elevationCue ? "Cue on" : "Cue off";
+          $("mode-action").title=resting?"Breathing guide":"Elevation cue";
+          $("mode-action").setAttribute("aria-label",resting?"Breathe · breathing guide":"Cue · sustained elevation");
+          $("action-icon").setAttribute("d",resting?"M1 12q4-12 8 0t7 0 7 0M1 17q4-12 8 0t7 0 7 0":
+            "M5 17h14c-4-6 1-13-7-13s-3 7-7 13M11 20h2");
           $("mode-action").setAttribute(
             "aria-pressed",
             String(
@@ -4594,36 +3833,30 @@ void main(){
               cueLatched = true;
             }
           } else cueLatched = false;
-          $("reference-state").textContent = a.reference?.ready
-            ? synthetic
-              ? "Synthetic reference · demo only"
-              : "Your fixed reference is ready"
-            : a.phase === "calibrating"
-              ? "Building your reference · " +
-                Math.round(a.reference?.seconds || 0) +
-                " / 120 seconds"
-              : "Waiting for usable signals";
-          $("reference-progress").value = a.reference?.progress || 0;
-          $("reference-progress").hidden = !!a.reference?.ready;
-          $("reference-description").textContent = a.reference?.ready
-            ? "Zero is the model’s reference origin. Its channels, weights, and baseline stay fixed. Reset to include newly available inputs or build a fresh two-minute reference."
-            : "Keep your wearable on while a fixed two-minute reference is gathered. Interrupted or poor-quality signals can restart collection.";
-          $("arousal-quality").textContent = [
-            a.coverage,
-            a.limited ? "Limited coverage" : "",
-            a.reason,
-          ]
-            .filter(Boolean)
-            .join(" · ");
+          const baseline=a.reference;
+          $("reference-state").textContent = baseline?.ready
+            ? synthetic ? "Demo baseline" : "Baseline ready"
+            : a.phase==="calibrating" ? "Baseline · "+Math.round(baseline?.seconds||0)+" / 120 s" : "Personal baseline";
+          $("reference-progress").value = baseline?.progress || 0;
+          $("reference-progress").hidden = a.phase!=="calibrating";
+          $("reference-description").textContent = a.phase==="held"||a.phase==="stale" ?
+            (optical ? a.reason : "Check your wearable and hold still for fresh readings.") :
+            baseline?.ready ? (baseline.resetNeeded?.length ? "Start a new baseline to include newly available signals." :
+              (optical ? a.coverage : baseline.channels.length===1 ? "Heart rate only" : baseline.channels.length+" signals")) :
+            a.phase==="calibrating" ? "Hold still while your baseline is measured." :
+              "Connect a wearable and stay still for two minutes.";
+          $("analysis-fold").hidden=optical;
+          $("files-fold").hidden=optical;
           const list = $("arousal-components");
           list.replaceChildren();
-          for (const c of a.components || []) {
+          for (const c of original.components || []) {
+            if (optical && (c.key==="turbulence" || !c.valid)) continue;
             const row = document.createElement("div");
             row.className = "component";
             const head = document.createElement("div");
             head.className = "component-head";
             const label = document.createElement("span");
-            label.textContent = c.label;
+            label.textContent = optical && c.key==="heart_rate_bpm" && c.source?.startsWith("hume:") ? "Hume heart rate" : c.label;
             const val = document.createElement("strong");
             val.textContent =
               c.valid && finite(c.value)
@@ -4631,6 +3864,7 @@ void main(){
                   (c.unit ? " " + c.unit : "")
                 : "Unavailable";
             head.append(label, val);
+            if (optical) {row.append(head);list.append(row);continue;}
             const detail = document.createElement("p");
             detail.textContent = c.valid
               ? (finite(c.reference)
@@ -4655,36 +3889,19 @@ void main(){
             row.append(head, detail);
             list.append(row);
           }
-          if ($("arousal-sheet").open || !$("live-analysis").childElementCount)
-            window.TelemetryAnalysisView?.render($("live-analysis"), a);
+          if (!optical && ($("arousal-sheet").open || !$("live-analysis").childElementCount))
+            window.TelemetryAnalysisView?.render($("live-analysis"), original);
           const recording = recordingContext(synthetic);
           $("export-live-session").disabled = !recording.frames.length;
-          $("save-live-reference").disabled = !a.reference?.ready;
+          $("save-live-reference").disabled = !original.reference?.ready;
           $("session-recording-note").textContent = recording.truncated
-            ? "The 20,000-frame recording buffer is full. Live analysis continues; this download contains the beginning of the session through the buffer limit. Build a new reference to begin a new recording."
-            : "A local JSON download of feature frames and this model's provenance. Open it in Signal Lab to replay the same calculation.";
-          const hist = (a.history || [])
-            .filter((p) => finite(p.value))
-            .slice(-180);
-          const startAt = hist[0]?.timestamp || 0,
-            historySpan = Math.max(1, (hist.at(-1)?.timestamp || 0) - startAt);
-          $("arousal-history-line").setAttribute(
-            "d",
-            hist
-              .map(
-                (p, i) =>
-                  (i && p.timestamp - hist[i - 1].timestamp <= 5000
-                    ? "L"
-                    : "M") +
-                  (((p.timestamp - startAt) / historySpan) * 300).toFixed(1) +
-                  "," +
-                  (65 - clamp(p.value, 0, 100) * 0.6).toFixed(1),
-              )
-              .join(" "),
-          );
-          $("arousal-history").hidden = hist.length < 2;
-          // The button is named by what it shows (heading, number, tier, inputs), so speech and screen agree.
-          $("arousal-button").removeAttribute("aria-label");
+            ? "Recording full. Export saves the first 20,000 frames. Start a new baseline to record again."
+            : "";
+          $("arousal-button").setAttribute("aria-label",[
+            "Inferred arousal",ready?Number(a.value.toFixed(1))+" of 100":$("arousal-label").textContent,
+            $("arousal-coverage").textContent,"Open signals"
+          ].join(". "));
+
         }
         $("arousal-button").onclick = () => {
           openSheet("arousal-sheet");
@@ -4699,7 +3916,7 @@ void main(){
           state.restStartValue = null;
           cueLatched = false;
           renderArousal();
-          toast("A new reference begins with the next usable signals.");
+          toast("Your baseline starts with the next usable signals.");
         };
         function exportSession() {
           const synthetic = state.demo || state.relay.simulated || state.source === "demo";
@@ -4708,6 +3925,7 @@ void main(){
           const data = {schema_version:'live-multivariate-1', model_version:'multivariate-1',
             provenance:{kind:synthetic?'synthetic':'user-supplied', label:synthetic?'Synthetic multivariate demo':'Local wearable feature session'},
             demo_reference:recording.demoReference, reference:recording.reference,
+            response:{version:TelemetryResponse.version,breaks:recording.breaks||[]},
             recording_complete:!recording.truncated, frames:recording.frames};
           const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
           const a=document.createElement('a');a.href=url;a.download='autonomic-session-multivariate.json';a.click();
@@ -4730,10 +3948,9 @@ void main(){
             if(Number.isFinite(ref.end)&&ref.end>Date.now())throw Error('A reference cannot come from future observations.');
             if(!(synthetic?demoIndex:liveIndex)?.importReference(ref))throw Error('This reference does not match the model or current live/demo provenance.');
             resetRecording(synthetic, false, ref);
-            state.restStartValue=null;cueLatched=false;renderArousal();toast('Reference loaded. Waiting for fresh inputs from the same sources.');
+            state.restStartValue=null;cueLatched=false;renderArousal();toast('Baseline loaded. Waiting for readings from the same devices.');
           }catch(error){toast(error.message);}
         };
-        $("space-cue").onclick = () => { if (state.mode === "work") $("mode-action").onclick(); };
         $("mode-action").onclick = () => {
           if (state.mode === "rest") {
             state.breathing = !state.breathing;
@@ -4762,8 +3979,8 @@ void main(){
         }
         function openSheet(id) {
           const dialog = $(id);
-          if (!dialog.open) dialog.showModal();
-          document.querySelectorAll(".dock button").forEach((b) =>
+          if (!dialog.open) {dialog.showModal();dialog.scrollTop=0;}
+          document.querySelectorAll(".dock [aria-haspopup]").forEach((b) =>
             b.setAttribute(
               "aria-expanded",
               String(
@@ -4773,6 +3990,7 @@ void main(){
                     "timer-sheet": "timer-button",
                     "space-sheet": "space-button",
                     "about-sheet": "about-button",
+                    "arousal-sheet": "inspect-button",
                   }[id],
               ),
             ),
@@ -4796,7 +4014,7 @@ void main(){
           });
           dialog.addEventListener("close", () =>
             document
-              .querySelectorAll(".dock button")
+              .querySelectorAll(".dock [aria-haspopup]")
               .forEach((b) => b.setAttribute("aria-expanded", "false")),
           );
         }
@@ -4806,6 +4024,21 @@ void main(){
           openSheet("timer-sheet");
         $("space-button").onclick = () => openSheet("space-sheet");
         $("about-button").onclick = () => openSheet("about-sheet");
+        $("inspect-button").onclick=()=>{openSheet("arousal-sheet");renderArousal()};
+        $("lab-button").onclick=()=>document.querySelector('a[href="Autonomic_Telemetry_Signal_Lab.html"]').click();
+        $("hud-full").onclick=()=>$("fullscreen-button").click();
+        function setFocusView(hide) {
+          document.body.classList.toggle("art-only",hide);
+          $("recover-view").hidden=!hide;
+          if(!hide)wakeRest();
+          (hide?$("recover-view"):$("hud-eye")).focus({preventScroll:true});
+        }
+        $("hud-eye").onclick=()=>setFocusView(true);
+        $("recover-view").onclick=()=>setFocusView(false);
+        document.addEventListener("keydown",ev=>{
+          if(ev.ctrlKey||ev.metaKey||ev.altKey||ev.repeat||document.querySelector("dialog[open]"))return;
+          if(ev.key.toLowerCase()==="h")setFocusView($("recover-view").hidden);
+        });
         function setMode(mode) {
           const enteringRest = mode === "rest" && state.mode !== "rest";
           state.mode = mode === "rest" ? "rest" : "work";
@@ -4816,15 +4049,6 @@ void main(){
           const rest = state.mode === "rest";
           $("work-mode").setAttribute("aria-pressed", String(!rest));
           $("rest-mode").setAttribute("aria-pressed", String(rest));
-          $("eyebrow").textContent = rest
-            ? "Rest · breathe & settle"
-            : "Work · continuous awareness";
-          $("scene-title").textContent = rest
-            ? "Find your way back."
-            : "Stay with your rhythm.";
-          $("scene-subtitle").textContent = rest
-            ? "Each layer of light is a moment of this session."
-            : "Your signals, in perspective. Your attention, uninterrupted.";
           $("breathing-row").hidden = !rest;
           renderArousal();
           document.querySelector('meta[name="theme-color"]').content = rest
@@ -4878,6 +4102,7 @@ void main(){
           }
         };
         document.addEventListener("fullscreenchange", () => {
+          $("hud-full").setAttribute("aria-label",document.fullscreenElement?"Leave full screen":"Enter full screen");
           $("fullscreen-button").textContent = document.fullscreenElement
             ? "Leave full screen"
             : "Enter full screen";
@@ -4924,7 +4149,9 @@ void main(){
             label = "Ambient · waiting for device";
           $("source-label").textContent = label;
           $("source-badge").dataset.source = state.source;
-          $("demo-button").textContent = state.demo ? "End demo" : "Try a demo";
+          $("demo-label").textContent = state.demo ? "End demo" : "Try a demo";
+          $("demo-button").dataset.active=String(state.demo);
+          $("recover-view").lastElementChild.textContent=state.source==="demo"?"Demo · Show controls":"Show controls";
           $("sheet-demo").textContent = state.demo
             ? "End demo · return to ambient"
             : "Try synthetic signals";
@@ -5097,6 +4324,14 @@ void main(){
             ? "hume"
             : "muse";
           const phase = payload.state || payload.phase || "idle";
+          if(name==="muse" && ["disconnected","error","idle","stale","connecting"].includes(phase) &&
+              state.devices[name].state!==phase && !state.relay.simulated){
+            const recording=recordingContext(false);
+            const breaks=recording.breaks||=[];
+            if(recording.frames.length && recording.frames.length<20000 && breaks.at(-1)!==recording.frames.length)
+              breaks.push(recording.frames.length);
+            seriesFor(false).breakStream();
+          }
           state.devices[name] = {
             ...state.devices[name],
             ...payload,
@@ -5147,6 +4382,8 @@ void main(){
                 : state.relay.simulated
                   ? "Mac bridge connected · synthetic test mode. No wearable measurements."
                   : "Your Mac bridge is connected. Choose a device to find it nearby.")
+            : window.qt?.webChannelTransport && location.protocol==="file:"
+              ? "Press ⇧⌘B to open the local wearable window. Choose Connect there to scan."
             : navigator.bluetooth && window.isSecureContext
               ? "Muse can connect directly from this browser. Hume uses your nearby Mac bridge."
               : "On iPhone, open the address shown by your nearby Mac bridge. On a supported computer, Muse can also connect directly.";
@@ -5550,9 +4787,7 @@ void main(){
           rgb = (v, alpha = 1) => "rgba(" + v.map(Math.round).join(",") + "," + alpha + ")";
         let seed = 90421;
         const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
-        const stars = Array.from({ length: 190 }, () => ({ x: random(), y: random(), size: random(), tint: random() }));
-        const dust = Array.from({ length: 1050 }, () => ({ u: Math.sqrt(random()), scatter: random() - .5,
-          arm: Math.floor(random() * 3), size: random(), depth: random() }));
+        const stars = Array.from({length:1180},()=>({x:random(),y:random(),size:random(),tint:random()}));
         // A cached fractal cloud supplies wisps without per-frame pixel work or external assets.
         const noiseGrid = Float32Array.from({ length: 4096 }, random);
         function noise(x, y) {
@@ -5599,99 +4834,178 @@ void main(){
           g.addColorStop(1, rgb(color, 0)); ctx.fillStyle = g;
           ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
         }
-        function drawField(t, ready) {
-          const rest = paletteBlend, narrow = width < 600, landscape = height < 500 && !narrow,
-            cx = width * (landscape ? .26 : .5), cy = height * (landscape ? .58 : narrow ? .49 : .51),
-            r = Math.min(width * (landscape ? .18 : narrow ? .35 : .24), height * (landscape ? .32 : .228)),
-            a = knobs.arousal, scale = ready ? .68 + .64 * a : .95,
-            brightness = ready ? .55 + .65 * a : .33,
-            rr = r * scale, amp = state.vivid ? 1 : .52,
-            cool = [108, 218, 235], middle = [183, 157, 249], warm = [246, 165, 176],
-            color = ready ? (a < .5 ? mix(cool, middle, a * 2) : mix(middle, warm, (a - .5) * 2)) : mix(middle, [130, 210, 190], rest),
-            bg = mix([9, 14, 31], [9, 26, 26], rest),
-            texture = (knobs.eeg * .025 + knobs.ppg * .015) * (state.gentle ? .5 : 1);
-          visualSnapshot = { available: ready, value: ready ? a * 100 : null,
-            radiusScale: ready ? scale : null, brightness: ready ? brightness : null,
-            warmth: ready ? a : null, mode: state.mode, hasReferenceOrbit: ready,
-            clock: t, breathClock, rawTexture: texture };
-          ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
-          ctx.fillStyle = rgb(bg); ctx.fillRect(0, 0, width, height);
-          // Quiet background stars are deliberately independent of the estimate.
-          for (let i = 0; i < stars.length; i++) {
-            const s = stars[i], x = s.x * width, y = s.y * height;
-            ctx.fillStyle = rgb(s.tint > .7 ? [212, 183, 230] : [166, 200, 224], (.16 + s.size * .3) * amp);
-            ctx.beginPath(); ctx.arc(x, y, .35 + s.size * .65, 0, Math.PI * 2); ctx.fill();
-            if (i % 23 === 0) glow(x, y, 4.5, color, .12 * amp);
+        // Bake the dust lanes once in the disk plane. The view rotates them in perspective.
+        let diskMaps;
+        function galaxyMaps(){
+          if(diskMaps)return diskMaps;
+          const N=1024, half=N/2;
+          const layers=Array.from({length:3},()=>{
+            const map=document.createElement("canvas");map.width=map.height=N;
+            const layer=map.getContext("2d");
+            return {map,layer,frame:layer.createImageData(N,N)};
+          });
+          const [cold,mid,hot]=layers.map(l=>l.frame.data);
+          for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+            const u=(x-half)/half,v=(y-half)/half,r=Math.sqrt(u*u+v*v);
+            if(r>1)continue;
+            const a=Math.atan2(v,u), sweep=5.45*Math.log1p(r*3.2),
+              co=Math.cos(sweep*.71),si=Math.sin(sweep*.71),
+              mx=(u*co+v*si)*6+34,my=(u*si-v*co)*6+12,
+              bend=noise(mx*.71,my*.71)-.5,
+              grain=noise(mx*1.83,my*1.83)*.36+noise(mx*4.54,my*4.54)*.26+
+                noise(mx*13.74,my*13.74)*.20+noise(mx*31,my*31)*.13+noise(mx*73,my*73)*.05,
+              wave=2*(a-sweep)+1.16*bend+.80*(grain-.5),
+              arm=.5+.5*Math.cos(wave), branch=.5+.5*Math.cos(wave*2+2.1*grain+1.9*bend),
+              frost=Math.max(.04,grain*1.84-.56), halo=Math.exp(-r*3.55),
+              vein=Math.pow(arm,7)*(.3+.70*branch)*frost,
+              dark=Math.pow(.5+.5*Math.cos(wave-.57),27)*Math.max(0,1.-grain)*1.36,
+              stars=(.10+.56*arm*arm+.24*branch+.75*vein)*frost*(1-dark),
+              outer=Math.max(0,1-r*r), light=outer*outer*(stars*1.75+halo*.37+vein*.54),
+              ice=grain*.4+.6*branch, core=Math.exp(-r*r*58), p=4*(y*N+x);
+            const lum=255*(1-Math.exp(-light*1.62)), tint=core*104;
+            cold[p]=lum*(.21+.35*ice)+tint;cold[p+1]=lum*(.72+.28*ice)+tint;cold[p+2]=lum*1.2+tint;
+            mid[p]=lum*(.90-.35*ice)+tint;mid[p+1]=lum*(.35+.43*ice)+tint;mid[p+2]=lum*1.22+tint;
+            hot[p]=lum*1.31+tint;hot[p+1]=lum*(.36+.41*ice)+tint;hot[p+2]=lum*(.62-.23*ice)+tint;
+            cold[p+3]=mid[p+3]=hot[p+3]=255;
           }
-          ctx.save(); ctx.globalCompositeOperation = "screen";
-          // Ambient clouds live off-center: they cannot look like a neutral measurement.
-          if (!ready) {
-            for (let j = 0; j < 3; j++) {
-              ctx.save(); ctx.translate(cx + Math.cos(j * 2.1 + t * .018) * r * .72, cy + Math.sin(j * 2.1) * r * .6);
-              ctx.rotate(j * 1.1 + t * .014); ctx.globalAlpha = .24 * amp;
-              ctx.drawImage(clouds[j === 0 && rest > .5 ? 3 : j], -r * 2.2, -r * 1.5, r * 4.4, r * 3);
-              ctx.restore();
-            }
-          } else {
-            glow(cx, cy, rr * 1.65, color, (.11 + a * .12) * amp);
-            ctx.save(); ctx.translate(cx, cy); ctx.rotate(-.27 + t * .018 * (1 - rest * .7));
-            // Fractal clouds overlap into a rich nebula; the center stays quiet for the number.
-            for (let j = 0; j < 4; j++) {
-              ctx.save(); ctx.rotate(j * .88 + Math.sin(t * .035 + j) * .06);
-              const offset = rr * (.12 + rest * .1), x = Math.cos(j * 2.1) * offset, y = Math.sin(j * 2.1) * offset;
-              ctx.globalAlpha = brightness * amp * (.68 + rest * .15);
-              const cloud = j === 0 ? clouds[0] : j === 1 ? clouds[1] : j === 2 ? clouds[2] : clouds[rest > .5 ? 3 : 1];
-              ctx.drawImage(cloud, x - rr * 1.65, y - rr * (1 + rest * .16), rr * 3.3, rr * (2 + rest * .32));
-              ctx.restore();
-            }
-            // A broad color veil makes the level visible even when motion is disabled.
-            glow(0, 0, rr * 1.3, color, (.16 + a * .17) * amp);
-            const count = narrow ? 560 : 1050;
-            for (let i = 0; i < count; i++) {
-              const p = dust[i], spread = .10 + a * .20 + rest * .24,
-                angle = p.arm * Math.PI * 2 / 3 + p.u * (5.2 - rest * 1.4) + t * .025 * (1 - rest * .75) + p.scatter * spread * 4,
-                radius = rr * (.16 + p.u * 1.14) * (1 + p.scatter * spread),
-                x = Math.cos(angle) * radius,
-                y = Math.sin(angle) * radius * (.69 + rest * .18),
-                alpha = (.1 + p.size * .58) * brightness * amp * (1 - rest * .28),
-                col = mix(color, p.depth > .76 ? [245, 231, 248] : cool, p.depth > .76 ? .6 : .16);
-              ctx.fillStyle = rgb(col, alpha); ctx.beginPath();
-              ctx.arc(x, y, (.35 + p.size * .9) * (narrow ? .8 : 1), 0, Math.PI * 2); ctx.fill();
-              if (i % 105 === 0) glow(x, y, 5 + p.size * 4, color, .22 * brightness * amp);
-            }
-            // Filaments provide continuity; raw variation affects only this fine texture.
-            for (let j = 0; j < 6; j++) {
-              ctx.beginPath();
-              for (let k = 0; k <= 90; k++) {
-                const u = k / 90, angle = j * Math.PI * 2 / 3 + u * 5.2 + t * .025 + j * .035,
-                  radius = rr * (.18 + u * 1.12) * (1 + Math.sin(u * 18 + j + t * .2) * texture),
-                  x = Math.cos(angle) * radius, y = Math.sin(angle) * radius * (.69 + rest * .18);
-                k ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-              }
-              ctx.strokeStyle = rgb(mix(color, cool, j / 10), (.11 - rest * .07) * brightness * amp);
-              ctx.lineWidth = .7; ctx.stroke();
-            }
-            ctx.restore();
-            // The fixed orbit is a visual reference, never another physiological score.
-            ctx.save(); ctx.translate(cx, cy); ctx.rotate(-.27);
-            ctx.beginPath(); ctx.ellipse(0, 0, r * 1.18 * .68, r * .84 * .68, 0, 0, Math.PI * 2);
-            ctx.setLineDash([1.5, 7]); ctx.strokeStyle = "rgba(223,224,245,.25)"; ctx.lineWidth = 1; ctx.stroke(); ctx.restore();
+          diskMaps=layers.map(({layer,frame,map})=>{layer.putImageData(frame,0,0);return map;});
+          return diskMaps;
+        }
+        const orbitDust=Array.from({length:2800},()=>{
+          const u=Math.pow(random(),.78),branch=random()<.5?0:Math.PI;
+          return {u,branch,offset:(random()+random()+random()-1.5),above:random()-.5,
+            size:Math.pow(random(),3.8),spark:random(),speed:1-.78*u};
+        });
+        function drawOrbit(cx,cy,length,amount,color,amp){
+          const sweep=1.5*Math.PI, first=.75*Math.PI;
+          ctx.save();ctx.translate(cx,cy);
+          ctx.lineCap="round";ctx.lineWidth=1;
+          ctx.strokeStyle=rgb([185,216,252],.19*amp);
+          ctx.beginPath();ctx.arc(0,0,length,first,first+sweep);ctx.stroke();
+          for(let i=0;i<=10;i++){
+            const angle=first+i*sweep/10;
+            ctx.beginPath();ctx.arc(length*Math.cos(angle),length*Math.sin(angle),i%5?1.22:1.75,0,Math.PI*2);
+            ctx.fillStyle=rgb([209,224,255],(.4+(i%5?0:.35))*amp);ctx.fill();
           }
-          // Breath timing gets its own outer ring; it never changes the score cloud's size.
-          if (state.breathing && state.mode === "rest") {
-            const cycle = breathClock % 10, inhale = cycle < 4,
-              progress = inhale ? cycle / 4 : (cycle - 4) / 6,
-              breath = inhale ? (1 - Math.cos(progress * Math.PI)) / 2 : (1 + Math.cos(progress * Math.PI)) / 2,
-              br = r * (1.45 + breath * .16);
-            ctx.beginPath(); ctx.ellipse(cx, cy, br, br * .9, 0, 0, Math.PI * 2);
-            ctx.strokeStyle = rgb([204, 232, 190], .15 + breath * .13); ctx.lineWidth = 1.5; ctx.stroke();
-            ctx.beginPath(); ctx.arc(cx + Math.cos(-Math.PI / 2 + cycle / 10 * Math.PI * 2) * br,
-              cy + Math.sin(-Math.PI / 2 + cycle / 10 * Math.PI * 2) * br * .9, 2.5, 0, Math.PI * 2);
-            ctx.fillStyle = "#d0e9bc"; ctx.fill();
+          const angle=first+amount*sweep;
+          const x=length*Math.cos(angle),y=length*Math.sin(angle);
+          glow(x,y,32,color,.42*amp);glow(x,y,13,color,.78*amp);glow(x,y,6,[239,254,255],amp);
+          ctx.beginPath();ctx.arc(x,y,2.5,0,Math.PI*2);ctx.fillStyle="#fff";ctx.fill();
+          ctx.restore();
+        }
+        function luminousDisk(t,r,level,brightness,amp,color,texture){
+          const layers=galaxyMaps(), l=level*2, fade=amp*brightness;
+          ctx.save();
+          ctx.rotate(-.32+.035*Math.sin(t*.034));
+          ctx.scale(1,.64+.025*Math.cos(t*.028));
+          const turn=t*.037;
+          ctx.rotate(turn);
+          for(let j=0;j<3;j++){
+            const weight=Math.max(0,1-Math.abs(l-j));
+            if(!weight)continue;
+            ctx.globalAlpha=Math.min(1,weight*fade*.98);
+            ctx.drawImage(layers[j],-r,-r,2*r,2*r);
+          }
+          ctx.globalAlpha=1;
+          for(let j=0;j<20;j++){
+            ctx.beginPath();
+            for(let k=0;k<=126;k++){
+              const s=k/126, d=.055+s*(.70+.13*Math.sin(j*1.13)),
+                a=j%2*Math.PI+5.45*Math.log1p(d*3.2)+.22*Math.sin(j*1.48)+
+                  (.05+texture)*Math.cos(d*9+j*.5+t*.13)+.025*Math.sin(s*15+j*.17),
+                x=r*d*Math.cos(a),y=r*d*Math.sin(a);
+              if(k)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+            }
+            ctx.lineWidth=j%6===0?1.14:.54;
+            ctx.strokeStyle=rgb(j%2?color:[228,237,255],(.035+.065*(j%4)/3)*fade);ctx.stroke();
+          }
+          const count=width<600?1600:orbitDust.length;
+          ctx.globalCompositeOperation="lighter";
+          const spectral=[color,mix(color,[210,245,255],.55),[255,234,198],[243,244,255]];
+          for(let i=0;i<count;i++){
+            const p=orbitDust[i],d=.025+p.u*.94,ang=p.branch+5.45*Math.log1p(d*3.2)+
+                p.offset*(.34+.28*level)+.10*Math.sin(p.u*11+t*.09+p.branch)+.06*Math.sin(p.speed*t*.18+p.spark*8),
+              x=r*d*Math.cos(ang), y=r*d*Math.sin(ang)+p.above*r*.054,
+              weight=(1-p.u*p.u)*fade, radius=(.32+1.07*p.size)*Math.max(.56,Math.min(r/250,1.27)),
+              hue=spectral[p.spark<.49?0:p.spark<.83?1:p.spark<.925?2:3];
+            ctx.fillStyle=rgb(hue, Math.min(1,(.25+.76*p.size)*weight));
+            ctx.beginPath();ctx.ellipse(x,y,radius,radius*1.4,-turn,0,Math.PI*2);ctx.fill();
+            if(p.size>.936){
+              glow(x,y,7.5,hue,.53*weight);
+              if(p.spark>.5)glow(x,y,15,color,.24*weight);
+            }
           }
           ctx.restore();
-          // Readable central type without a card over the sky.
-          glow(cx, cy, r * .74, bg, .38);
+          glow(0,0,r*.35,color,.42*fade);glow(0,0,r*.138,[255,224,182],.94*fade);
+          glow(0,0,r*.058,[255,246,233],Math.min(1,1.15*fade));
+          ctx.save();ctx.rotate(-.32);
+          ctx.scale(1,.029);glow(0,0,r*.53,[255,241,228],.47*fade);
+          ctx.scale(.02,25);glow(0,0,r*.26,[218,244,255],.57*fade);
+          ctx.restore();
+        }
+        // Draw distant stars once at display resolution. Their luminance
+        // follows the same exposure as the foreground, including at rest.
+        let backdrop;
+        function starField(){
+          if(backdrop && backdrop.width===canvas.width && backdrop.height===canvas.height)return backdrop;
+          backdrop=document.createElement("canvas");
+          backdrop.width=canvas.width; backdrop.height=canvas.height;
+          const sky=backdrop.getContext("2d");
+          sky.scale(dpr,dpr);
+          for(const s of stars){
+            const x=s.x*width,y=s.y*height,bright=s.size**3;
+            if(bright>.90){
+              const grad=sky.createRadialGradient(x,y,0,x,y,6);
+              grad.addColorStop(0,"rgba(144,175,255,.24)");grad.addColorStop(1,"rgba(144,175,255,0)");
+              sky.fillStyle=grad;sky.fillRect(x-6,y-6,12,12);
+            }
+            sky.fillStyle=rgb(s.tint>.77?[249,206,175]:[180,209,249],.12+bright*.64);
+            sky.beginPath();sky.arc(x,y,.27+bright*.76,0,Math.PI*2);sky.fill();
+          }
+          return backdrop;
+        }
+        function drawField(t, ready) {
+          const narrow=width<600, landscape=height<500&&!narrow,
+            cx=width*.5, cy=height*(landscape?.40:.46),
+            r=Math.min(width*(narrow?.41:.31),height*.30),
+            a=knobs.arousal, scale=ready?.68+.64*a:.95,
+            brightness=ready?.64+.60*a:.33,
+            rr=r*scale, amp=state.vivid?1:.54,
+            cool=[82,218,253],middle=[180,140,255],warm=[255,153,104],
+            color=ready?(a<.5?mix(cool,middle,a*2):mix(middle,warm,(a-.5)*2)):[137,162,250],
+            bg=[6,10,25],
+            texture=(knobs.eeg*.025+knobs.ppg*.015)*(state.gentle?.5:1);
+          visualSnapshot={available:ready,value:ready?a*100:null,radiusScale:ready?scale:null,
+            brightness:ready?brightness:null,warmth:ready?a:null,mode:state.mode,hasReferenceOrbit:ready,
+            clock:t,breathClock,rawTexture:texture};
+          ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;
+          ctx.fillStyle=rgb(bg);ctx.fillRect(0,0,width,height);
+          ctx.save();ctx.globalCompositeOperation="screen";
+          ctx.globalAlpha=(ready?.21+.79*a*a:1)*amp;
+          ctx.drawImage(starField(),0,0,width,height);
+          ctx.globalAlpha=1;
+          const cloudSize=ready?rr:r;
+          for(let j=0;j<4;j++){
+            const ang=j*1.7+t*.018, reach=ready?.84:.98;
+            ctx.save();ctx.translate(cx+Math.cos(ang)*cloudSize*reach,cy+Math.sin(ang)*cloudSize*reach*.67);
+            ctx.rotate(-.42+j*.75+t*.01);ctx.globalAlpha=(ready?.052+.105*a:.32)*amp;
+            ctx.drawImage(clouds[[0,1,2,1][j]],-cloudSize*2.1,-cloudSize*1.22,cloudSize*4.2,cloudSize*2.44);
+            ctx.restore();
+          }
+          if(ready){
+            ctx.save();ctx.translate(cx,cy);
+            glow(0,0,rr*1.49,color,(.118+a*.16)*amp);
+            luminousDisk(t,rr*1.39,a,brightness,amp,color,texture);
+            ctx.restore();
+            drawOrbit(cx,cy,Math.min(width,height)*(.319/1.15),clamp(state.arousal.value/100,0,1),color,amp);
+          }else{
+            ctx.save();ctx.translate(cx,cy);ctx.rotate(-.43);
+            ctx.globalAlpha=.43*amp;
+            ctx.drawImage(clouds[0],-r*2.4,-r*.64,r*4.8,r*1.3);
+            ctx.drawImage(clouds[2],-r*1.87,-r*.35,r*4.8,r*.95);
+            ctx.restore();
+          }
+          ctx.restore();
         }
 
         function drawTrace() {
@@ -5727,7 +5041,7 @@ void main(){
           min: { pixels: 8e5, planes: 20, steps: 14, stars: 1, band: 0 },
         };
         const REST_WITHDRAW_MS = 6000;
-        const REST_CHROME = [".header", ".mode-switch", ".intro", ".arousal-center", "#mode-action",
+        const REST_CHROME = [".header", ".mode-switch", ".arousal-center", "#mode-action",
           "#source-badge", "#rest-trend", "#rest-guide", "#scene-caption", ".dock-wrap", "#timer-chip"];
         let restScene = null, restRenderer = "none", restTier = "full", restTierLocked = false,
           restBlend = 0, restFade = 0, restClock = 0, restSig = "", restParams = null,
@@ -5770,7 +5084,7 @@ void main(){
           restScene.setMoments(tl.list, runningMoment(tl));
         }
         function suppliedBreathRate() {
-          const a = state.arousal;
+          const a = state.original;
           if (a?.phase !== "ready") return null;
           const c = a.components?.find((x) => x.key === "resp_rate_brpm");
           return c && finite(c.value) && c.value >= 3 && c.value <= 60 ? c.value : null;
@@ -5794,9 +5108,6 @@ void main(){
               Math.round(suppliedBreathRate()) + " a minute";
           return breathPhase < .4 ? "Breathe in" : "Breathe out";
         }
-        // Heart and the breathing guide, in Rest. Live device heart rate only, taken once a second as the device
-        // reports it (the estimate's heart rate is a 15-second average, which would blur a 10-second breath), with
-        // where the guide was in its breath. Never runs on the demo or without a device.
         const guideRun = { samples: [], device: null, lastAt: 0, tick: 0 };
         function guideNow() {
           return state.mode === "rest" && breathSource() === "guide" && !state.paused && !document.hidden
@@ -5866,7 +5177,7 @@ void main(){
           $("scene-caption").textContent = state.paused
             ? ready ? "Image paused · the estimate keeps updating" : "Image paused · estimate unavailable"
             : ready
-              ? (synthetic ? "Synthetic demo · " : "") + "Nearer = newer · warmer, denser = higher"
+              ? (synthetic ? "Synthetic demo · " : "") + "Warmer, denser layers show higher readings"
               : a.phase === "calibrating"
                 ? "Ambient lattice · building your personal reference"
                 : "An ambient lattice · no estimate encoded";
@@ -5877,8 +5188,8 @@ void main(){
           $("rest-trend").dataset.direction = $("arousal-trend").dataset.direction;
           renderGuide();
           $("field").setAttribute("aria-label", (ready
-            ? `${synthetic ? "Synthetic demo" : "Experimental personal"} arousal ${Math.round(a.value)} of 100, shown as warmth and density.`
-            : "No current shift reading is encoded.") +
+            ? `${synthetic ? "Synthetic demo" : "Experimental personal"} arousal ${Number(a.value.toFixed(1))} of 100, shown as warmth and density.`
+            : "No current arousal estimate is encoded.") +
             ` A lattice of light, one layer for each 10 seconds of this session, newest nearest; ${encoded} of ${tl.list.length} past layers carry an estimate.` + breath);
         }
         function initialTier() {
@@ -5921,26 +5232,27 @@ void main(){
             shift = still ? 0 : clamp((Date.now() - tl.lastAt) / MOMENT_MS, 0, 1), c = restClock;
           return {
             // The mass drifts slowly against the lattice; its strength rises with each in-breath.
-            lens: still ? [0, 0] : [.026 + .03 * Math.sin(c * .041), -.016 + .022 * Math.sin(c * .033 + 1.1)],
-            thetaE: still ? 0 : (.135 + (breathing ? .055 * b : .025)) * smooth(restFade),
+            lens: still ? [.045, .035] : [.038 + .073 * Math.sin(c * .089), .013 + .049 * Math.cos(c * .081)],
+            thetaE: still ? .17 : .141 + (breathing ? .068 * b : .029),
             shadow: .42,
-            drift: still ? [0, 0] : [.05 * Math.sin(c * .021), .035 * Math.sin(c * .017 + 1.3)],
-            cam: still ? [.5, .5, 0] : [.5 + .06 * Math.sin(c * .013), .5 + .05 * Math.cos(c * .011), 0],
+            drift: still ? [.05, -.015] : [.052 * Math.cos(c * .17), .042 * Math.sin(c * .093 + .26)],
+            cam: still ? [.5, .5, 0] : [.5 + .116 * Math.sin(c * .127), .5 + .108 * Math.cos(c * .106), 0],
             wave: breathing ? 1.2 + 11 * b : -100,
             waveGain: breathing ? .85 : 0,
             shift, first: still ? 1 : smooth(shift),
             hashBase: still ? 1000 : tl.serial,
             warm: ready ? clamp(state.arousal.value / 100, 0, 1) : -1,
-            fade: restFade,
+            fade: frozen ? 1 : restFade, time: still ? 0 : c, gain: state.vivid ? 1 : .5,
             planes: tier.planes, steps: tier.steps, stars: tier.stars, band: tier.band,
             maxStep: .4 * Math.max(dt, 1 / 60),
           };
         }
         function renderRest(dt, ready) {
+          if (state.paused && restParams && restSig && (ready || restParams.warm < 0)) return;
           restParams = restUniforms(dt, ready);
           if (state.gentle || state.paused) {
             // Still and paused views repaint only when what they show changes.
-            const sig = [state.gentle, state.paused, timeline().serial, ready, Math.round(restParams.warm * 100),
+            const sig = [state.gentle, state.paused, timeline().serial, ready, Math.round(restParams.warm * 1000),state.vivid,
               restTier, restCanvas.width, restCanvas.height, restFade === 1].join("|");
             if (sig === restSig) return;
             restSig = sig;
@@ -6010,7 +5322,7 @@ void main(){
           edge.hidden = !rest;
           if (rest) {
             if (entering) {
-              restFade = state.gentle ? 1 : 0;
+              restFade = state.gentle || state.paused ? 1 : 0;
               restSig = "";
               // Breathing is the heart of Rest, so the guide starts on unless it was turned off.
               if (!breathingChosen && !state.breathing) {
@@ -6073,7 +5385,7 @@ void main(){
           if (!state.paused) {
             breathClock += dt;
             breathPhase = (breathPhase + dt / breathPeriod()) % 1;
-            if (breathPhase < lastGuidePhase) guideBreathIndex++;   // a new breath (or the guide restarted)
+            if (breathPhase < lastGuidePhase) guideBreathIndex++;
             lastGuidePhase = breathPhase;
             if (!state.gentle) clock += dt * (ready ? .28 + knobs.arousal * .42 : .4);
             simulationPhase += dt;
@@ -6114,9 +5426,10 @@ void main(){
           const signature = [state.mode, state.vivid, state.gentle, state.breathing, width, height].join("|");
           // Still freezes fresh readings. Unavailable data clears the encoding even in Still.
           if (state.mode === "rest" && !restScene) {
-            // Without WebGL2, Rest draws the same lattice flat, with no lens.
-            drawRest2D(dt, ready);
-            paintSignature = "";
+            if (!state.paused || signature !== paintSignature || (!ready && restParams?.warm >= 0)) {
+              drawRest2D(dt, ready);
+              paintSignature = signature;
+            }
           } else if (!(restScene && restBlend >= 1) &&
             (!state.paused || signature !== paintSignature || (visualSnapshot.available && !ready))) {
             drawField(clock, ready && (!state.paused || visualSnapshot.available));
@@ -6159,8 +5472,8 @@ void main(){
             const seconds = (lastDemoFrame - demoStarted) / 1000;
             features(window.TelemetryMultivariate.demoFrame(lastDemoFrame, seconds));
           }
-          tickTimeline();
           renderArousal();
+          tickTimeline();
           renderTimer();
           renderRestEdge();
           maybeWithdraw();
@@ -6178,6 +5491,25 @@ void main(){
         window.addEventListener("pagehide", () => {
           if (museDevice) disconnectMuse();
         });
+        window.PointOperatorsPOP = {
+          fieldPOP(x, y, z, radius = 1.2, exponent = 1.5) {
+            const q = Math.max(0, Math.min(1, 1 - Math.hypot(x, y, z) / Math.max(1e-4, radius)));
+            return Math.pow(q * q * (3 - 2 * q), exponent);
+          },
+          phaserPOP(count, phase, edge = 0.35) {
+            const out = new Float32Array(count), span = Math.max(1e-3, edge);
+            for (let i = 0; i < count; i++) {
+              const u = i / Math.max(1, count - 1);
+              const t = Math.max(0, Math.min(1, ((phase * (1 + span) - u * span))));
+              out[i] = t * t * (3 - 2 * t);
+            }
+            return out;
+          },
+          lagCHOP(prev, target, dt, lagUp = 0.25, lagDown = 0.45) {
+            const tau = target >= prev ? Math.max(1e-3, lagUp) : Math.max(1e-3, lagDown);
+            return prev + (target - prev) * (1 - Math.exp(-dt / tau));
+          }
+        };
         syncSwitch("gentle-toggle", state.gentle);
         setMode("work");
         renderConnection();

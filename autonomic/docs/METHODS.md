@@ -1,8 +1,22 @@
-# Live multivariate inferred-arousal methods
+# How the reading is calculated
 
-`multivariate-1` restores the original integrated architecture beneath the main Work/Rest visual. The same engine runs in **Signal Lab → Integrated arousal model**, automatically following the recording cursor or replaying an exported live session. It combines eligible physiological features, covariance distance, temporal modifiers, and a separate causal-surprise onset detector.
+Work, Rest and the **Autonomic response** panel in Signal Lab use the same selection rules. The 0–100 reading is an experimental personal estimate. It cannot tell you how you feel or diagnose a medical condition.
 
-This is the original experimental model structure with explicit numerical corrections. It is not the former two-feature cardiac model, and it is not a validated measure of sympathetic activity, thoughts, stress, or health. Model weights and thresholds are engineering choices inherited or explicitly adapted from the prototype.
+## Optical pulse with optional EEG
+
+The labeled demo uses a synthetic baseline and generated signals. For a wearable, Muse optical features with motion data select the optical calculation. A held or expired optical signal cannot silently switch to a heart-rate-only score. Pulse variability requires agreement across optical channels. If Hume supplies heart rate, its fresh reading must agree with the Muse rate to within the larger of 8 beats/min and 15% of the optical rate. The calculation uses the optical rate.
+
+[Pulse projection](../arousal-index.js) fits the full two-minute baseline and each half separately. Each feature has a median center, a scale equal to the larger of 1.4826 times its median absolute deviation and a fixed floor, and a quiet band set by the nearest-rank 90th percentile of absolute deviations. Floors are 3 beats/min for rate, 5 ms each for pulse RMSSD and SDNN, and 0.15 for EEG beta/alpha.
+
+For each feature, subtract the quiet band from the magnitude of the deviation and keep only the positive excess. Divide by four scales and cap at one. Restore the sign, with positive directions for increasing rate and beta/alpha and decreasing RMSSD and SDNN. The pulse projection P averages rate with the mean of the two variability terms. This keeps the two measures of variability together.
+
+Write pos(x) = max(0, x). For pulse alone the response is 100 × pos(P). With eligible EEG projection E it is 50 × [pos((P + E) / 2) + pos(min(P, E))].
+
+[Timing and signal checks](../interval-response.js) walk backward from the latest observation. For each earlier observation, shared time is the minimum elapsed time across the frame, pulse, motion and required EEG clocks, including original relay times when present, capped at 4 seconds. For each fit, multiply each increment of shared time by the lowest response seen from that observation through the present. Sum and divide by 4 seconds. The lowest of the three results drives the display. A constant response of 100 over only three shared seconds therefore gives 75. A single observation is insufficient. Required clocks must advance, and gaps over two seconds interrupt accumulation. Poor quality or stale data can withhold the reading.
+
+## Multivariate estimate
+
+Other supported profiles, including heart rate alone, use the following multivariate calculation. A single channel provides limited information. The weights and thresholds are engineering choices. The covariance, temporal modifiers and onset detector described below belong to this calculation.
 
 ## Inputs and fixed coverage
 
@@ -91,19 +105,19 @@ Windows are bounded in memory; a snapshot reads cached calculations without retr
 
 ## Work, Rest, and the visual
 
-Both modes consume this same model. Work offers continuous observation and an optional cue after at least 60 valid seconds at or above 68. Rest adds an independent four-second inhale/six-second exhale guide, within-profile change since entering Rest, and a recent trend. A reference/source change or interruption resets the Rest comparison.
+Both modes share the selected estimate. Work offers an optional cue after 60 valid seconds at or above 68. Rest shows change since entry and offers independent breathing guidance. A change of baseline, change of source or interruption resets the comparison.
 
-Higher scores make the galaxy/nebula wider, brighter, and warmer. The dotted orbit now marks the zero-reference origin. Breathing has a separate outer ring and never changes the score cloud. Raw EEG/optical variation adds only minor filament texture. Waiting, stale, or held estimates remove the score encoding and show ambient clouds. Reduced motion freezes decorative drift while allowing score changes; Still freezes fresh score images but clears them on expiry.
+See [Reading the light](BIOREACTIVITY.md) for the orbit, ten-second layers, breathing guide and motion controls.
 
 ## Replay, references, and privacy
 
-**Export this analysis session** downloads accepted feature frames, their browser observation times, provenance, model version, and an explicit imported-reference seed when applicable. The first 20,000 frames per live/demo recording context are held in memory; reaching that limit stops recording with a visible notice while live analysis continues. No automatic file or cloud save occurs. Signal Lab’s **Open a live analysis session** replays these frames through the identical engine at their original feature and observation timestamps, preserving delivery-age quality decisions. Its cursor cannot train on future observations. The existing normalized recording format maps supplied features into the same engine with explicit source/quality labels. The older three-signal directional score and separate recording research lenses remain available as comparison tools.
+**Export session** downloads accepted feature frames, their browser observation times, provenance, model version, and an explicit imported-reference seed when applicable. The first 20,000 frames per live/demo recording context are held in memory; reaching that limit stops recording with a visible notice while live analysis continues. No automatic file or cloud save occurs. Signal Lab’s **Autonomic response → Open session** replays these frames through the identical engine at their original feature and observation timestamps, preserving delivery-age quality decisions. Its cursor cannot train on future observations. The existing normalized recording format maps supplied features into the same engine with explicit source/quality labels. The older three-signal directional score and separate recording research lenses remain available as comparison tools.
 
-**Save reference / Open reference** provide explicit local reference files. Imports validate model version, synthetic/personal provenance, feature profile, means/scales, correlation matrix, and source labels. An imported reference never restores a live score; fresh matching-source data are required. A synthetic reference cannot seed a personal session.
+On supported multivariate profiles, **Save baseline** and **Load baseline** provide explicit local reference files. Imports validate model version, synthetic/personal provenance, feature profile, means/scales, correlation matrix, and source labels. An imported reference never restores a live score; fresh matching-source data are required. A synthetic reference cannot seed a personal session.
 
 The standalone main page remains self-contained and offline. The Mac bridge provides same-origin local transport for supported Muse and Hume devices; public GitHub Pages does not open a Bluetooth relay. Existing freshness, session, sequence, and source checks remain in effect. The [bridge guide](BRIDGE.md) describes trusted-Wi-Fi use. Restart an existing bridge process after installing this version to load the added pulse-SDNN extractor.
 
-The earlier `arousal-engine.js` remains in the repository only as the historical two-feature model with its own regression tests. It is no longer embedded in the main page. See [capability status](CAPABILITIES.md) for what is live, replayable, or still unavailable.
+See [capability status](CAPABILITIES.md) for further details on input support.
 
 ## Primary evidence and implementation sources
 

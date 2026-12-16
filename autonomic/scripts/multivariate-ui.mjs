@@ -75,10 +75,12 @@ try {
       assert.equal(state.research.coupling.available, true);
       assert.equal(state.research.manifold.available, true);
       await f.page.locator("#arousal-button").click();
+      await f.page.locator("#analysis-fold summary").first().click();
+      assert.ok(await f.page.locator("#live-analysis").isVisible());
       const text = await f.page.locator("#live-analysis").innerText();
-      for (const label of ["Predictive surprise", "Multivariate distance", "Shared-mode fraction", "Sample entropy", "HR autocorrelation", "Pattern modifiers", "Convergent onsets"]) assert.ok(text.includes(label), label);
+      for (const label of ["Predictive surprise", "Multivariate distance", "Shared-mode fraction", "Sample entropy", "HR autocorrelation", "Pattern modifiers", "Convergent onsets"]) assert.ok(text.toLowerCase().includes(label.toLowerCase()), label);
       assert.equal(await f.page.locator('#live-analysis svg[aria-label="Standardized PCA trajectory"]').count(), 1);
-      assert.match(await f.page.locator("#reference-description").innerText(), /Zero.*reference origin/);
+      assert.match(await f.page.locator("#reference-description").textContent(), /5 signals/);
     } finally { await f.close(); }
   });
 
@@ -118,14 +120,15 @@ try {
       assert.equal(state.weights.effective.heart_rate_bpm, 100); assert.equal(state.weights.effective.turbulence, 0);
       assert.equal(component(state, "resp_rate_brpm").value, null); assert.equal(component(state, "resp_rate_brpm").included, false);
       await f.page.locator("#arousal-button").click();
-      assert.match(await f.page.locator("#arousal-coverage").innerText(), /^from heart rate only$/);
-      assert.match(await f.page.locator("#arousal-kicker").innerText(), /^Heart shift/i);
-      assert.match(await f.page.locator("#arousal-components").innerText(), /Respiratory rate[\s\S]*Unavailable/);
+      assert.match(await f.page.locator("#arousal-coverage").innerText(), /HR-only.*limited/i);
+      await f.page.getByText("Signal details",{exact:true}).click();
+      assert.match(await f.page.locator("#arousal-components").innerText(), /Respiratory rate[\s\S]*Unavailable/i);
       await f.frame(CENTER); const late = await f.snapshot();
       assert.deepEqual(late.weights, state.weights); assert.deepEqual(late.reference.profile, ["heart_rate_bpm"]);
       assert.ok(late.reference.resetNeeded.includes("eeg_beta_alpha"));
       assert.equal(component(late, "eeg_beta_alpha").contribution, null);
-      assert.match(await f.page.locator("#live-analysis").innerText(), /New inputs are available/);
+      await f.page.locator("#analysis-fold summary").first().click();
+      assert.match(await f.page.locator("#live-analysis").innerText(), /New inputs are available/i);
     } finally { await f.close(); }
   });
 
@@ -143,9 +146,9 @@ try {
       assert.equal(state.research.lead.available, false);
       assert.equal(state.research.crosslags.find(lag => lag.from === "resp_rate_brpm").available, false);
       await f.page.locator("#arousal-button").click();
-      assert.match(await f.page.locator("#arousal-coverage").innerText(), /^from heart rate, pulse variability and EEG beta\/alpha$/);
-      assert.match(await f.page.locator("#arousal-kicker").innerText(), /Heart and EEG shift/i);
-      assert.match(await f.page.locator("#arousal-components").innerText(), /Respiratory rate[\s\S]*Unavailable/);
+      assert.match(await f.page.locator("#arousal-coverage").innerText(), /4 physiological channels.*85\/100.*limited/i);
+      await f.page.getByText("Signal details",{exact:true}).click();
+      assert.match(await f.page.locator("#arousal-components").innerText(), /Respiratory rate[\s\S]*Unavailable/i);
       await f.frame(CENTER);
       const late = await f.snapshot();
       assert.ok(late.reference.resetNeeded.includes("resp_rate_brpm"));
@@ -189,7 +192,8 @@ try {
       exportedState = await f.snapshot();
       assert.ok(exportedState.events.length >= 1); assert.ok(exportedState.events[0].drivers.length >= 2);
       await f.page.locator("#arousal-button").click();
-      assert.match(await f.page.locator("#live-analysis .math-events").innerText(), /HR|Pulse RMSSD|Breathing/);
+      await f.page.locator("#analysis-fold summary").first().click();
+      assert.match(await f.page.locator("#live-analysis .math-events").innerText(), /HR|Pulse RMSSD|Breathing/i);
       const promise = f.page.waitForEvent("download"); await f.page.locator("#export-live-session").click();
       const download = await promise; exportedSession = JSON.parse(await readFile(await download.path(), "utf8"));
       assert.equal(exportedSession.schema_version, "live-multivariate-1"); assert.equal(exportedSession.model_version, "multivariate-1");
@@ -203,7 +207,9 @@ try {
     try {
       await f.page.waitForFunction(() => Boolean(window.TelemetryMultivariateReplay));
       await f.page.locator("#multi-file").setInputFiles({ name: "invented-live-session.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(exportedSession)) });
-      await f.page.waitForFunction(() => document.getElementById("multi-status").textContent.includes("Exported live session"));
+      await f.page.locator("#multi-cursor").waitFor({state:"visible"});
+      const frames = exportedSession.frames.length;
+      assert.ok((await f.page.locator("#multi-status").textContent()).includes(`Session · ${frames} / ${frames} frames`));
       const replay = await f.page.evaluate(() => TelemetryMultivariateReplay.getState());
       assert.equal(replay.modelVersion, exportedState.modelVersion); assert.equal(replay.value, exportedState.value);
       assert.deepEqual(replay.weights, exportedState.weights); assert.deepEqual(replay.events, exportedState.events);
@@ -234,7 +240,8 @@ try {
       assert.deepEqual(originalLive.frames, f.frames);
       await f.page.locator("#arousal-sheet [data-close]").click();
       await f.page.locator("#demo-button").click(); await f.page.clock.runFor(2100);
-      const demoState = await f.snapshot(), demoSession = await downloadSession();
+      const demoDisplay = await f.snapshot();
+      const demoState = await f.page.evaluate(() => TelemetryLive.getState().original), demoSession = await downloadSession();
       assert.equal(demoState.source, "synthetic");
       assert.equal(demoSession.provenance.kind, "synthetic"); assert.equal(demoSession.demo_reference, true);
       assert.ok(demoSession.frames.length >= 2);
@@ -258,6 +265,8 @@ try {
       assert.deepEqual(replay.history, resumed.history);
       assert.deepEqual(replay.research.surprise.series, resumed.research.surprise.series);
       const replayedDemo = await replayPage.page.evaluate(session => TelemetryMultivariateReplay.openSession(session), demoSession);
+      assert.equal(replayedDemo.display.modelVersion, "telemetry-support-1");
+      assert.equal(replayedDemo.display.value, demoDisplay.value);
       assert.equal(replayedDemo.value, demoState.value);
       assert.deepEqual(replayedDemo.research.surprise.series, demoState.research.surprise.series);
     } finally { await replayPage?.close(); await f.close(); }
@@ -338,7 +347,11 @@ try {
       assert.equal(saved.observed_at - saved.quality.heart_rate_bpm.received_at, 6000);
       replayPage = await open("Autonomic_Telemetry_Signal_Lab.html");
       const replay = await replayPage.page.evaluate(input => TelemetryMultivariateReplay.openSession(input), session);
-      assert.deepEqual(replay, held, "Replay must not make six-second-old support fresh by using a two-second-old envelope as its clock");
+      const { interval, display, ...v1 } = replay;
+      assert.deepEqual(v1, held, "Replay must not make six-second-old support fresh by using a two-second-old envelope as its clock");
+      assert.deepEqual(display, { modelVersion: held.modelVersion, phase: "held", value: null });
+      assert.equal(interval.supported, null);
+      assert.equal(interval.selected, false);
       const last = session.frames.length - 1;
       await replayPage.page.evaluate(index => TelemetryMultivariateReplay.seek(index), last - 1);
       assert.equal((await replayPage.page.evaluate(() => TelemetryMultivariateReplay.getState())).phase, "ready");

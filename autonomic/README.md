@@ -2,25 +2,19 @@
 
 **[Open the experience](https://patrickiben.github.io/body-signal-labs/autonomic/Autonomic_Telemetry_Console.html)** · [Field guide](https://patrickiben.github.io/body-signal-labs/field-guide.html#autonomic)
 
-An immersive canvas with a personal, experimental **shift from your first two minutes**, named by the signals that feed it. Live, those are heart rate from the Hume band (or the Muse's optical pulse), pulse variability (RMSSD, SDNN) from the Muse's optical sensor, and EEG beta/alpha from the Muse; with the Hume band alone it is heart rate only. The bridge supplies no respiration, so breathing counts only in the demo or a recording that includes it. The restored multivariate model combines those channels and regularized covariance distance, with temporal modifiers and causal prediction-error event detection. Available channels form a fixed two-minute personal reference; missing inputs stay explicit. The one-sided 0–100 scale starts at zero at the reference means. It is a custom physiological-pattern model, not a direct measure of sympathetic activity or a mental-state diagnosis.
+Choose **Try a demo** to explore the app without a wearable. The source label tells you when the signals are synthetic. With no input the light is ambient and a dash takes the place of a reading.
 
-Work supports continuous observation and an optional sustained-elevation cue. Rest adds paced breathing and a personal settling trend. Both use the same estimate; their different palettes and controls do not change the scoring rules. An optional timer stays secondary to the experience.
+- **Work** shows the current estimate as a bright point orbiting a galaxy. It moves clockwise as the reading increases. Turn on **Cue** for an optional reminder after a sustained rise.
+- **Rest** draws a tunnel of light. Each layer represents ten seconds, newest nearest. Higher readings add warmer, denser strands. The opening follows the optional **Breathe** guide.
+- **Signals** shows the past minute and the baseline. Choose **Export session**, then use **Open session** under **Autonomic response** in [Signal Lab](Autonomic_Telemetry_Signal_Lab.html) to revisit a reading.
 
-In Work, the estimate controls a slow spiral galaxy's extent, brightness, and warmth against a fixed zero-reference orbit. Rest turns the session into a lattice of light seen through a gravitational lens: each layer is 10 seconds of the session, newest nearest, and a higher estimate makes its layer warmer and denser. Each breath of the guide widens the lens's ring and sends a wave of light through the lattice. After a few seconds the controls withdraw, leaving a quiet Record and Leave; moving the pointer, a tap, or Tab brings them back, and Esc leaves Rest. With reduced motion, Rest is a still, unwarped lattice.
+![Rest with synthetic signals and the breathing guide](docs/rest-mode.png)
 
-The **[Advanced Signal Lab](Autonomic_Telemetry_Signal_Lab.html)** runs the same integrated model along its recording cursor and exactly replays main-page feature exports. It also retains the earlier three-signal comparison model, recording research lenses, import/export, and Health context. Open **Reference & signals** on the main page for the weighted calculation, prediction surprise, covariance, entropy/autocorrelation, signed lags, PCA, and onset events.
-
-![Rest mode with explicitly labeled synthetic signals](docs/rest-mode.png)
-
-Screenshots use the labeled synthetic demo, not recorded personal signals.
-
-Use an explicitly labeled demonstration to explore the visuals, or connect a Muse S and Hume Band 2.0 through the local Mac bridge. Muse supplies raw EEG, optical PPG, and motion; Hume supplies device-reported heart rate. Source and freshness labels distinguish live, waiting, paused, and demonstration input.
-
-The estimate shows source, reference progress, fixed feature coverage, and contributions. A typical eligible Muse/Hume profile covers 85/100 original nominal weight points; the current bridge supplies no respiratory estimate. HR-only use is explicitly limited. New channels require a new reference; losing a required channel holds the score. The [capability matrix](docs/CAPABILITIES.md) identifies what is live, replayable, or still unavailable. Device support is experimental. Bounded physical transport tests passed with one Athena Muse S and one Hume Band V2; those tests establish transport behavior, not the accuracy of this inference. See the [device guide](docs/DEVICES.md).
+For live input choose **Connect**. Stay still for two minutes of usable data. The optical estimate uses Muse pulse rate and variability, plus eligible EEG. A Hume Band can supply a limited heart rate reading on its own. The 0–100 scale is experimental. It cannot identify emotions, diagnose a condition or establish why a reading changed.
 
 Apple Watch information is retained in the [device guide](docs/DEVICES.md#apple-watch-keep-it-as-separate-health-context); the current canvas does not supply a live Watch feed or Health XML import.
 
-![Work mode](docs/work-mode.png)
+![Work with synthetic signals](docs/work-mode.png)
 
 ## Live on an iPhone
 
@@ -48,7 +42,7 @@ Then open [localhost:8090](http://localhost:8090/Autonomic_Telemetry_Console.htm
 - [Field Guide](https://patrickiben.github.io/body-signal-labs/field-guide.html#autonomic): a short tour of the experience.
 - [Devices](docs/DEVICES.md): Muse and Hume input boundaries.
 - [Visual mappings](docs/BIOREACTIVITY.md): what drives the canvas and what the labels mean.
-- [Methods](docs/METHODS.md): the shared multivariate formula, personal reference, event detection, and transport.
+- [Methods](docs/METHODS.md): the optical and multivariate estimates, baseline, timing and replay.
 - [Capability status](docs/CAPABILITIES.md): the original architecture, restored behavior, and remaining input requirements.
 - [Advanced Signal Lab methods](docs/SIGNAL_LAB_METHODS.md): recording schema, fixed reference, index, novelty, and context.
 - [Research engine methods](docs/RESEARCH_ENGINE.md): the additional audited mathematical lenses and their input requirements.
@@ -57,7 +51,7 @@ Then open [localhost:8090](http://localhost:8090/Autonomic_Telemetry_Console.htm
 
 ![Integrated multivariate analysis with synthetic recording](docs/multivariate-analysis.png)
 
-Raw signals are handled in memory. **Export this analysis session** and **Save reference / Open reference** provide explicit local files; no automatic browser or cloud saving occurs. The bridge does not need an account, cloud relay, Health uploads, or a recording database. Demonstration input is labeled and is not a substitute for missing live data. Restart an existing bridge process after updating to load the added pulse-SDNN extractor.
+The app holds signals in memory. **Export session** saves a file locally. Keep personal recordings private. The Mac bridge needs no account or cloud relay.
 
 ## Development
 

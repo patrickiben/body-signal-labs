@@ -320,6 +320,9 @@ def handler_for(hub, engine, token):
             body = filename.read_bytes()
             if relative == "Autonomic_Telemetry_Console.html":
                 html = body.decode("utf-8")
+                # The tokenized local bridge only serves the console and lab.
+                # Never leak a relay URL in outbound requests to the suite.
+                html = html.replace('href="../', 'referrerpolicy="no-referrer" href="https://patrickiben.github.io/body-signal-labs/')
                 html = html.replace("connect-src 'none'", "connect-src 'self'")
                 # Only the relay-served copy connects to this same server. Public HTML stays offline.
                 config = json.dumps({"base": prefix, "session": hub.session, "simulated": hub.simulated,
@@ -425,7 +428,7 @@ def main():
     server = RelayServer((args.host, args.port), handler_for(hub, engine, token))
     engine.start()
     port = server.server_address[1]
-    addresses = local_addresses()
+    addresses = ["127.0.0.1"] if args.host == "127.0.0.1" else local_addresses()
     phone_address = next((address for address in addresses if address != "127.0.0.1" and args.host in ("0.0.0.0", address)), None)
     server.phone_url = f"http://{phone_address}:{port}/{token}/" if phone_address else ""
     print("\nAutonomic Telemetry · local iPhone bridge", flush=True)

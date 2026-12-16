@@ -202,12 +202,12 @@ try {
       const lens = samples.map(s => s.rest.thetaE), wave = samples.map(s => s.rest.wave);
       assert.ok(Math.max(...lens) - Math.min(...lens) > .03, "The Einstein radius must follow the breath");
       assert.ok(Math.max(...wave) - Math.min(...wave) > 5, "The wave must travel through the lattice");
-      assert.ok(samples.some(s => s.cue === "Breathe in") && samples.some(s => s.cue === "Breathe out"));
+      assert.ok(samples.some(s => s.cue === "BREATHE IN") && samples.some(s => s.cue === "BREATHE OUT"));
       assert.ok(new Set(samples.map(s => s.image)).size > 5);
     } finally { await f.close(); }
   });
 
-  await check("Reduced motion keeps Rest still and unwarped while the breath cue continues", async () => {
+  await check("Reduced motion keeps the warped Rest view still while the breath cue continues", async () => {
     const f = await fixture({ mode: "rest", reducedMotion: "reduce" });
     try {
       await f.reference(); await f.level("reference");
@@ -215,11 +215,11 @@ try {
       for (let i = 0; i < 10; i++) {
         await f.settle(1000);
         const rest = (await f.visual()).rest;
-        assert.equal(rest.thetaE, 0, "No lens in the still view"); assert.equal(rest.wave, -100, "No moving wave in the still view");
+        assert.equal(rest.thetaE, .17, "Hold the gravitational lens still"); assert.equal(rest.wave, -100, "No moving wave in the still view");
         cues.add(await f.page.locator("#breath-cue").innerText());
         stills.push({ serial: rest.serial, image: (await f.restPixels()).image });
       }
-      assert.ok(cues.has("Breathe in") && cues.has("Breathe out"), "The text cue keeps the breath");
+      assert.ok(cues.has("BREATHE IN") && cues.has("BREATHE OUT"), "The text cue keeps the breath");
       const sameMoment = stills.filter(s => s.serial === stills[0].serial);
       assert.ok(sameMoment.length > 2 && sameMoment.every(s => s.image === sameMoment[0].image), "Nothing moves between moments");
     } finally { await f.close(); }

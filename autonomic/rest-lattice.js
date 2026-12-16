@@ -1,11 +1,7 @@
-/* Rest scene: a lattice of light strands seen through a point-mass gravitational lens.
-   Depth is session time. Each layer of cross strands is one moment of the session, newest
-   nearest; long threads run back through every layer. A moment's estimate sets its warmth and
-   how many of its strands are lit. Every view ray is bent by the thin-lens deflection of a
-   point mass, alpha = thetaE^2 / theta, which weakens with angular distance from the mass. That
-   gives the Einstein ring, the doubled and smeared images near it, and a dark core where light
-   is captured. A per-region limiter, ported from the generative AV labs, caps how fast any large
-   area may change brightness, so slow light never becomes a flash. Browser only. */
+/* Rest scene. The estimate sets warmth and density. Newer session samples sit
+   closer to the camera. A thin lens, differential rotation and ribbons of
+   light surround the passage. Breath changes geometry independently of the
+   measure. Float targets allow region-by-region luminance limiting. */
 (function (root) {
   "use strict";
   const MAX_MOMENTS = 256;
@@ -21,7 +17,7 @@ in vec2 vUv; out vec4 o;
 uniform vec2 uRes, uLens, uDrift;
 uniform vec3 uCam;
 uniform float uThetaE, uShadow, uWave, uWaveGain, uShift, uFirst, uMomentCount, uHashBase,
-  uWarm, uFade, uPix, uStars, uBand, uDirect;
+  uWarm, uFade, uTime, uGain, uPix, uStars, uBand, uDirect;
 uniform int uPlanes, uSteps;
 uniform sampler2D uMoments;
 
@@ -34,39 +30,114 @@ float fbm(vec2 p, float octaves){ float a = .5, s = 0.;
   for (int i = 0; i < 4; i++) { if (float(i) >= octaves) break; s += a * vnoise(p); p = p * 2.03 + 17.1; a *= .5; }
   return s; }
 
-const vec3 COOL = vec3(.16, .52, 1.0), WARM = vec3(1.0, .46, .14), NONE = vec3(.34, .36, .50), THREAD = vec3(.42, .52, .86);
+const vec3 ICE = vec3(.076,.58,1.), FIRE = vec3(1.,.376,.064), IRIS = vec3(.465,.117,.89);
+
+mat2 rotate(float a) { float c=cos(a),s=sin(a); return mat2(c,s,-s,c); }
+float bell(float x){return exp(-x*x);}
+float fall(float x){return 1./(1.+x*x);}
+float distLine(float x){return abs(fract(x+.5)-.5);}
+vec3 temperature(float s){
+  return s<0.?vec3(.43,.46,.76):mix(mix(ICE,vec3(.7,.36,.95),smoothstep(.02,.58,s)),FIRE,smoothstep(.45,.99,s));
+}
+
+// A ray hits each ribbon at a different depth. Evaluate in turns so the
+// two sides of the angular seam share the same contours, including the knots.
+vec3 weave(vec2 ray, float layer, float travel, float level, vec3 dye){
+  vec2 p=rotate(layer*1.73+.16*sin(travel*.43+layer))*ray;
+  float range=sqrt(dot(p,p)+.0003);
+  float z=(.86+.33*layer)/range;
+  vec2 n=p/range;
+  float phi=atan(p.y,p.x+1e-8);
+  float winding=phi+.26*z+.11*sin(.83*z+layer)-.085*travel;
+  float side=cos(winding);
+  float strength=smoothstep(-.62,.94,side);
+  float along=18.*winding/6.28318531+.46*n.y+.48*layer;
+  float across=2.75*log(1.+z)+1.55*n.x+.45*sin(2.*phi+layer+.4*z)+.54*travel;
+  float a=distLine(along), b=distLine(across);
+  float du=clamp(fwidth(along),.001,1.), dv=clamp(fwidth(across),.001,1.);
+  // Use the unit vector for the angular derivative across atan's cut.
+  if (du>.8) du=min(1.,length(fwidth(vec2(sin(winding),cos(winding))))*2.865);
+  float x=.016+.53*du, y=.018+.55*dv;
+  float strand=fall(a/x)*.016/x, gate=fall(b/y)*.018/y;
+  float fringe=.011*fall(a/.135)+.011*fall(b/.13);
+  float knot=fall(a/(x+.065))*fall(b/(y+.058));
+  float pin=fall(a/(x+.004))*fall(b/(y+.005));
+  float fold=cos(winding+.5*sin(.59*z-travel*.23)+.53*layer);
+  float ridge=fall((fold-.78)/.083);
+  float fine=distLine(3.*along+.19*n.x+.23*sin(.8*across));
+  vec3 tint=layer<.5?ICE:layer<1.5?FIRE:IRIS;
+  tint=mix(tint,dye,.08+.28*level);
+  float light=(.17+.53*strength)*(.86+1.73*ridge);
+  float weaveLight=.34*strand+.24*gate+fringe+.36*knot+.017*ridge;
+  float silk=fall(fine/(.024+du))*(.024/(.024+du));
+  float fog=exp(-z*.105)*smoothstep(.34,1.36,z);
+  float flash=1.+uWaveGain*.87*bell((z-uWave)/1.7);
+  return fog*light*flash*(tint*(weaveLight+(.028+.16*ridge)*silk)+mix(tint,vec3(1.),.58)*(1.72*pin+.068*knot));
+}
+
+// Drifting particles lie at a sequence of depths, so nearby ones pass
+// overhead while the background sky remains at optical infinity.
+vec3 motes(vec2 ray, float phase){
+  vec3 dust=vec3(0.);
+  float f=fract(phase), base=floor(phase);
+  for(int i=0;i<6;i++){
+    float z=float(i)+1.-f;
+    vec2 point=(ray*z+uCam.xy)*3.9+(base+float(i))*vec2(8.3,18.9);
+    vec2 cell=floor(point), j=h22(cell);
+    vec2 offset=fract(point)-(.18+.64*h22(cell+5.2));
+    vec2 rad=normalize(ray+vec2(.00001));
+    float aa=min(length(fwidth(point)),.28);
+    float w=.009+j.x*j.x*.014;
+    float sigma=sqrt(w*w+.18*aa*aa);
+    float tail=dot(offset,rad)/(.011+sigma);
+    float crosswise=dot(offset,vec2(rad.y,-rad.x))/sigma;
+    float m=tail*tail+crosswise*crosswise;
+    float amp=smoothstep(.15,.88,z)*(1.-smoothstep(3.1,6.,z))*pow(j.y,4.);
+    vec3 tint=mix(vec3(.46,.71,1.),vec3(1.,.77,.49),j.x);
+    dust+=amp*tint*(1.45*exp(-m)+.085*exp(-m*.087))*w*w/(sigma*sigma);
+  }
+  return dust;
+}
 
 void main(){
-  float side = min(uRes.x, uRes.y);
-  vec2 p = (gl_FragCoord.xy - .5 * uRes) / side * 1.15;
-  // Thin-lens deflection of a point mass: beta = theta - thetaE^2 theta / |theta|^2.
-  vec2 th = p - uLens;
-  float r = length(th);
-  vec2 q = p;
-  float captured = 1.;
-  if (uThetaE > 0.) {
-    q = uLens + th - uThetaE * uThetaE * th / max(r * r, 1e-6);
-    captured = smoothstep(uShadow * uThetaE * .78, uShadow * uThetaE * 1.22, r);
-  }
-  // Source-plane size of this pixel: the lens squeezes some regions hard, and detail there is
-  // averaged instead of aliasing into shimmer.
-  float squeeze = clamp(length(fwidth(q)) / max(length(fwidth(p)), 1e-6), .05, 60.);
-  float pix = uPix * squeeze;
-  vec3 d = normalize(vec3(q, 1.));
-  float cy = cos(uDrift.x), sy = sin(uDrift.x), cp = cos(uDrift.y), sp = sin(uDrift.y);
-  d = vec3(cy * d.x + sy * d.z, d.y, -sy * d.x + cy * d.z);
-  d = vec3(d.x, cp * d.y - sp * d.z, sp * d.y + cp * d.z);
-  float dz = max(d.z, .2);
-  vec3 col = vec3(0.);
-  float w = .0075;
-  vec2 home = floor(uCam.xy);
-
+  float side=min(uRes.x,uRes.y);
+  vec2 p=(gl_FragCoord.xy-.5*uRes)/side*1.15;
+  vec2 th=p-uLens;
+  float r=length(th), ein=uThetaE, clock=uTime;
+  float level=max(0.,uWarm);
+  vec3 dye=temperature(uWarm);
+  float power=uWarm<0.?1.07:.82+level*1.12;
+  // Point-mass bending, followed by differential rotation as rays pass
+  // the throat. The opposite sign gives the inverted image inside it.
+  float rotation=(1.38+2.24*ein+.11*sin(clock*.135))/(1.+7.4*r*r)-.24;
+  vec2 q=uLens+rotate(rotation)*th*(1.-ein*ein/max(r*r,1e-6));
+  float captured=smoothstep(uShadow*ein*.72,uShadow*ein*1.26,r);
+  float squeeze=clamp(length(fwidth(q))/max(length(fwidth(p)),1e-6),.05,60.);
+  float pix=uPix*squeeze;
+  vec3 d=normalize(vec3(q,1.));
+  d.xz=rotate(-uDrift.x)*d.xz;
+  d.yz=rotate(uDrift.y)*d.yz;
+  float dz=max(d.z,.2);
+  vec2 sv=d.xy/dz;
+  float travel=clock*.41;
+  vec3 col=vec3(0.);
+  // Sweeping planes along three different axes. They share the lens,
+  // with a closer band of filaments passing between it and the viewer.
+  vec2 foreground=rotate(rotation*.76)*th+uLens+vec2(uDrift.x,-uDrift.y);
+  col+=weave(foreground+vec2(.10,-.025),0.,travel,level,dye);
+  col+=weave(sv+vec2(-.065,.074),1.,travel,level,dye);
+  col+=weave(sv+vec2(.038,-.093),2.,travel,level,dye)*.64;
+  col*=power;
+  col+=motes(mix(foreground,sv,.36),travel)*(.7+.6*level);
+  float w=.0031;
+  vec2 home=floor(uCam.xy);
   // Moment layers: square frames of cross strands, one layer per moment, newest nearest.
   for (int k = 0; k < 64; k++) {
     if (k >= uPlanes) break;
     float z = .55 + float(k) + uShift;
     float t = (z - uCam.z) / dz;
     vec2 hp = uCam.xy + d.xy * t;
+    if (dot(hp-uCam.xy,hp-uCam.xy)>48.) break;
     vec4 m = float(k) < uMomentCount ? texelFetch(uMoments, ivec2(k, 0), 0) : vec4(0.);
     bool encoded = m.g > .5;
     float fp = t * pix;
@@ -76,33 +147,34 @@ void main(){
     vec2 cell = floor(hp);
     float key = uHashBase - float(k);
     float density = encoded ? .04 + .30 * m.r : .03;
-    // The frame around the viewer's own corridor is always lit, so every moment reads as a layer.
-    vec2 rl = floor(hp + .5) - home;
-    float frameX = cell.x == home.x && (rl.y == 0. || rl.y == 1.) ? 1. : 0.;
-    float frameY = cell.y == home.y && (rl.x == 0. || rl.x == 1.) ? 1. : 0.;
-    float litX = max(frameX, step(h31(vec3(cell.x, floor(hp.y + .5), key + .37)), density));
-    float litY = max(frameY, step(h31(vec3(floor(hp.x + .5), cell.y, key + .71)), density));
-    vec2 off = hp - uCam.xy;
-    float radial = exp(-dot(off, off) / 7.);
-    float lx = a * exp(-g.y * g.y / (we * we)) * litX;
-    float ly = a * exp(-g.x * g.x / (we * we)) * litY;
-    float node = a * a * exp(-dot(g, g) / (5. * we * we)) * max(litX, litY) * 1.7;
-    vec3 c = encoded ? mix(COOL, WARM, m.r) : NONE;
-    float bright = (encoded ? .5 + .5 * m.r : .26) * radial;
-    float fog = exp(-t * .072);
-    float near = smoothstep(.3, 1.25, t);
-    float e = (z - uWave) / 1.5;
-    float wave = 1. + uWaveGain * exp(-e * e);
-    float first = k == 0 ? uFirst : 1.;
-    col += c * ((lx + ly) * .42 + node * (encoded ? 1.1 : .45)) * bright * fog * near * wave * first;
+    // Round caps extend through all four quadrants of a crossing.
+    // The random transverse strands taper at both ends of their own segment.
+    vec2 nearest=floor(hp+.5), rel=nearest-home;
+    vec2 outside=max(abs(hp-home-.5)-.5,0.);
+    bool insideX=rel.x==0.||rel.x==1., insideY=rel.y==0.||rel.y==1.;
+    vec2 fade=smoothstep(vec2(0.),vec2(.072),g);
+    float litX=max(insideY?bell(outside.x/we):0.,fade.x*step(h31(vec3(cell.x,nearest.y,key+.37)),density));
+    float litY=max(insideX?bell(outside.y/we):0.,fade.y*step(h31(vec3(nearest.x,cell.y,key+.71)),density));
+    float joint=(insideX&&insideY)?1.:step(h31(vec3(nearest,key+.28)),density);
+    vec2 off=hp-uCam.xy;
+    float radial=exp(-dot(off,off)/5.);
+    float lx=a*bell(g.y/we)*litX, ly=a*bell(g.x/we)*litY;
+    float dist2=dot(g,g)/(we*we);
+    float node=joint*a*a*(exp(-dist2*.22)*2.7+.21*exp(-dist2*.012));
+    vec3 c=encoded?temperature(m.r):mix(IRIS,ICE,.52);
+    float bright=(encoded?.58+.57*m.r:.29)*radial;
+    float fog=exp(-t*.086);
+    float near=smoothstep(.3,1.26,t);
+    float wave=1.+uWaveGain*bell((z-uWave)/1.45);
+    float first=k==0?uFirst:1.;
+    col+=(c*(lx+ly)*.39+mix(c,vec3(1.),.22)*node)*bright*fog*near*wave*first;
   }
-
   // Threads: long strands along depth through every layer, found by walking grid cells along
   // the ray's sideways path. Each thread is counted once, from the cell holding its closest point.
   float len2 = length(d.xy);
   if (len2 > 1e-4) {
     vec2 u = d.xy / len2, ro = uCam.xy;
-    float smax = 46. * len2;
+    float smax = min(46. * len2, 8.6);
     vec2 cell = floor(ro);
     vec2 sgn = vec2(u.x >= 0. ? 1. : -1., u.y >= 0. ? 1. : -1.);
     vec2 inv = 1. / max(abs(u), vec2(1e-5));
@@ -124,45 +196,51 @@ void main(){
         float strength = .35 + .65 * h21(P + 17.);
         float e = (z - uWave) / 1.5;
         float wave = 1. + uWaveGain * 1.2 * exp(-e * e);
-        col += THREAD * I * strength * exp(-t * .072 - dot(rel, rel) / 10.) * smoothstep(.3, 1.4, t) * wave * .22;
+        col += mix(ICE,dye,.4) * power * I * strength * exp(-t * .072 - dot(rel, rel) / 10.) * smoothstep(.3, 1.4, t) * wave * .28;
       }
       if (sNext.x < sNext.y) { sIn = sNext.x; cell.x += sgn.x; sNext.x += inv.x; }
       else { sIn = sNext.y; cell.y += sgn.y; sNext.y += inv.y; }
     }
   }
 
-  // Far light and sky, behind the lattice. The light at the far end sits close to the mass, so
-  // the lens draws it into the Einstein ring.
-  vec2 sv = d.xy / dz;
-  float cr2 = dot(sv, sv);
-  vec3 coreC = uWarm < 0. ? vec3(.58, .62, .80) : mix(vec3(.42, .70, 1.), vec3(1., .60, .30), uWarm);
-  col += coreC * (exp(-cr2 / .0024) * .7 + exp(-cr2 / .024) * .11) * (1. + uWaveGain * .6 * smoothstep(8., 14., uWave));
-  if (uBand > 0.) {
-    vec2 bv = vec2(sv.x * .97 + sv.y * .24, -sv.x * .24 + sv.y * .97);
-    float n = fbm(bv * 3.1 + 4.2, uBand);
-    float by = (bv.y + .05 * sin(bv.x * 2.3)) / .16;
-    float band = exp(-by * by) * (.45 + .9 * n) * (1. - .55 * smoothstep(.55, .75, fbm(bv * 7.3, uBand)));
-    col += vec3(.30, .40, .78) * band * .07;
+  // A deep background on the far side of the throat, visible even
+  // in the shadow. Different parallax at each distance preserves depth.
+  vec2 sky=rotate(-.37)*sv;
+  vec2 hole=rotate(1.15+rotation*.64)*th/max(ein,.01);
+  vec2 farRay=mix(hole,sky,captured);
+  float y=sky.y+.048+.12*sin(sky.x*3.5+.04*clock);
+  float cloud=fbm(sky*3.6+vec2(1.4,5.3),max(1.,uBand));
+  float wisps=fbm(sky*13.+5.4*cloud,max(1.,uBand));
+  float gas=bell((y+.21*(cloud-.51))/.139)*(.27+cloud)*(1.-.68*smoothstep(.25,.71,wisps));
+  vec3 skyColor=mix(vec3(.21,.21,.66),mix(vec3(.73,.32,.47),dye,.44),cloud);
+  col+=skyColor*power*(.089*gas+.007*cloud);
+  float gap=length(sv);
+  col+=dye*(.52*bell(gap/.031)+.066*bell(gap/.116))*(1.+.35*uWaveGain*smoothstep(8.,14.,uWave));
+  float depth=length(hole);
+  vec2 dust=rotate(.53+.47/(depth+.22))*hole;
+  float streak=dust.y+.03*sin(dust.x*16.+clock*.115);
+  float dustCloud=fbm(dust*21.+clock*.017,3.);
+  vec3 beyond=mix(vec3(.095,.24,.75),vec3(.76,.38,.15),dustCloud);
+  beyond*=.22*bell(streak/.074)*dustCloud+.36*bell(streak/.016)*bell(depth/.21);
+  beyond+=vec3(.69,.78,1.)*(2.21*bell(depth/.011)+.25*bell(depth/.06));
+  col=mix(beyond,col,captured);
+  float pixel=min(.03,length(fwidth(farRay))*.707);
+  for(int l=0;l<2;l++){
+    if(float(l)>=uStars)break;
+    float N=l==0?31.:83.;
+    vec2 g=farRay*N+float(l)*41.7;
+    vec2 id=floor(g), f=fract(g);
+    vec2 hs=h22(id);
+    vec2 pos=.22+.56*h22(id+3.1);
+    float sigma=(l==0?.00095:.00052)*N;
+    float se2=sigma*sigma+.42*pixel*pixel*N*N;
+    float dd=dot(f-pos,f-pos)/se2;
+    float b=(l==0?1.25:.54)*pow(hs.y,6.)*sigma*sigma/se2*(exp(-dd)+.064*exp(-dd*.096));
+    vec3 tint=mix(vec3(.58,.77,1.),vec3(1.,.79,.57),h21(id+9.));
+    col+=tint*b;
   }
-  for (int l = 0; l < 2; l++) {
-    if (float(l) >= uStars) break;
-    float N = l == 0 ? 34. : 95.;
-    vec2 g = sv * N + float(l) * 41.7;
-    vec2 id = floor(g), f = fract(g);
-    vec2 hs = h22(id);
-    if (hs.x < (l == 0 ? .16 : .10)) {
-      vec2 pos = .22 + .56 * h22(id + 3.1);
-      float sigma = (l == 0 ? .0011 : .0007) * N;
-      float px = pix * N / dz;
-      float se = sqrt(sigma * sigma + .5 * px * px);
-      float dd = length(f - pos);
-      float b = (l == 0 ? 1.1 : .45) * (.35 + hs.y) * (sigma / se) * (sigma / se) * exp(-dd * dd / (se * se));
-      vec3 tint = mix(vec3(.75, .84, 1.), vec3(1., .86, .7), h21(id + 9.));
-      col += tint * b;
-    }
-  }
-
-  col *= captured;
+  col*=mix(.56,1.,uGain)*mix(vec3(.85,.99,1.16),vec3(1.26,.93,.74),level)*(1.-.28*smoothstep(.38,1.08,length(p)));
+  col=col*col/(col+vec3(.008)) + vec3(.0014,.002,.006);
   col = (1. - exp(-col * 1.1)) * uFade;
   if (uDirect > .5) {
     col = pow(col, vec3(1. / 2.2));
@@ -296,6 +374,8 @@ void main(){
       gl.uniform1f(L("uHashBase"), u.hashBase);
       gl.uniform1f(L("uWarm"), u.warm);
       gl.uniform1f(L("uFade"), u.fade);
+      gl.uniform1f(L("uTime"), u.time ?? 0);
+      gl.uniform1f(L("uGain"), u.gain ?? 1);
       gl.uniform1f(L("uPix"), 1.15 / Math.min(width, height));
       gl.uniform1f(L("uStars"), u.stars);
       gl.uniform1f(L("uBand"), u.band);
@@ -341,39 +421,111 @@ void main(){
     };
   }
 
-  // Without WebGL2: the same lattice drawn flat, with no lens. A faint ring still keeps the breath.
+  // Project the same lens in the opposite direction for a Canvas-only display.
+  // The two roots of r² - beta*r - thetaE² give direct and inverted images.
   function draw2D(ctx, w, h, u, timeline) {
-    const side = Math.min(w, h), k = side / 1.15, cx = w / 2, cy = h / 2;
-    ctx.fillStyle = "#05070d"; ctx.fillRect(0, 0, w, h);
-    const project = (x, y, z) => [cx + ((x - u.cam[0]) / z) * k, cy - ((y - u.cam[1]) / z) * k];
-    const color = (m, a) => {
-      if (!m || !Number.isFinite(m.value)) return `rgba(107,115,148,${a * 0.6})`;
-      const v = Math.min(1, Math.max(0, m.value)), c = [0.4 + 0.6 * v, 0.7 - 0.12 * v, 1 - 0.72 * v];
-      return `rgba(${c.map((x) => Math.round(x * 255)).join(",")},${a})`;
+    const unit = Math.min(w, h) / 1.15, [lx, ly] = u.lens, ein = u.thetaE;
+    const cx = w*.5 + unit*lx, cy = h*.5 - unit*ly, time = u.time || 0;
+    const turn = 1.38 + 2.24*ein + .11*Math.sin(time*.135);
+    const amount = Math.max(0, u.warm), power = u.warm < 0 ? .94 : .68 + amount*.99;
+    const mix = (a,b,x) => a.map((v,i) => Math.round(v+(b[i]-v)*x));
+    const ice=[72,182,255], fire=[255,158,74], iris=[181,116,255];
+    const tint = v => v < 0 ? [149,154,240] : v < .5 ? mix(ice,iris,v*2) : mix(iris,fire,2*v-1);
+    const dye=tint(u.warm);
+    const rgba=(c,a) => "rgba("+c.join(",")+","+Math.min(1,Math.max(0,a))+")";
+    const project = (x,y,other=false) => {
+      x -= lx+u.drift[0]; y -= ly-u.drift[1];
+      const beta=Math.sqrt(x*x+y*y+.0000001), disc=Math.sqrt(beta*beta+4*ein*ein);
+      const r=.5*(beta+(other ? -disc : disc)), theta=.24-turn/(1+7.4*r*r);
+      const s=Math.sin(theta), c=Math.cos(theta);
+      return [cx+unit*(x*c-y*s)*r/beta, cy-unit*(y*c+x*s)*r/beta];
     };
-    ctx.lineWidth = 1;
-    for (let i = -3; i <= 4; i++) for (let j = -3; j <= 4; j++) {
-      const [x0, y0] = project(i, j, 0.9), [x1, y1] = project(i, j, 40);
-      ctx.strokeStyle = "rgba(158,178,235,.16)";
-      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    ctx.fillStyle="#080c1b"; ctx.fillRect(0,0,w,h);
+    ctx.globalCompositeOperation="lighter";
+    ctx.globalAlpha=u.fade*(.57+.43*(u.gain??1));
+    const glow=(x,y,size,color,a) => {
+      const g=ctx.createRadialGradient(x,y,0,x,y,size);
+      g.addColorStop(0,rgba(color,a)); g.addColorStop(.28,rgba(color,a*.29)); g.addColorStop(1,rgba(color,0));
+      ctx.fillStyle=g; ctx.fillRect(x-size,y-size,size*2,size*2);
+    };
+    const stroke=(color,width,alpha) => {
+      for (const [scale,opacity] of [[9,.069],[3,.17],[1,1]]) {
+        ctx.lineWidth=scale*width; ctx.strokeStyle=rgba(color,opacity*alpha); ctx.stroke();
+      }
+    };
+    ctx.lineJoin=ctx.lineCap="round";
+    const span=unit*ein;
+    glow(cx,cy,span*4,dye,.105*power);
+    // Stars at different depths pass at different apparent speeds.
+    let seed=63421;
+    const random=() => (seed=seed*16807%2147483647)/2147483647;
+    for(let i=0;i<2180;i++) {
+      const a=random()*Math.PI*2, d=.38+random()*2.45;
+      const z=.5+((random()*6+6-(time*.41)%6)%6);
+      const [x,y]=project(d*Math.cos(a)/z,d*Math.sin(a)/z,i%9===0);
+      const size=.6+random()**4*1.45;
+      const alpha=power*Math.min(1,z-.5,6.5-z)*size*.36;
+      ctx.fillStyle=rgba(i%3?[162,198,255]:[255,202,170],alpha);
+      ctx.fillRect(x,y,size,size);
+      if(size>1.8)glow(x,y,size*4,[165,199,255],alpha*.48);
     }
-    for (let s = Math.min(u.planes, 40) - 1; s >= 0; s--) {
-      const z = 0.55 + s + u.shift, fog = Math.exp(-z * 0.072) * (s === 0 ? u.first : 1),
-        wave = 1 + u.waveGain * Math.exp(-(((z - u.wave) / 1.5) ** 2)),
-        m = s === 0 ? timeline.current : timeline.list[s - 1];
-      ctx.strokeStyle = color(m, Math.min(1, 0.55 * fog * wave));
-      ctx.lineWidth = Math.max(0.6, 2.2 / z);
-      for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) {
-        const lit = ((i * 73856093) ^ (j * 19349663) ^ ((u.hashBase - s) * 83492791)) >>> 0;
-        if ((lit % 1000) / 1000 > (m && Number.isFinite(m.value) ? 0.14 + 0.64 * m.value : 0.1)) continue;
-        const [a, b] = project(i, j, z), [c, d] = project(i + 1, j + 1, z);
-        ctx.strokeRect(Math.min(a, c), Math.min(b, d), Math.abs(c - a), Math.abs(d - b));
+    for(let layer=0;layer<3;layer++){
+      const color=mix([ice,fire,iris][layer],dye,u.warm<0?.04:.08+.42*amount);
+      const path=(a,z) => {
+        const f=a+.085*time-.235*z+.28*Math.sin(z*.54+layer);
+        const radius=(.9+layer*.29+.14*Math.sin(2*a+.29*z))/z;
+        return project(Math.cos(f)*radius+.09*Math.sin(layer*2.3),
+                       Math.sin(f)*radius-.064*Math.cos(layer*2.3),layer===2);
+      };
+      for(let i=0;i<22;i++){
+        const a=i*Math.PI/11+layer*1.84;
+        ctx.beginPath();
+        for(let k=0;k<=128;k++){
+          const z=.58*Math.exp(k*.027), [x,y]=path(a,z);
+          if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        }
+        const bright=(.25+.75*Math.cos(a*.5-layer+.1*time)**4)*power;
+        stroke(color,(i%4?1:1.9)*Math.min(1.5,unit/600),bright*(layer===2?.35:.65));
+      }
+      for(let j=0;j<12;j++){
+        const z=.85*Math.exp((j-(time*.23)%1)*.273);
+        const wave=1+u.waveGain*Math.exp(-(((z-u.wave)/1.6)**2));
+        const bright=power*wave*Math.min(1,Math.max(0,(z-.65)*3))*Math.max(0,1-z/17);
+        ctx.beginPath();
+        for(let k=0;k<=132;k++){
+          const a=k*Math.PI/66+layer*1.84, [x,y]=path(a,z);
+          if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+          if(k%6===0 && k<132){
+            const weight=bright*(.19+.76*Math.cos(.5*a-layer+.1*time)**4);
+            glow(x,y,Math.max(3,unit*.028/z),color,weight);
+            glow(x,y,Math.max(1.7,unit*.007/z),[255,248,237],weight);
+          }
+        }
+        stroke(color,Math.max(.42,1.5/z),bright*.46);
       }
     }
-    if (u.thetaE > 0) {
-      ctx.strokeStyle = "rgba(225,230,255,.28)"; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(cx + u.lens[0] * k, cy - u.lens[1] * k, u.thetaE * k, 0, Math.PI * 2); ctx.stroke();
+    for(let j=Math.min(u.planes,28)-1;j>=0;j--){
+      const m=j===0?timeline.current:timeline.list[j-1];
+      const v=Number.isFinite(m?.value)?m.value:-1, z=.55+j+u.shift;
+      const wave=1+u.waveGain*Math.exp(-(((z-u.wave)/1.5)**2));
+      const alpha=(v<0?.14:.38+.55*v)*Math.exp(-z*.16)*wave*(j===0?u.first:1);
+      const corners=[[0,0],[1,0],[1,1],[0,1],[0,0]];
+      ctx.beginPath();
+      for(let i=0;i<4;i++){
+        const a=corners[i],b=corners[i+1];
+        for(let k=0;k<32;k++){
+          const [x,y]=project((a[0]+(b[0]-a[0])*k/32-u.cam[0])/z,(a[1]+(b[1]-a[1])*k/32-u.cam[1])/z);
+          if(i+k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+          if(k===0)glow(x,y,14/z,tint(v),alpha);
+        }
+      }
+      ctx.closePath(); stroke(tint(v),Math.max(.55,2.15/z),alpha);
     }
+    ctx.globalCompositeOperation="source-over";
+    const aperture=ctx.createRadialGradient(cx,cy,0,cx,cy,span*.64);
+    aperture.addColorStop(0,"#060919"); aperture.addColorStop(.49,"#08081a"); aperture.addColorStop(1,"rgba(7,8,26,0)");
+    ctx.fillStyle=aperture;ctx.fillRect(cx-span,cy-span,span*2,span*2);
+    glow(cx,cy,span*.28,[84,159,249],.42);glow(cx,cy,span*.064,[232,242,255],.97);
   }
 
   const api = Object.freeze({ create, draw2D, MAX_MOMENTS });

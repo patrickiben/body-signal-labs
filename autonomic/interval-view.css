@@ -1,0 +1,11 @@
+.ir {--trace:#a9e9ff;color:#dbe4fc;font-variant-numeric:tabular-nums}
+.ir [hidden] {display:none}
+.ir-reading,.ir-time {display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-transform:uppercase;letter-spacing:.09em}
+.ir-reading {padding:3px 0 12px;font-size:11px}
+.ir-reading [data-score] {color:var(--trace);font-size:22px;font-weight:450;letter-spacing:0}
+.ir-plot {display:block;width:100%;max-height:150px;overflow:visible}
+.ir-plot path {fill:none;stroke:var(--trace);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ir-plot .ir-grid {stroke:#cfddff29;stroke-width:1}
+.ir-plot circle {fill:var(--trace)}
+.ir-time {margin:3px 0 14px;color:#c4cce2;font-size:9.5px}
+#lab-interval {max-width:590px;margin:auto}

@@ -6,7 +6,7 @@ Immersive scenes that follow signals from your body, in the browser. Each page r
 
 ![Autonomic Telemetry during its labeled synthetic demo](docs/autonomic-telemetry.jpg)
 
-**Autonomic Telemetry** is a galaxy whose extent, brightness and warmth follow a personal, experimental estimate of arousal, inferred from heart rate and pulse variability, with EEG shown as context. Work keeps watch, and Rest adds paced breathing. A labeled demo runs in any browser, and live signals come through a small bridge on a Mac. It lives in [`autonomic/`](autonomic/).
+**Autonomic Telemetry** turns changes from a personal baseline into light. In Work, follow a bright point around a galaxy. In Rest, see time as layers of light and try an optional breathing guide. Start with simulated signals or connect a wearable. [Explore the controls and methods](autonomic/).
 
 ![Endless Cockpit on the Autumn Lake lakeside road](docs/new-england-autumn.jpg)
 

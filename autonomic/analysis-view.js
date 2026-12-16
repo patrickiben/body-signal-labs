@@ -22,7 +22,7 @@
     const open=container.querySelector('details')?.open??false;
     container.replaceChildren();container.classList.add('math-view');
     container.append(el('h3',s.viewTitle||'Live mathematical state'));
-    container.append(el('p',`${s.modelVersion||'Multivariate model'} · ${s.weights?.coveredNominal??0} of 100 original weight points supported by this fixed profile. Available terms are normalized once when the reference is formed.`,'math-note'));
+    container.append(el('p',`${s.weights?.coveredNominal??0} of 100 original weight points supported by this fixed profile. Available terms are normalized once when the reference is formed.`,'math-note'));
     if(s.phase==='ready')container.append(el('p',`Current weighted sum ${fmt(s.baseScore,1)} × ${fmt(s.modifierMultiplier,3)} = ${fmt(s.rawScore,1)} after the 0–100 bound. Displayed index ${fmt(s.value,1)} uses the trailing five-second median.`,'math-equation'));
     if(s.reference?.resetNeeded?.length)container.append(el('p','New inputs are available: '+s.reference.resetNeeded.map(k=>names[k]||k).join(', ')+'. Build a new reference to include them.','math-notice'));
     const current=s.phase==='ready',grid=el('div',undefined,'math-grid');
