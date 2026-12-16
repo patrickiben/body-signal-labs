@@ -35,7 +35,7 @@ jobs:
             jq -e --arg sha "$GITHUB_SHA" '
               .total_count == (.jobs | length) and
               all(.jobs[]; .head_sha == $sha and .status == "completed" and .conclusion == "success") and
-              (["engine-math", "Autonomic Reactivity", "smoke"] - [.jobs[].name] == [])'
+              (["engine-math", "Autonomic", "smoke"] - [.jobs[].name] == [])'
           echo "Verified run $run_id for $GITHUB_SHA"
 
   deploy:

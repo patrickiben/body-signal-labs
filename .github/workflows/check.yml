@@ -26,8 +26,8 @@ jobs:
           node tests/autonomic_switching_ar_qc.cjs
           node tests/autonomic_fast_stretch_qc.cjs
           node tests/autonomic_cadence_effort_qc.cjs
-  reactivity:
-    name: Autonomic Reactivity
+  autonomic:
+    name: Autonomic
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
@@ -42,7 +42,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Reactivity calculations and signal timing
+      - name: 0–100 score and signal timing
         run: |
           node scripts/interval-response.test.cjs
           node scripts/multivariate.test.cjs
