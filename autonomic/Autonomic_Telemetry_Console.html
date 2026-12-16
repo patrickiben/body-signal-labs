@@ -3464,9 +3464,9 @@ void main(){
      (1 = the same timing every breath, near 0 = no consistent timing); peakAtS = the average timing, as seconds after
      the inhale starts. p tests "no consistent timing" on minute-long blocks of breaths (blockBreaths, default 6):
      the heart's own slow waves make neighbouring breaths alike, which breath-by-breath tests mistake for timing kept
-     with the guide (Rayleigh: 3-9% false alarms at the 1% level on simulated device heart rate). Hotelling's T^2 on
-     the block averages, exact for two dimensions: p = (1 + T^2/(n-1))^(-(n-2)/2). Needs five blocks (about five
-     minutes of guided breathing); fewer gives p = null. */
+     with the guide. Pool both phase components to estimate the variance of the block means.
+     The reference tail assumes independent, circular Gaussian block errors. For real signals
+     it is approximate and applies to a single window. Fewer than five blocks gives p = null. */
   function guidePhaseLocking(x, guideSeconds, periodS = 10, options = {}) {
     const groups = new Map(), gs = [];
     for (let t = 0; t < x.length; t++) {
@@ -3509,18 +3509,20 @@ void main(){
         return [mean(blk.map(v => v[0])), mean(blk.map(v => v[1]))];
       });
       const mx = mean(m.map(v => v[0])), my = mean(m.map(v => v[1]));
-      let sxx = 0, syy = 0, sxy = 0;
-      for (const [x, y] of m) { sxx += (x - mx) ** 2; syy += (y - my) ** 2; sxy += (x - mx) * (y - my); }
-      sxx /= n - 1; syy /= n - 1; sxy /= n - 1;
-      const det = sxx * syy - sxy * sxy;
-      if (det > 1e-14) {
-        const t2 = n * (syy * mx * mx - 2 * sxy * mx * my + sxx * my * my) / det;
-        p = Math.pow(1 + t2 / (n - 1), -(n - 2) / 2);
-      } else p = Math.hypot(mx, my) > 1e-9 ? 0 : 1;
+      // For n two-dimensional block means, the centered and total sums of squares
+      // give a residual fraction with a Beta(n - 1, 1) law under the reference null.
+      const residual = m.reduce((sum, [x, y]) => sum + (x - mx) ** 2 + (y - my) ** 2, 0);
+      const coherent = n * (mx * mx + my * my);
+      p = residual + coherent > 1e-14 ? (residual / (residual + coherent)) ** (n - 1) : 1;
     }
     let frac = Math.atan2(S, C) / (2 * Math.PI);
     frac -= Math.floor(frac);
     return { valid: true, breaths: K, blocks: n, plv, p, peakAtS: frac * periodS };
+  }
+
+  function guideTimingStatus(lock) {
+    if (!lock?.valid || !Number.isFinite(lock.p) || lock.p < 0 || lock.p > 1) return 'checking';
+    return lock.p < 0.002 ? 'in-step' : 'not-in-step';
   }
 
   function gfevd(Phi, Sigma, H = 10) {
@@ -3567,7 +3569,7 @@ void main(){
     return { theta, TO, FROM, NET, TCI };
   }
 
-  root.AutonomicGuideMath = { fitGuideAwareNetwork, guidePhaseLocking };
+  root.AutonomicGuideMath = { fitGuideAwareNetwork, guidePhaseLocking, guideTimingStatus };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <!-- GUIDE_MATH_END -->
@@ -5122,10 +5124,8 @@ void main(){
           const S = guideRun.samples.slice(-600), minutes = S.length / 60, math = window.AutonomicGuideMath;
           if (!math || !S.length) return void (state.guideHeart = null);
           const lock = S.length >= 60 ? math.guidePhaseLocking(S.map((x) => x.hr), S.map((x) => x.guide)) : null;
-          if (!lock || !lock.valid || lock.p === null) return void (state.guideHeart = { status: "checking", minutes });
-          // p < 0.002: checked every minute through a 20-minute session, this said "in step" at some point for someone
-          // not following the guide in 2-6% of simulated sessions, and for someone following with a ±1.5 bpm swing in 99-100%.
-          if (lock.p >= 0.002) return void (state.guideHeart = { status: "not-in-step", minutes });
+          const status = math.guideTimingStatus(lock);
+          if (status !== "in-step") return void (state.guideHeart = { status, minutes });
           const g = math.fitGuideAwareNetwork(S.map((x) => [x.hr]), S.map((x) => x.guide)).guide?.[0];
           state.guideHeart = g
             ? { status: "in-step", minutes, swing: g.amplitude, peakAtS: g.peakAtS }

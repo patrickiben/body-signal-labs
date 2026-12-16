@@ -12,7 +12,7 @@ START, END = "<!-- GUIDE_MATH_START -->", "<!-- GUIDE_MATH_END -->"
 CONSTS = ["EPS", "clamp"]
 FUNCS = ["mean", "variance", "sd", "median", "solveLinearSystem", "invertMatrix", "matMul", "matTranspose",
          "powerIterationSpectralRadius", "chiSquareSurvivalEven", "fitVarxNonneg", "breathingGuideInputs",
-         "guideResponse", "standardizeColumns", "fitGuideAwareNetwork", "guidePhaseLocking", "gfevd"]
+         "guideResponse", "standardizeColumns", "fitGuideAwareNetwork", "guidePhaseLocking", "guideTimingStatus", "gfevd"]
 
 def const_line(name):
     hits = [l for l in engine.split("\n") if l.startswith(f"  const {name} = ")]
@@ -42,7 +42,7 @@ for word in ("anuscript", "zenodo", "doi:", "paper"):
     assert word not in body.lower(), f"copied math contains '{word}'"
 block = (START + "\n<script>\n/* Heart-and-breathing-guide math for Rest, copied word for word from the Autonomic engine by\n"
          "   scripts/embed-guide-math.py. Edit the engine, then rerun the script. */\n"
-         "(function (root) {\n  'use strict';\n" + body + "\n\n  root.AutonomicGuideMath = { fitGuideAwareNetwork, guidePhaseLocking };\n"
+         "(function (root) {\n  'use strict';\n" + body + "\n\n  root.AutonomicGuideMath = { fitGuideAwareNetwork, guidePhaseLocking, guideTimingStatus };\n"
          "})(typeof globalThis !== 'undefined' ? globalThis : this);\n</script>\n" + END)
 assert "</script" not in body.lower()
 html = console_path.read_text(encoding="utf-8")

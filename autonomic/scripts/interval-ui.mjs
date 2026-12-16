@@ -92,6 +92,39 @@ async function shot(page,name){
   if(out)await page.screenshot({path:path.join(out,name+'.png')});
 }
 try{
+  // Exercise Rest's live sampling loop and label with controlled test probabilities.
+  const rest=await open('Autonomic_Telemetry_Console.html');
+  await rest.evaluate(()=>{
+    TelemetryLive.setRestTier('min');
+    document.getElementById('rest-mode').click();
+    TelemetryLive.status({device:'hume',state:'streaming'});
+    const send=()=>TelemetryLive.receive({device:'hume',type:'heart_rate',source:'device-reported',
+      received_at:Date.now(),heart_rate_bpm:68});
+    send();
+    setInterval(send,1000);
+    window.testP=null;
+    AutonomicGuideMath.guidePhaseLocking=()=>({valid:true,p:window.testP});
+    AutonomicGuideMath.fitGuideAwareNetwork=()=>({guide:[{amplitude:3,peakAtS:2}]});
+  });
+  for(let i=0;i<61;i++)await rest.clock.fastForward(1000);
+  for(const [p,status,label] of [
+    [null,'checking','Checking your heart'],
+    [0.001999,'in-step','Heart in step'],
+    [0.002,'not-in-step','Heart not in step'],
+    [0.005,'not-in-step','Heart not in step'],
+  ]){
+    await rest.evaluate(value=>{window.testP=value},p);
+    for(let i=0;i<10;i++)await rest.clock.fastForward(1000);
+    const actual=await rest.evaluate(()=>{
+      const line=document.getElementById('rest-guide');
+      return [TelemetryLive.getVisualState().guideHeart?.status,!line.hidden && line.textContent];
+    });
+    assert.equal(actual[0],status);
+    assert.ok(actual[1] && actual[1].startsWith(label));
+  }
+  await rest.close();
+  console.log('PASS Rest label below, at and above the timing threshold and while checking');
+
   const page=await open('Autonomic_Telemetry_Console.html');
   const raw=await feed(page,emitted);
   console.log('Analytic waveform stream',raw.interval.phase,raw.interval.reason,raw.interval.reference.count,raw.interval.reference.channels,raw.arousal.value);

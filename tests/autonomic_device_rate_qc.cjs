@@ -2,7 +2,8 @@
 // Simulated hearts: slow drift, beat noise, the heart's own slow wave near 0.1 Hz (Mayer wave), and the breathing
 // rhythm (following the guide, or breathing on one's own). Beats by integral pulse frequency modulation. Devices: a
 // chest strap's beat intervals, and once-a-second whole-bpm reports averaged over 0, 3, 5 or 8 s, arriving up to 0.4 s
-// late, 2% dropped. Ten-minute sessions. The app's decision "keeps time with the guide" is p < 0.01.
+// late, 2% dropped. Ten-minute sessions. Rest and the simulated device use the same timing decision.
+const assert = require('node:assert/strict');
 const path = require('path');
 const DEFAULT = path.join(__dirname, '..', 'autonomic', 'autonomic-math.js');
 const M = require(process.argv[2] || DEFAULT);
@@ -62,6 +63,28 @@ function device(beats, dev, rng, randn) {
   return hr;
 }
 
+// The decision boundary is a product requirement independent of the fitted model.
+for (const [p, expected] of [
+  [0, 'in-step'], [0.001999, 'in-step'], [0.002, 'not-in-step'],
+  [0.002001, 'not-in-step'], [0.005, 'not-in-step'], [1, 'not-in-step'],
+  [null, 'checking'], [NaN, 'checking'], [-1, 'checking'], [1.1, 'checking'],
+]) assert.equal(M.guideTimingStatus({ valid: true, p }), expected);
+assert.equal(M.guideTimingStatus(null), 'checking');
+assert.equal(M.guideTimingStatus({ valid: false, p: 0 }), 'checking');
+
+// Five one-minute vectors (+x, +x, +x, +y, -y) have squared mean 9/25.
+// The residual fraction is 16/25. Rotation, offset and units must cancel.
+for (const shift of [0, 1.2]) {
+  const turns = [0, 0, 0, Math.PI / 2, -Math.PI / 2];
+  const seconds = Array.from({ length: 300 }, (_, i) => i);
+  const hr = seconds.map(t => 68 + (2 + shift) * Math.cos(TAU * t / 10 - turns[Math.floor(t / 60)] - shift));
+  const lock = M.guidePhaseLocking(hr, seconds);
+  assert.equal(lock.blocks, 5);
+  assert.ok(Math.abs(lock.p - (16 / 25) ** 4) < 1e-10);
+  assert.equal(M.guideTimingStatus(M.guidePhaseLocking(hr.slice(0, 240), seconds.slice(0, 240))), 'checking');
+}
+console.log('Rest timing boundary, missing inputs and known phase vectors passed');
+
 const guideSec = [...Array(T).keys()];
 const DEVICES = [{ name: 'chest strap', kind: 'strap', att: 1 }, ...[0, 3, 5, 8].map(L => ({ name: L ? `once/s, ${L} s smoothing` : 'once/s, no smoothing', kind: 'hume', L, att: L ? Math.abs(Math.sin(Math.PI * 0.1 * L) / (Math.PI * 0.1 * L)) : 1 }))];
 const SCEN = [
@@ -82,11 +105,14 @@ for (const sc of SCEN) {
     DEVICES.forEach((dev, d) => {
       const hr = device(beats, dev, rng, randn);
       const g = M.fitGuideAwareNetwork(hr.map(v => [v]), guideSec).guide[0], pl = M.guidePhaseLocking(hr, guideSec);
-      if (g.p !== pl.p) sameDecision = false;
+      const status = M.guideTimingStatus(pl);
+      assert.equal(status, pl.p < 0.002 ? 'in-step' : 'not-in-step');
+      if (!Number.isFinite(pl.p) || g.p !== pl.p) sameDecision = false;
       const K = pl.breaths, Rn = K * pl.plv;
       const pRay = Math.min(1, Math.exp(Math.sqrt(1 + 4 * K + 4 * (K * K - Rn * Rn)) - (1 + 2 * K)));
       const r = res[sc.key][d];
-      if (g.p < 0.01) r.hit++;
+      if (status === 'in-step') r.hit++;
+      // The separate Rayleigh negative control retains its 1% benchmark.
       if (pRay < 0.01) r.ray++;
       r.amps.push(g.amplitude);
     });
@@ -96,7 +122,7 @@ const rate = (key, d) => res[key][d].hit / SCEN.find(s => s.key === key).n;
 const pc = x => `${(100 * x).toFixed(1)}%`;
 const med = a => a.slice().sort((x, y) => x - y)[Math.floor(a.length / 2)];
 
-rec(sameDecision, "The app's guide decision is the minute-block timing test, not the VARX's white-noise test", 'fitGuideAwareNetwork guide p equals guidePhaseLocking p in every session');
+rec(sameDecision, "Rest and network timing probabilities agree", 'fitGuideAwareNetwork guide p equals guidePhaseLocking p in every session');
 rec(DEVICES.every((_, d) => rate('F4', d) >= 0.98), 'Following the guide, ±4 bpm swing: found in at least 98% of sessions on every device', DEVICES.map((dv, d) => `${dv.name} ${pc(rate('F4', d))}`).join(', '));
 rec([0, 1, 2, 3].every(d => rate('F15', d) >= 0.9), 'Following the guide, ±1.5 bpm swing: found in at least 90% with a strap or up to 5 s of smoothing (8 s reported)', DEVICES.map((dv, d) => `${dv.name} ${pc(rate('F15', d))}`).join(', '));
 const H0 = ['N15', 'N65', 'NM3', 'NMS'];
@@ -106,7 +132,7 @@ for (const k of H0) DEVICES.forEach((dv, d) => {
   pooledHit += res[k][d].hit; pooledRay += res[k][d].ray; pooledN += n;
   if (x > worst) { worst = x; worstAt = `${SCEN.find(s => s.key === k).label}, ${dv.name}`; }
 });
-rec(worst <= 10 / 300 && pooledHit / pooledN <= 0.02, 'Not following: "keeps time with the guide" in at most 3.3% of sessions in any case, at most 2% overall (stated level 1%)',
+rec(worst <= 10 / 300 && pooledHit / pooledN <= 0.02, 'Not following: "keeps time with the guide" in at most 3.3% of sessions in any case, at most 2% overall (Rest p < 0.002)',
   `overall ${pc(pooledHit / pooledN)} of ${pooledN}; worst ${pc(worst)} (${worstAt})`);
 rec(pooledRay / pooledN > 0.03, 'The not-following cases are hard enough to break a breath-by-breath test (so this bench can fail)', `Rayleigh test on the same sessions: ${pc(pooledRay / pooledN)} false alarms at the 1% level`);
 let worstSwing = 0, swingAt = '';

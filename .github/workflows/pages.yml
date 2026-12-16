@@ -14,7 +14,32 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    steps:
+      - name: Require successful checks for this exact main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          api="repos/$GITHUB_REPOSITORY/actions"
+          run_id=$(gh api "$api/workflows/check.yml/runs?branch=main&head_sha=$GITHUB_SHA&per_page=1" |
+            jq -er --arg sha "$GITHUB_SHA" '.workflow_runs[0] |
+              select(.head_sha == $sha and .head_branch == "main" and
+                     .status == "completed" and .conclusion == "success") | .id')
+          gh api "$api/runs/$run_id/jobs?filter=latest&per_page=100" |
+            jq -e --arg sha "$GITHUB_SHA" '
+              .total_count == (.jobs | length) and
+              all(.jobs[]; .head_sha == $sha and .status == "completed" and .conclusion == "success") and
+              (["engine-math", "Autonomic Reactivity", "smoke"] - [.jobs[].name] == [])'
+          echo "Verified run $run_id for $GITHUB_SHA"
+
   deploy:
+    needs: verify
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:

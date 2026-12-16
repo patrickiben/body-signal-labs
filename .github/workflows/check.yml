@@ -26,6 +26,35 @@ jobs:
           node tests/autonomic_switching_ar_qc.cjs
           node tests/autonomic_fast_stretch_qc.cjs
           node tests/autonomic_cadence_effort_qc.cjs
+  reactivity:
+    name: Autonomic Reactivity
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: autonomic
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Reactivity calculations and signal timing
+        run: |
+          node scripts/interval-response.test.cjs
+          node scripts/multivariate.test.cjs
+      - name: Install locked browser dependencies
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Work, Rest, guide timing, export and Replay
+        run: |
+          node scripts/interval-ui.mjs
+          node scripts/multivariate-ui.mjs
+
   smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 15
