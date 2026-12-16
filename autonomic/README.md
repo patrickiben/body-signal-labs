@@ -1,6 +1,6 @@
 # Autonomic
 
-**[Open the experience](https://patrickiben.github.io/body-signal-labs/autonomic/Autonomic_Telemetry_Console.html)** · [Field guide](https://patrickiben.github.io/body-signal-labs/field-guide.html#autonomic)
+**[Open the experience](https://patrickiben.github.io/body-signal-labs/autonomic/Autonomic_Telemetry_Console.html)** · [Field guide](https://patrickiben.github.io/body-signal-labs/field-guide.html#autonomic) · [Watch the tutorial on YouTube (29:09)](https://youtu.be/dZqz1fkPHvA)
 
 Choose **Try a demo** to explore the app without a wearable. The source label tells you when the signals are synthetic. With no input the light is ambient and a dash takes the place of a reading.
 

@@ -6,7 +6,7 @@ Immersive scenes that follow signals from your body, in the browser. Each page r
 
 ![Autonomic during its labeled synthetic demo](docs/autonomic-telemetry.jpg)
 
-**Autonomic** turns changes from a personal baseline into light. In Work, follow a bright point around a galaxy. In Rest, see time as layers of light and try an optional breathing guide. Start with simulated signals or connect a wearable. [Explore the controls and methods](autonomic/).
+**Autonomic** turns changes from a personal baseline into light. In Work, follow a bright point around a galaxy. In Rest, see time as layers of light and try an optional breathing guide. Start with simulated signals or connect a wearable. [Explore the controls and methods](autonomic/). [Watch the Autonomic tutorial on YouTube (29:09)](https://youtu.be/dZqz1fkPHvA).
 
 ![Endless Cockpit on the Autumn Lake lakeside road](docs/new-england-autumn.jpg)
 
