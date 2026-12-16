@@ -398,7 +398,7 @@ try {
       const before = replay.value;
       await f.page.evaluate(() => Telemetry.seek(165)); await f.page.clock.runFor(32);
       replay = await f.page.evaluate(() => TelemetryMultivariateReplay.getState());
-      assert.ok(replay.value > before); assert.match(await f.page.locator("#multi-status").innerText(), /166 \/ 180 frames/);
+      assert.ok(replay.value > before); assert.match(await f.page.locator("#multi-status").innerText(), /166 \/ 180 FRAMES/);
       assert.equal(await f.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await f.page.evaluate(() => Telemetry.seek(80)); await f.page.clock.runFor(32);
       assert.equal((await f.page.evaluate(() => TelemetryMultivariateReplay.getState())).phase, "calibrating");

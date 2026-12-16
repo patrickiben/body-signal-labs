@@ -1,6 +1,6 @@
 # Shared research mathematics and recording lenses
 
-`research-math.js` supplies the audited numerical primitives used by the restored live **[multivariate model](METHODS.md)** and by Signal Lab's independent **Original research lenses**. The live engine combines selected terms in the headline and events; its own window, reference, floor, and gating rules are documented in Methods. The independent recording evaluator described below remains an additional lens and does not alter the older three-signal comparison score, change-rate novelty, or HR–RMSSD portrait. Its outputs describe supplied observations.
+`research-math.js` supplies the audited numerical primitives used by the restored live **[multivariate model](METHODS.md)** and by Replay's independent **Original research lenses**. The live engine combines selected terms in the headline and events; its own window, reference, floor, and gating rules are documented in Methods. The independent recording evaluator described below remains an additional lens and does not alter the older three-signal comparison score, change-rate novelty, or HR–RMSSD portrait. Its outputs describe supplied observations.
 
 The implementation is `research-math.js`, a dependency-free pure JavaScript module. It does not contact devices, make network requests, retain browser data, or replace missing observations. The original private files were inspected for capabilities; their defective physiological shortcuts were not copied into this module.
 

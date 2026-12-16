@@ -327,7 +327,7 @@ body.site { overflow: auto; background: radial-gradient(1400px 800px at 72% -10%
     <a class="site-brand" href="index.html"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M3 15h5l2-5 3.5 9 2-4H21"/></svg>Body Signal Labs</a>
     <nav class="site-nav" aria-label="Pages"><a href="index.html">Home</a><a href="Body_Signal_Labs_Offline.html">Offline Workbench</a><a href="https://github.com/patrickiben/body-signal-labs" rel="noopener">Source</a></nav>
   </header>
-  <nav class="family" aria-label="Body Signal Labs"><a href="index.html">Body Signal Labs</a><a href="autonomic/Autonomic_Telemetry_Console.html">Autonomic Telemetry</a><a href="endless-cockpit.html">Endless Cockpit</a><a href="biofeedback-path-cockpit.html">Biofeedback Path Cockpit</a></nav>
+  <nav class="family" aria-label="Body Signal Labs"><a href="index.html">Body Signal Labs</a><a href="autonomic/Autonomic_Telemetry_Console.html">Autonomic</a><a href="endless-cockpit.html">Endless Cockpit</a><a href="biofeedback-path-cockpit.html">Biofeedback Path Cockpit</a></nav>
   <main class="guide">
     <div class="hero-title">
       <p class="eyebrow">Field guide</p>
@@ -337,7 +337,7 @@ body.site { overflow: auto; background: radial-gradient(1400px 800px at 72% -10%
 
     <section id="status">
       <h2>Where this stands</h2>
-      <p>Endless Cockpit and Biofeedback Path Cockpit were tested in Chrome on a Mac with simulated Bluetooth sensors that send real packet bytes. <b>No real cadence sensor or heart-rate strap has been connected to either yet.</b> Autonomic Telemetry's setup and limits are <a href="#autonomic">below</a>.</p>
+      <p>Endless Cockpit and Biofeedback Path Cockpit were tested in Chrome on a Mac with simulated Bluetooth sensors that send real packet bytes. <b>No real cadence sensor or heart-rate strap has been connected to either yet.</b> Autonomic's setup and limits are <a href="#autonomic">below</a>.</p>
     </section>
 
     <section id="endless">
@@ -354,7 +354,7 @@ body.site { overflow: auto; background: radial-gradient(1400px 800px at 72% -10%
       <h2>Biofeedback Path Cockpit</h2>
       <p>A Bluetooth heart-rate strap paints the weather, and a cadence sensor or smart trainer sets the speed, straight from Chrome or Edge with no helper app. Smart trainers receive procedural incline adjustments over Bluetooth FTMS. A strap that reports beat intervals adds RMSSD and SDNN. A rate-only sensor, such as the Hume Band, gives an explicitly limited estimate. For Muse S, choose <b>Brainwaves</b> in Ride and use the <a href="docs/EEG_SETUP.md">optional Mac bridge launcher</a>. No cadence or heart sensor is required for that drive option. The desktop app's window cannot show the Bluetooth list, so connect from a browser.</p>
       <p>Biofeedback Path Cockpit shares the same on-screen scenebar, five times of day (including Sunset), Clear/Dreamy/Wild looks, keyboard shortcuts, and TCX activity export as Endless Cockpit.</p>
-      <p><b>Watch:</b> Engages automatically when the bike stops moving after 2.5 seconds. The camera tilts up toward the sky and provides a rhythmic cardiac coherence breathing pacer (6 breaths/minute). Pedaling immediately returns the camera to the forward road view. In resting state, the inferred index (Autonomic Telemetry's model) also charges the sky. <b>Ride:</b> Cadence sets speed with momentum coasting; heart rate above baseline adds apparent grade. <b>Train:</b> Follow the ring, and heart-rate swing coherence lifts the fog. Hold it for a minute and dawn breaks.</p>
+      <p><b>Watch:</b> Engages automatically when the bike stops moving after 2.5 seconds. The camera tilts up toward the sky and provides a rhythmic cardiac coherence breathing pacer (6 breaths/minute). Pedaling immediately returns the camera to the forward road view. In resting state, the inferred index (Autonomic's model) also charges the sky. <b>Ride:</b> Cadence sets speed with momentum coasting; heart rate above baseline adds apparent grade. <b>Train:</b> Follow the ring, and heart-rate swing coherence lifts the fog. Hold it for a minute and dawn breaks.</p>
       <p>Watch and Train keep their weather, breathing and fog controls, with the same signal calculations as before. Older Biofeedback recordings use their original scene catalog and renderer, so their saved scene numbers still refer to the environments they recorded.</p>
       <p><b>Brainwaves drive:</b> connect your Muse S, then calibrate with your eyes open while looking at the scene. A lower EEG beta/alpha ratio relative to your reference increases speed and steadiness. The score is an experimental game mapping, not a measurement of mental clarity. Invalid or stale EEG makes the ride coast to a stop; its quality message explains why. The demo and recordings keep their source labels.</p>
       <p><b>MIDI input:</b> in Ride, any MIDI instrument connected to the computer can move the bike, whether drums, pads or a keyboard. Open Connect and press Connect under MIDI input. Every note pushes the bike forward, harder notes push more, and when you stop playing it coasts down. While you play, the heart shift waits, as it does while you pedal. MIDI works in Chrome or Edge on a computer or on Android; iPhone browsers have no MIDI.</p>
@@ -363,41 +363,41 @@ body.site { overflow: auto; background: radial-gradient(1400px 800px at 72% -10%
     </section>
 
     <section id="autonomic">
-      <h2>Autonomic Telemetry</h2>
+      <h2>Autonomic</h2>
       <p>A labeled synthetic demo runs in any browser. Live heart, pulse and brain signals reach it through a small bridge that runs on a Mac and handles Bluetooth, and an iPhone on the same Wi-Fi can show the picture.</p>
 
-      <h3>The experience</h3>
+      <h3>Work and Rest</h3>
       <p>In Work, follow the bright point around the galaxy. It moves clockwise as the reading rises. The galaxy spreads out, brightens and shifts from blue through violet to peach. The strip above the toolbar shows the number.</p>
       <p>In Rest, each layer of light holds ten seconds of the session, with the newest nearest you. Warmer, denser strands mark higher readings. The breathing guide controls the opening of the tunnel. Move the pointer, tap or press Tab to bring the controls back. Press Esc to return to Work.</p>
       <p>The initial source is Ambient: decorative movement with no device connected. Choose Try a demo to see explicitly synthetic variation, or Connect for real wearable input. No timer starts automatically.</p>
 
-      <h3>Your personal estimate</h3>
-      <p>Stay still while the app collects two minutes of usable signals. With eligible Muse optical data, the estimate compares pulse rate and pulse variability with your baseline and includes EEG when available. It counts only changes supported over time by the required signals. With just a band, the app can show a limited heart rate estimate. If your input changes, check Signals to see whether to start a new baseline.</p>
+      <h3>Baseline</h3>
+      <p>Stay still while the app collects two minutes of usable signals. With eligible optical data, the estimate compares pulse rate and pulse variability with your baseline and includes EEG when available. It counts only changes supported over time by the required signals. A heart rate source alone supports a limited estimate. If your input changes, check Signals to see whether to start a new baseline.</p>
       <p>Open Signals to see the past minute, the baseline and individual readings. A dash means the estimate is unavailable. Zero means the model found no elevation to display. A change cannot tell you its cause or how you feel. This experimental scale cannot diagnose a condition. <a href="autonomic/docs/METHODS.md">How the estimate works</a></p>
 
-      <h3 id="autonomic-devices">Muse and Hume</h3>
-      <p>The bridge measures variation in the intervals between optical pulse peaks from Muse. Motion, contact and peak detection can affect those intervals. Two optical channels must agree. Pulse rate and variability come from the same sensor. Hume reports heart rate without individual beat intervals. When both devices contribute to an optical session, the app checks their rates for agreement and uses the Muse pulse rate in the estimate.</p>
-      <p>Open Connect to choose a device. The Mac bridge detects Classic or newer Athena Muse transports. Direct Web Bluetooth on supported desktop Chromium or Chrome on Android is Classic-only; use the Mac for an updated Athena Muse S and for iPhone. Bounded physical tests passed on one Athena headband and one Hume band; this does not establish every firmware's compatibility, indefinite operation, or physiological accuracy. <a href="autonomic/docs/DEVICES.md">Device guide</a> · <a href="autonomic/docs/BIOREACTIVITY.md">Visual mappings</a></p>
-      <p id="autonomic-apple-watch">Apple Watch data stays separate Health context: a web page has no native HealthKit access or direct Watch Bluetooth feed here. The Signal Lab can load an Apple Health export as retrospective context, never a live Watch feed or reference seed.</p>
+      <h3 id="autonomic-devices">Device compatibility</h3>
+      <p>The bridge measures the intervals between optical pulse peaks. Motion, contact and peak detection can affect those intervals. Two optical channels must agree. Pulse rate and variability come from the same sensor. A reported heart rate alone cannot supply beat intervals. When two inputs contribute to an optical session, the app checks their agreement and uses the optical rate in the estimate.</p>
+      <p>Connect supports Muse S headbands for optical pulse and EEG and Hume Band for reported heart rate. The Mac bridge supports Classic and Athena headband transports. Direct Web Bluetooth on supported desktop Chromium or Chrome on Android is Classic-only; use the Mac for an updated Athena Muse S and for iPhone. Bounded physical tests passed on one Athena headband and one Hume band; this does not establish every firmware's compatibility, indefinite operation, or physiological accuracy. <a href="autonomic/docs/DEVICES.md">Device guide</a> · <a href="autonomic/docs/BIOREACTIVITY.md">Visual mappings</a></p>
+      <p id="autonomic-apple-watch">Replay accepts manual daily readings from any source and imports Apple Health XML. Daily values stay separate from the live signal and baseline. Apple Watch data can enter through the file import. Direct Watch pairing is unavailable.</p>
 
-      <h3>On your iPhone</h3>
+      <h3>Phone setup</h3>
       <p>On the Mac, open the repository's Start-iPhone-Bridge.command in Terminal; the first run installs the bridge dependencies. Keep the Mac awake, with both devices on the same trusted Wi-Fi. In Connect on the Mac, scan the phone QR code with your iPhone camera and open the link in Safari. The Mac does the Bluetooth work; the phone receives signals from the local bridge. The local bridge uses unencrypted HTTP: use trusted private Wi-Fi, keep the link and QR code private, and do not expose its port to the internet. <a href="autonomic/docs/BRIDGE.md">Full setup and troubleshooting</a></p>
 
-      <h3>Autonomic's badges</h3>
+      <h3>Signal status</h3>
       <table>
         <tbody>
-          <tr><th>Live · Muse / Hume</th><td>Accepted recent packets from the named device.</td></tr>
+          <tr><th>Live</th><td>Accepted recent packets from the named device.</td></tr>
           <tr><th>Ambient · waiting for device</th><td>Connecting or waiting for the first usable data.</td></tr>
           <tr><th>Ambient · signal paused</th><td>The stream has become stale or interrupted.</td></tr>
         </tbody>
       </table>
       <p>Waiting, held, or stale estimates remove the score-encoded halo and show a distinct ambient sky. Unavailable input is never shown as a return to the reference. A Live badge can coexist with feature warm-up or reference collection.</p>
 
-      <h3>Make it yours</h3>
+      <h3>Controls</h3>
       <p>In Work, switch on Cue for a reminder after 60 valid seconds at or above 68. Rest offers a breathing guide with four seconds in and six out. Switch it off with Breathe. Space lets you soften the colors, dim the controls, reduce movement or hold the picture still. Press H to hide or show the controls. Timer offers 10, 25 or 50 minutes and custom durations from 1 to 360 minutes. The session stays open when the timer ends.</p>
 
-      <h3>Signal Lab</h3>
-      <p>Choose Signals and Export session to save the readings locally. In <a href="autonomic/Autonomic_Telemetry_Signal_Lab.html">Signal Lab</a>, find Autonomic response and choose Open session. Move the slider to inspect any recorded point. <a href="autonomic/docs/SIGNAL_LAB_METHODS.md">Lab formulas, inputs and limits</a> · <a href="autonomic/docs/RESEARCH_ENGINE.md">Research engine</a></p>
+      <h3>Replay</h3>
+      <p>Choose Signals and Export session to save the readings locally. In <a href="autonomic/Autonomic_Telemetry_Signal_Lab.html">Replay</a>, find Reactivity and choose Open session. Move the slider to inspect any recorded point. Use Open recording for session CSV or JSON files. Use Daily for manual readings and Apple Health XML. <a href="autonomic/docs/SIGNAL_LAB_METHODS.md">Lab formulas, inputs and limits</a> · <a href="autonomic/docs/RESEARCH_ENGINE.md">Research engine</a></p>
     </section>
 
     <section id="browsers">
@@ -431,12 +431,12 @@ body.site { overflow: auto; background: radial-gradient(1400px 800px at 72% -10%
       <h2>Safety and privacy</h2>
       <p>A regional brightness limiter moderates changes, and reduced motion tightens it and calms the camera. <a href="docs/VALIDATION.md">Validation</a> records the measured motion cases and their limits; results from an earlier scene or speed do not cover every later combination. If flashing or moving light affects you, use your system's reduced-motion setting.</p>
       <p>Heart and cadence readings are handled in your browser. Optional EEG features travel from your Mac bridge to the cockpit on your private local connection. A session file stays on your computer unless you share it. No page here is a medical device.</p>
-      <p>In Autonomic Telemetry, raw packets, derived features, personal references, and visual settings stay in memory. There is no account, recording database, automatic browser saving, or cloud upload of readings. Session and reference downloads are explicit local actions. Software tests and simulation check code behavior; bounded physical tests establish transport on the tested devices and do not validate feature extraction or the estimates. <a href="autonomic/docs/VALIDATION.md">Autonomic validation</a></p>
+      <p>In Autonomic, raw packets, derived features, personal references, and visual settings stay in memory. There is no account, recording database, automatic browser saving, or cloud upload of readings. Session and reference downloads are explicit local actions. Software tests and simulation check code behavior; bounded physical tests establish transport on the tested devices and do not validate feature extraction or the estimates. <a href="autonomic/docs/VALIDATION.md">Autonomic validation</a></p>
     </section>
 
     <section id="credits">
       <h2>Credits</h2>
-      <p>No outside code is included, apart from Autonomic Telemetry's own engine, which Biofeedback Path Cockpit carries under the same license. Ideas came from these projects:</p>
+      <p>No outside code is included, apart from Autonomic's own engine, which Biofeedback Path Cockpit carries under the same license. Ideas came from these projects:</p>
       <ul>
         <li><a href="https://github.com/jberg/butterchurn" rel="noopener">Butterchurn</a> (MIT): Milkdrop's feedback warp, behind the road's trails.</li>
         <li><a href="https://github.com/brendangooden/j2208-band-tools" rel="noopener">j2208-band-tools</a> (MIT): the Hume Band's commands, through Autonomic's bridge.</li>

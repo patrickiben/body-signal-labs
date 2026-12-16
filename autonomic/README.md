@@ -1,4 +1,4 @@
-# Autonomic Telemetry
+# Autonomic
 
 **[Open the experience](https://patrickiben.github.io/body-signal-labs/autonomic/Autonomic_Telemetry_Console.html)** · [Field guide](https://patrickiben.github.io/body-signal-labs/field-guide.html#autonomic)
 
@@ -6,13 +6,13 @@ Choose **Try a demo** to explore the app without a wearable. The source label te
 
 - **Work** shows the current estimate as a bright point orbiting a galaxy. It moves clockwise as the reading increases. Turn on **Cue** for an optional reminder after a sustained rise.
 - **Rest** draws a tunnel of light. Each layer represents ten seconds, newest nearest. Higher readings add warmer, denser strands. The opening follows the optional **Breathe** guide.
-- **Signals** shows the past minute and the baseline. Choose **Export session**, then use **Open session** under **Autonomic response** in [Signal Lab](Autonomic_Telemetry_Signal_Lab.html) to revisit a reading.
+- **Signals** shows the past minute and the baseline. Choose **Export session**, then use **Open session** under **Reactivity** in [Replay](Autonomic_Telemetry_Signal_Lab.html) to revisit a reading.
 
 ![Rest with synthetic signals and the breathing guide](docs/rest-mode.png)
 
-For live input choose **Connect**. Stay still for two minutes of usable data. The optical estimate uses Muse pulse rate and variability, plus eligible EEG. A Hume Band can supply a limited heart rate reading on its own. The 0–100 scale is experimental. It cannot identify emotions, diagnose a condition or establish why a reading changed.
+For live input choose **Connect**. Stay still for two minutes of usable data. The optical estimate uses pulse rate and variability, plus eligible EEG. Heart rate alone supports a limited estimate. The 0–100 scale is experimental. It cannot identify emotions, diagnose a condition or establish why a reading changed.
 
-Apple Watch information is retained in the [device guide](docs/DEVICES.md#apple-watch-keep-it-as-separate-health-context); the current canvas does not supply a live Watch feed or Health XML import.
+Replay accepts [session CSV](examples/session-template.csv) and JSON recordings. **Daily** accepts manual readings from any source or an Apple Health XML file. Daily readings stay separate from session scores. See [device compatibility](docs/DEVICES.md) for live inputs.
 
 ![Work with synthetic signals](docs/work-mode.png)
 
@@ -40,11 +40,11 @@ Then open [localhost:8090](http://localhost:8090/Autonomic_Telemetry_Console.htm
 ## How it works
 
 - [Field Guide](https://patrickiben.github.io/body-signal-labs/field-guide.html#autonomic): a short tour of the experience.
-- [Devices](docs/DEVICES.md): Muse and Hume input boundaries.
+- [Devices](docs/DEVICES.md): compatible inputs and measurement limits.
 - [Visual mappings](docs/BIOREACTIVITY.md): what drives the canvas and what the labels mean.
 - [Methods](docs/METHODS.md): the optical and multivariate estimates, baseline, timing and replay.
 - [Capability status](docs/CAPABILITIES.md): the original architecture, restored behavior, and remaining input requirements.
-- [Advanced Signal Lab methods](docs/SIGNAL_LAB_METHODS.md): recording schema, fixed reference, index, novelty, and context.
+- [Replay methods](docs/SIGNAL_LAB_METHODS.md): recording schema, fixed reference, index, novelty, and context.
 - [Research engine methods](docs/RESEARCH_ENGINE.md): the additional audited mathematical lenses and their input requirements.
 - [Bridge](docs/BRIDGE.md): the runnable Mac-to-iPhone route.
 - [Review](docs/REVIEW.md) and [validation](docs/VALIDATION.md): release scope and verification.

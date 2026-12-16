@@ -61,7 +61,7 @@ with sync_playwright() as p:
     check('the visible page says nothing about drums, MIDI or tempo', not r['drumWords'])
     check('the page carries no drum engine', pg.evaluate("typeof createKit === 'undefined' && typeof mountShell === 'undefined' && typeof KitMath === 'undefined'"))
     fam = pg.evaluate("[...document.querySelectorAll('nav.family a')].map(a => [a.textContent, a.getAttribute('href'), a.getAttribute('aria-current')])")
-    check('the suite bar names the home page and the three apps, with this page current', [f[0] for f in fam] == ['Body Signal Labs', 'Autonomic Telemetry', 'Endless Cockpit', 'Biofeedback Path Cockpit'] and fam[2][2] == 'page', json.dumps(fam))
+    check('the suite bar names the home page and the three apps, with this page current', [f[0] for f in fam] == ['Body Signal Labs', 'Autonomic', 'Endless Cockpit', 'Biofeedback Path Cockpit'] and fam[2][2] == 'page', json.dumps(fam))
     pg.keyboard.down('Space'); pg.wait_for_timeout(2500)
     r = pg.evaluate(READ)
     check('holding Space pedals', r['kind'] == 'live' and r['src'] == 'Pedaling by hand' and r['rpm'] > 60 and r['speed'] > 2, f"{r['src']} {r['rpm']} rpm")

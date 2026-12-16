@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="A calm, local-first explorer of wearable signals. Synthetic scenarios, transparent experimental methods, and Hume Band / Apple Health context."
+      content="Explore a demo, review a recording or add daily measurements. Local signal analysis and playback."
     />
     <meta name="color-scheme" content="dark" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
     />
-    <title>Signal Lab · Autonomic</title>
+    <title>Autonomic</title>
     <style>
       :root {
         --bg: #09171c;
@@ -2097,7 +2097,7 @@
           ><svg class="brand-flame" width="25" height="29" viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 2C5 7 2 13 4 19c2 6 14 6 16 0 2-6-1-12-8-17Z"/><path d="M12 8c-4 4-6 8-4 12s7 3 8-1c1-4-1-8-4-11Z"/></svg>Autonomic</a
         >
         <nav aria-label="Main">
-          <a href="https://patrickiben.github.io/body-signal-labs/field-guide.html#autonomic">Field guide ↗</a
+          <a href="../field-guide.html#autonomic">Field guide ↗</a
           ><a class="nav-methods" href="docs/SIGNAL_LAB_METHODS.md">Methods</a
           ><span class="eyebrow">v2.4</span>
         </nav>
@@ -2107,7 +2107,7 @@
           <div class="eyebrow" id="mode-eyebrow">
             Rest · relaxation · meditation
           </div>
-          <h1 id="mode-heading">A little room to settle.</h1>
+          <h1 id="mode-heading">Session</h1>
           <p class="intro" id="mode-intro">
             Notice patterns. Keep the uncertainty in view. A personal workspace
             for heart, breath, and the moments around them.
@@ -2194,8 +2194,8 @@
             <ellipse cx="115" cy="90" rx="47" ry="74" opacity=".4"/>
           </g>
         </svg>
-        <div class="eyebrow">Autonomic Telemetry · Advanced tools</div>
-        <h1>Signal Lab</h1>
+        <div class="eyebrow">Autonomic · Advanced tools</div>
+        <h1>Autonomic</h1>
         <p>
           Inspect a recording, its reference, signal quality, and model
           calculations. This research workspace is separate from the immersive
@@ -2205,7 +2205,7 @@
           <a href="Autonomic_Telemetry_Console.html"
             >← Return to the visual space</a
           >
-          · <a href="docs/SIGNAL_LAB_METHODS.md">Signal Lab methods</a>
+          · <a href="docs/SIGNAL_LAB_METHODS.md">Replay methods</a>
         </p>
       </section>
       <div class="toolbar row">
@@ -2358,7 +2358,7 @@
             <div class="panel-head">
               <div>
                 <div class="eyebrow">An optional pause</div>
-                <h2 id="pacer-heading">Find a comfortable pace.</h2>
+                <h2 id="pacer-heading">Pace</h2>
               </div>
               <span class="badge method">GUIDE</span>
             </div>
@@ -2401,7 +2401,7 @@
                 />
               </svg>
               <div class="orb-text">
-                <strong id="pacer-cue">Ready when you are</strong
+                <strong id="pacer-cue">Ready</strong
                 ><span id="pacer-count">equal in · equal out</span>
               </div>
             </div>
@@ -2461,7 +2461,7 @@
               <span class="badge method">SELF-DIRECTED</span>
             </div>
             <div>
-              <h3 id="work-companion-heading">One next step is enough.</h3>
+              <h3 id="work-companion-heading">Task</h3>
               <p class="work-prompt" id="work-prompt">
                 Inspect the recording and its quality. Keep notes about
                 observations that belong to another moment.
@@ -2498,7 +2498,7 @@
           <div class="panel-head">
             <div>
               <div class="eyebrow">An observation, not a grade</div>
-              <h2 id="recap-heading">You made a little space.</h2>
+              <h2 id="recap-heading">Summary</h2>
             </div>
             <span class="badge method">SELF-REPORTED</span>
           </div>
@@ -2601,7 +2601,7 @@
                 </div>
               </div>
               <div class="index-copy">
-                <h3 id="plain-heading">A reference, then a reading.</h3>
+                <h3 id="plain-heading">Comparison</h3>
                 <p id="plain-copy">
                   The first two minutes of eligible data become a fixed
                   comparison window.
@@ -2625,7 +2625,7 @@
           <div class="panel-head">
             <div>
               <div class="eyebrow">Look at the shape, not just a number</div>
-              <h2 id="timeline-heading">The session, unfolding.</h2>
+              <h2 id="timeline-heading">Timeline</h2>
             </div>
             <span id="timeline-provenance" class="badge demo"
               >MODELED · DEMO</span
@@ -2708,7 +2708,7 @@
                 <div class="eyebrow">
                   Daily context · kept separate from the score
                 </div>
-                <h2 id="context-heading">Your wearable, your context.</h2>
+                <h2 id="context-heading">Daily</h2>
               </div>
               <span id="context-badge" class="badge method">NO DATA</span>
             </div>
@@ -2720,14 +2720,12 @@
               </p>
             </div>
             <div class="context-actions">
-              <button id="hume-button">Add Hume reading</button
+              <button id="hume-button">Add reading</button
               ><button id="health-button" class="ghost">Open Health XML</button
               ><button id="clear-context" class="ghost" hidden>Clear</button>
             </div>
             <p class="footnote">
-              HRV definitions stay explicit. SDNN, RMSSD, and an unspecified
-              “HRV” are not interchangeable. Daily context never fills missing
-              session channels.
+              Keep SDNN, RMSSD and unspecified HRV separate. Daily values stay separate from the recording.
             </p>
           </section>
         </div>
@@ -2781,35 +2779,15 @@
           <div id="practice-log-body"></div>
         </details>
         <section class="more-device">
-          <div class="eyebrow">Bring the data you actually have</div>
+          <div class="eyebrow">Data sources</div>
           <div class="device-grid">
-            <div>
-              <h3>Hume Band 2.0</h3>
-              <p>
-                Start with daily context. Hume documents sharing through
-                Connected Apps; availability varies by metric and app version. A
-                native CSV export or direct browser connection is not assumed.
-                Only label HRV as RMSSD when its definition is confirmed.
-              </p>
-              <a href="https://patrickiben.github.io/body-signal-labs/field-guide.html#autonomic-devices"
-                >Hume workflow &amp; limits ↗</a
-              >
+            <div><h3>Daily readings</h3>
+              <p>Use a date and the units shown by your source. Select RMSSD or SDNN only when the source identifies the measure.</p>
             </div>
-            <div>
-              <h3>Apple Watch &amp; other wearables</h3>
-              <p>
-                Apple Health XML keeps the original source and date of each
-                metric. Apple Watch HRV is SDNN; sparse summaries belong in
-                context. Dense, timestamped features from any device can use the
-                documented session CSV / JSON format.
-              </p>
-              <a href="examples/session-template.csv" download
-                >Session CSV example ↓</a
-              >
-              <span class="small"> · </span
-              ><a href="https://patrickiben.github.io/body-signal-labs/field-guide.html#autonomic-devices"
-                >Apple Watch workflow ↗</a
-              >
+            <div><h3>Recordings</h3>
+              <p>Open a CSV or JSON file with timestamped samples in the session format. A daily summary cannot supply a live trace.</p>
+              <a href="examples/session-template.csv" download>CSV template ↓</a>
+              <a href="../field-guide.html#autonomic-devices" target="_blank" rel="noopener">Compatibility ↗</a>
             </div>
           </div>
         </section>
@@ -2822,7 +2800,7 @@
             Exports can contain personal information.
           </p>
           <div class="row">
-            <a href="https://patrickiben.github.io/body-signal-labs/field-guide.html#autonomic">Read the guide</a
+            <a href="../field-guide.html#autonomic">Read the guide</a
             ><a href="https://github.com/patrickiben" rel="noreferrer author"
               >Patrick Iben ↗</a
             >
@@ -2861,12 +2839,12 @@
     />
     <dialog id="hume-dialog" aria-labelledby="hume-title">
       <form id="hume-form">
-        <h2 id="hume-title">A daily reading from Hume</h2>
+        <h2 id="hume-title">Daily reading</h2>
         <p class="small">
-          Copy only the metrics you have. This entry stays separate from the
-          session and is saved only if you export it.
+          Use RMSSD or SDNN only if the source specifies it. Export to keep the entry.
         </p>
         <label>Date<input name="date" type="date" required /></label>
+        <label>Source (optional)<input type="text" name="origin" maxlength="160" autocomplete="off" /></label>
         <div class="form-grid">
           <label
             >Resting heart rate · bpm<input
@@ -2886,9 +2864,9 @@
         </div>
         <label
           >HRV definition<select name="definition">
-            <option value="unspecified">Unspecified / not confirmed</option>
-            <option value="rmssd">RMSSD · confirmed by source</option>
-            <option value="sdnn">SDNN · confirmed by source</option>
+            <option value="unspecified">Unconfirmed</option>
+            <option value="rmssd">RMSSD</option>
+            <option value="sdnn">SDNN</option>
           </select></label
         ><label
           >Respiratory rate · breaths/min<input
@@ -2900,13 +2878,13 @@
         /></label>
         <div class="row between" style="margin-top: 20px">
           <button type="button" id="hume-cancel" class="ghost">Cancel</button
-          ><button type="submit" class="primary">Keep in this session</button>
+          ><button type="submit" class="primary">Save reading</button>
         </div>
       </form>
     </dialog>
     <dialog id="note-dialog" aria-labelledby="note-title">
       <form id="note-form">
-        <h2 id="note-title">Mark this moment</h2>
+        <h2 id="note-title">Marker</h2>
         <label
           >Your note<input
             name="note"
@@ -3391,7 +3369,7 @@
       function stopPacer() {
         pacerOn = false;
         $("#pacer-toggle").textContent = "Start";
-        $("#pacer-cue").textContent = "At your own pace";
+        $("#pacer-cue").textContent = "Paused";
         $("#pacer-count").textContent = "equal in · equal out";
         $("#orb").setAttribute("r", 40);
       }
@@ -4130,50 +4108,65 @@
           return `<section class="panel signal"><div class="panel-head"><h3>${f.label}</h3><span class="badge ${status === "MODELED" ? "demo" : "reported"}">${status}</span></div><div class="metric-row"><span class="value" style="color:${f.color}">${fmt(s[k], k === "resp_rate_brpm" ? 1 : 0)}</span><span class="units">${f.unit}</span></div><div class="delta">${delta == null ? "No reference comparison" : `${delta >= 0 ? "+" : ""}${fmt(delta)} vs reference`}</div><div class="spark">${spark(k, f.color)}</div><div class="small">${!finite(s[k]) ? "Missing stays missing." : d.gate !== "Eligible" ? "Shown for inspection · excluded from score" : state.dataset.provenance.kind === "synthetic" ? "Synthetic feature · no wearable connected" : "User-supplied feature · accuracy not verified"}</div></section>`;
         }).join("");
       }
+      window.addEventListener("lab:resize", () => { if(state.dataset)renderTimeline(); });
       function renderTimeline() {
-        const ss = state.dataset.samples,
-          n = ss.length,
-          cur = state.cursor,
-          w = 1000,
-          h = 180,
-          pad = 27,
-          start = ss[0].timestamp,
-          end = ss.at(-1).timestamp,
-          span = Math.max(1000, end - start),
-          X = (i) => pad + ((w - 2 * pad) * (ss[i].timestamp - start)) / span,
-          Y = (v) => 145 - v * 1.15;
-        let grid = "";
-        for (const v of [0, 50, 100])
-          grid += `<line x1="${pad}" x2="${w - pad}" y1="${Y(v)}" y2="${Y(v)}" stroke="#284048" stroke-width=".6"/><text x="${pad - 8}" y="${Y(v) + 3}" text-anchor="end" fill="#7f9c9f" font-size="9">${v}</text>`;
-        const score = state.derived.map((d, i) => (i <= cur ? d.score : null)),
-          nov = state.derived.map((d, i) =>
-            i <= cur && finite(d.novelty) ? clamp(d.novelty, 0, 10) : null,
-          );
-        const gaps = ss.map(
-          (s, i) => i > 0 && s.timestamp - ss[i - 1].timestamp > 10000,
-        );
-        const validPath = pathFor(score, X, Y, gaps);
-        const noveltyPath = pathFor(nov, X, (v) => 145 - v * 11.5, gaps);
-        let bands = "";
-        for (let i = 0; i <= cur; i++) {
-          if (gaps[i])
-            bands += `<rect x="${X(i - 1).toFixed(2)}" y="22" width="${(X(i) - X(i - 1)).toFixed(2)}" height="124" fill="#a2b9bb" opacity=".08"><title>No samples in this gap</title></rect>`;
-          if (state.derived[i].gate !== "Eligible")
-            bands += `<rect x="${X(i).toFixed(2)}" y="22" width="${Math.max(1, (i + 1 < n ? X(i + 1) : X(i) + 1) - X(i)).toFixed(2)}" height="124" fill="#ddc393" opacity=".13"/>`;
+        const ss = state.dataset.samples, n = ss.length, cur = state.cursor;
+        const start = ss[0].timestamp, end = ss.at(-1).timestamp;
+        const span = Math.max(1000,end-start), current = ss[cur].timestamp;
+        const w = Math.max(255,$("#timeline").clientWidth || 810), h = innerHeight < 635 ? 30 : innerHeight < 800 ? 42 : Math.min(76,Math.floor(innerHeight * 0.065));
+        const X = i=>w*(ss[i].timestamp-start)/span;
+        const pct = 100*(current-start)/span;
+        const gaps = ss.map((s,i)=>i>0 && s.timestamp-ss[i-1].timestamp>10000);
+        const marks=state.markers.filter(m=>m.timestamp<=current && m.timestamp>=start);
+        let holes="";
+        for (let i=0;i<=cur;i++) {
+          if (gaps[i]) holes += `<rect x="${X(i-1)}" width="${X(i)-X(i-1)}" height="${h}"/>`;
+          if (state.derived[i].gate!=="Eligible") holes += `<rect x="${X(i)}" width="${Math.max(1,(i<cur?X(i+1):X(i)+1)-X(i))}" height="${h}"/>`;
         }
-        const markers = state.markers
-          .filter((m) => m.timestamp <= ss[cur].timestamp)
-          .map((m) => {
-            const x = pad + ((w - 2 * pad) * (m.timestamp - start)) / span;
-            return `<line x1="${x}" x2="${x}" y1="22" y2="146" stroke="#93b8d6" opacity=".65" stroke-dasharray="3 5"/><circle cx="${x}" cy="18" r="2.5" fill="#93b8d6"><title>${esc(m.label)}</title></circle>`;
-          })
-          .join("");
-        let labels = "";
-        for (let i = 0; i <= 4; i++) {
-          labels += `<text x="${pad + ((w - 2 * pad) * i) / 4}" y="170" text-anchor="middle" fill="#7f9c9f" font-size="10">${time(((span / 1000) * i) / 4)}</text>`;
-        }
-        $("#timeline").innerHTML =
-          `<svg class="timeline-chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="Pattern shift and novelty over elapsed session time"><title>Pattern shift and novelty, through ${time((ss[cur].timestamp - start) / 1000)}. Full dataset duration ${time(span / 1000)}.</title>${grid}${bands}<line x1="${pad}" x2="${w - pad}" y1="110.5" y2="110.5" stroke="#b8abd5" opacity=".35" stroke-dasharray="3 6"/><path d="${validPath}" fill="none" stroke="#8bd5c5" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="${noveltyPath}" fill="none" stroke="#b8abd5" stroke-width="1.4" opacity=".8" vector-effect="non-scaling-stroke"/>${markers}<line x1="${X(cur)}" x2="${X(cur)}" y1="22" y2="146" stroke="#b7d6d1" opacity=".35"/>${labels}</svg>`;
+        const axis = Array.from({length:5},(_,i)=>time(Math.round(span*i/4000)));
+        const timeNow = time((current-start)/1000);
+        const makeTrack=(id,name,top,color,field)=>{
+          const v=state.derived.map((d,i)=>i<=cur&&finite(d[field])?clamp(d[field],0,top):null);
+          const Y=a=>h-4-(h-9)*a/top;
+          const line=pathFor(v,X,Y,gaps);
+          let area='', first=null;
+          for(let i=0;i<=cur;i++){
+            if(!finite(v[i]))continue;
+            if(first===null){first=X(i);area+=' M'+first.toFixed(2)+' '+h}
+            area+=' L'+X(i).toFixed(2)+' '+Y(v[i]).toFixed(2)
+            if(i===cur||gaps[i+1]||!finite(v[i+1])){area+=' L'+X(i).toFixed(2)+' '+h+' Z';first=null}
+          }
+          const value=finite(v[cur])?fmt(v[cur],field==='score'?0:2):'—';
+          const last=finite(v[cur])?`<circle cx="${X(cur)}" cy="${Y(v[cur])}" r="4" fill="${color}" stroke="#171e36" stroke-width="1.6"/>`:'';
+          return `<div class="track-block" style="--tint:${color}">
+            <div class="track-name"><span>${name}</span><span><strong>${value}</strong> / ${top}</span></div>
+            <svg class="wave-trace" viewBox="0 0 ${w} ${h}" role="img" aria-label="${name} through ${timeNow}, scale zero to ${top}, current value ${value}">
+              <defs><linearGradient id="${id}fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".29"/><stop offset="1" stop-color="${color}" stop-opacity=".025"/></linearGradient>
+              <pattern id="${id}gap" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#e2ecff" opacity=".47"/></pattern></defs>
+              <path d="M0 5H${w} M0 ${Y(0)}H${w}" stroke="#d3deff" opacity=".16"/>
+              ${[0,.25,.5,.75,1].map(a=>`<path d="M${a*w} 0V${h}" stroke="#d3deff" opacity=".1"/>`).join('')}
+              <g fill="url(#${id}gap)">${holes}</g>
+              ${field==='novelty'?`<path d="M0 ${Y(3)}H${w}" stroke="${color}" stroke-dasharray="3 5" opacity=".45"/>`:''}
+              <path d="${area}" fill="url(#${id}fill)"/>
+              <path class="trace-data" d="${line}" stroke="${color}" stroke-width="1.75" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M${X(cur)} -1V${h}" stroke="#edf5ff" opacity=".65"/>
+              ${marks.map(m=>`<path d="M${(m.timestamp-start)*w/span} -3l3 3-3 3-3-3Z" fill="#87e3d5"/><path d="M${(m.timestamp-start)*w/span} 2v${h-3}" stroke="#87e3d5" stroke-dasharray="3 4" opacity=".6"><title>${esc(m.label)}</title></path>`).join('')}
+              ${last}
+            </svg>
+          </div>`;
+        };
+        $("#timeline").innerHTML=`<div class="ruler" style="--cursor:${pct}%"><time>${timeNow}</time></div>`+
+            makeTrack("shift","Pattern shift",100,"#bbacff","score")+
+            makeTrack("nov","Novelty",10,"#ffcf94","novelty")+
+            `<div class="ticks">${axis.map(a=>`<span>${a}</span>`).join('')}</div>`;
+        $("#timeline").onpointerdown = e=>{
+          if(e.button!==0)return;
+          const r=e.currentTarget.getBoundingClientRect(),t=start+clamp((e.clientX-r.left)/r.width,0,1)*span;
+          let lo=0,hi=n-1;
+          while(lo<hi){let mid=(lo+hi)>>1;if(ss[mid].timestamp<t)lo=mid+1;else hi=mid}
+          if(lo&&Math.abs(ss[lo-1].timestamp-t)<Math.abs(ss[lo].timestamp-t))lo--;
+          state.playing=false;seek(lo);
+        };
         $("#elapsed").textContent =
           `${time((ss[cur].timestamp - start) / 1000)} / ${time(span / 1000)}`;
         $("#seek").max = n - 1;
@@ -4200,7 +4193,7 @@
       function renderQuality(s, d) {
         const b = state.baseline;
         $("#quality-body").innerHTML =
-          `<div class="kv"><span>Current window</span><b><i class="status-dot ${d.gate === "Eligible" ? "" : "warn"}"></i>${esc(d.gate)}</b></div><div class="kv"><span>Motion · heuristic cutoff 0.25 g</span><b class="mono">${finite(s.motion_g) ? fmt(s.motion_g, 3) + " g" : "Not supplied"}</b></div><div class="kv"><span>Reference</span><b>${b ? b.count + " clean samples" : d.referenceCount + " eligible samples · building"}</b></div><div class="kv"><span>Instantaneous novelty · threshold 3</span><b class="mono">${fmt(d.novelty, 2)}</b></div>`;
+          `<div class="kv"><span>Current window</span><b><i class="status-dot ${d.gate === "Eligible" ? "" : "warn"}"></i>${esc(d.gate)}</b></div><div class="kv"><span>Motion · cutoff 0.25 <span class="unit-symbol">g</span></span><b class="mono">${finite(s.motion_g) ? fmt(s.motion_g, 3) + ' <span class="unit-symbol">g</span>' : "Unavailable"}</b></div><div class="kv"><span>Reference</span><b>${b ? b.count + " clean samples" : d.referenceCount + " eligible samples · building"}</b></div><div class="kv"><span>Novelty · threshold 3</span><b class="mono">${fmt(d.novelty, 2)}</b></div>`;
         const entries = [
           ...state.events
             .filter((e) => e.timestamp <= s.timestamp)
@@ -4210,7 +4203,7 @@
             })),
           ...state.markers
             .filter((m) => m.timestamp <= s.timestamp)
-            .map((m) => ({ ...m, label: "Your marker · " + m.label })),
+            .map((m) => ({ ...m, label: m.label, userMarker:Boolean(m.created_at) })),
         ]
           .sort((a, b) => b.timestamp - a.timestamp)
           .slice(0, 20);
@@ -4218,10 +4211,10 @@
           ? entries
               .map(
                 (e) =>
-                  `<div class="event"><time>+${time((e.timestamp - state.dataset.samples[0].timestamp) / 1000)}</time>${esc(e.label)}</div>`,
+                  `<div class="event"><time>+${time((e.timestamp - state.dataset.samples[0].timestamp) / 1000)}</time>${e.userMarker?'Note · <span class="marker-text">'+esc(e.label)+'</span>':esc(e.label)}</div>`,
               )
               .join("")
-          : '<div class="nothing">No flags or notes at this moment. There is nothing to chase.</div>';
+          : '<div class="nothing">No entries</div>';
       }
       function renderAdvanced() {
         const s = state.dataset.samples,
@@ -4303,13 +4296,6 @@
         const angle = Math.PI * (1 - (d.score ?? 0) / 100);
         $("#gauge-dot").setAttribute("cx", 115 + 93 * Math.cos(angle));
         $("#gauge-dot").setAttribute("cy", 127 - 93 * Math.sin(angle));
-        $("#plain-heading").textContent = finite(d.score)
-          ? d.score < 25
-            ? "Little change in the scored directions."
-            : "A change in the scored directions."
-          : b
-            ? "Let the signal settle."
-            : "A reference, then a reading.";
         $("#plain-copy").textContent = finite(d.score)
           ? "Only heart-rate rise, RMSSD fall, and respiratory-rate rise contribute. Other changes may be present. Context can help you make sense of the pattern."
           : b
@@ -4440,7 +4426,7 @@
           kind: "apple-health",
           records,
           sources,
-          selectedSource: sources.find((s) => /hume/i.test(s)) || sources[0],
+          selectedSource: records.reduce((latest, row) => row.timestamp > latest.timestamp ? row : latest).source,
         };
         renderContext();
         showMessage(
@@ -4466,7 +4452,7 @@
           : "NO DATA";
         if (!c) {
           $("#context-body").innerHTML =
-            '<p class="context-empty">Using a Hume Band 2.0? Add a daily reading from the app, or open an Apple Health export containing the metrics your Hume app shares. Apple Watch exports work here too.</p>';
+            '<p class="context-empty">Enter values from any source or import a Health XML file.</p>';
           return;
         }
         const rows = c.records.filter((r) => r.source === c.selectedSource);
@@ -4706,6 +4692,7 @@
         e.preventDefault();
         const form = e.target,
           fd = new FormData(form),
+          origin = String(fd.get("origin") || "").trim().slice(0, 160) || "Unspecified source",
           stamp = Date.parse(fd.get("date") + "T12:00:00Z");
         if (!finite(stamp) || stamp > Date.now() + 86400000) {
           showMessage("Choose a valid reading date, no later than today.");
@@ -4725,7 +4712,7 @@
               metric,
               timestamp: stamp,
               value: Number(raw),
-              source: "Hume Band 2.0 · manual",
+              source: origin,
               unit:
                 k === "restHR" ? "bpm" : k === "resp" ? "breaths/min" : "ms",
             });
@@ -4738,13 +4725,13 @@
         state.context = validateContext({
           kind: "manual",
           records,
-          selectedSource: "Hume Band 2.0 · manual",
+          selectedSource: origin,
         });
         renderContext();
         $("#hume-dialog").close();
         form.reset();
         showMessage(
-          "Hume context kept in this page only. Export the session if you want to retain it.",
+          "Daily reading added. Export to keep it.",
         );
       };
       let pacerOn = false,
@@ -4755,7 +4742,7 @@
         pacerStart = performance.now();
         $("#pacer-toggle").textContent = pacerOn ? "Pause" : "Start";
         if (!pacerOn) {
-          $("#pacer-cue").textContent = "At your own pace";
+          $("#pacer-cue").textContent = "Paused";
           $("#pacer-count").textContent = "equal in · equal out";
         }
       };
@@ -5093,11 +5080,7 @@
     <dialog id="device-dialog" aria-labelledby="device-title">
       <div class="device-head">
         <div>
-          <div class="device-kicker">Choose the easiest path</div>
-          <h2 id="device-title">Bring your device.</h2>
-          <p class="device-muted">
-            Start with the data your wearable already gives you.
-          </p>
+          <h2 id="device-title">Inputs</h2>
         </div>
         <button
           type="button"
@@ -5108,73 +5091,26 @@
           ×
         </button>
       </div>
-      <div class="device-choices" aria-label="Choose a device">
-        <button type="button" data-device-choice="hume" aria-pressed="true">
-          Hume Band 2.0<small>Daily context · easiest</small></button
-        ><button type="button" data-device-choice="muse" aria-pressed="false">
-          Muse S<small>Experimental raw preview</small></button
-        ><button type="button" data-device-choice="apple" aria-pressed="false">
-          Apple Watch<small>Health file · daily context</small>
-        </button>
+      <div class="device-choices" aria-label="Input type">
+        <button type="button" data-device-choice="hume" aria-pressed="true">Manual</button>
+        <button type="button" data-device-choice="apple" aria-pressed="false">Health XML</button>
+        <button type="button" data-device-choice="muse" aria-pressed="false">Bluetooth</button>
       </div>
       <div class="device-body">
         <section data-device-panel="hume">
-          <h3>One reading is enough to start.</h3>
-          <p class="device-muted">
-            Open Hume on your phone, sync your band, then copy the daily metrics
-            you have. They stay in the context panel, separate from the
-            recording’s score.
-          </p>
+          <h3>Daily readings</h3>
+          <p class="device-muted">Enter a resting heart rate, heart rate variability or breathing rate from any source. These values stay separate from the recording.</p>
           <div class="device-actions">
-            <button type="button" id="device-hume-entry" class="device-primary">
-              Add a Hume reading</button
-            ><button type="button" id="device-hume-xml">Open Health XML</button>
+            <button type="button" id="device-hume-entry" class="device-primary">Add reading</button>
+            <button type="button" id="device-hume-xml">Open Health XML</button>
           </div>
-          <details>
-            <summary>Bring Hume data through Apple Health</summary>
-            <ol class="device-steps">
-              <li>
-                In Hume, open
-                <b>Me / Profile → Connected Apps → Apple Health</b>. Enable the
-                available categories you want to share, then sync.
-              </li>
-              <li>
-                On iPhone, open
-                <b
-                  >Health → Summary → your picture / initials → Export All
-                  Health Data</b
-                >. Save the ZIP to Files.
-              </li>
-              <li>
-                In Files, tap the ZIP to unpack it. Find
-                <code>apple_health_export/export.xml</code>.
-              </li>
-              <li>
-                Choose <b>Open Health XML</b> here, select
-                <code>export.xml</code>, then choose the Hume source in the
-                context panel.
-              </li>
-            </ol>
-            <p>
-              Not every Hume metric is shared. If the expected reading is
-              absent, use manual entry. On Android, manual entry is the
-              supported path; this console does not import Google Fit.
-            </p>
+          <details><summary>Other file formats</summary>
+            <p>Choose Open recording for a session CSV or JSON file. Choose Open session for an export from the visual app.</p>
+            <a href="examples/session-template.csv" download>CSV template ↓</a>
           </details>
-          <div class="device-note" style="margin-top: 18px">
-            Hume’s native export is listed as “Coming Soon” in its FAQ, checked
-            October 22, 2026. This page does not claim a direct Hume Bluetooth
-            or account connection.
-            <a
-              href="https://humehealth.com/en-gb/pages/faq"
-              target="_blank"
-              rel="noreferrer"
-              >Official Hume guidance ↗</a
-            >
-          </div>
         </section>
         <section data-device-panel="muse" hidden>
-          <h3>A direct preview of your Muse S.</h3>
+          <h3>Raw signal preview</h3><p class="device-muted">Requires a compatible Muse S headband and Web Bluetooth.</p>
           <p class="device-muted">
             Turn on your headband, keep it nearby, and disconnect it in other
             Muse apps. Choose it in your browser’s device picker.
@@ -5186,7 +5122,7 @@
           </p>
           <div class="device-actions">
             <button type="button" id="muse-pair" class="device-primary">
-              Choose &amp; connect Muse S
+              Connect headband
             </button>
           </div>
           <p id="muse-capability" class="device-muted"></p>
@@ -5197,7 +5133,7 @@
             aria-live="polite"
           ></p>
           <details>
-            <summary>Browser, phone, and setup help</summary>
+            <summary>Setup</summary>
             <p>
               Use a Web Bluetooth capable browser such as Chrome or Edge on a
               supported desktop, or Chrome on Android. Open this console over
@@ -5224,13 +5160,12 @@ python3 -m http.server 8090
           </details>
         </section>
         <section data-device-panel="apple" hidden>
-          <h3>From your Watch, through Health.</h3>
+          <h3>Apple Health</h3>
           <p class="device-muted">
-            The shortest supported route is an Apple Health export. No account
-            login is needed here.
+            Import dated values from the sources in your Apple Health export.
           </p>
           <ol class="device-steps">
-            <li>Let your Watch sync to Health on iPhone.</li>
+            <li>Check the dates and sources in Health on iPhone.</li>
             <li>
               Open
               <b
@@ -5244,8 +5179,7 @@ python3 -m http.server 8090
               below.
             </li>
             <li>
-              If several sources appear, choose your Watch’s source in the
-              context panel.
+              Select a source in Daily. The latest reading determines the initial selection.
             </li>
           </ol>
           <div class="device-actions">
@@ -5254,10 +5188,7 @@ python3 -m http.server 8090
             </button>
           </div>
           <p class="device-note">
-            These are dated context summaries, not a live stream. Apple’s HRV
-            quantity is SDNN; it does not fill the session’s RMSSD channel. A
-            normal web page cannot directly read HealthKit, and this console
-            does not connect to Apple Watch over Bluetooth.
+            Health XML supplies daily context only. Its SDNN values remain separate from RMSSD. This import has no live connection to HealthKit.
           </p>
           <p class="device-muted" style="margin-top: 14px">
             You can use the file picker on your phone, or transfer the XML
@@ -5279,7 +5210,7 @@ python3 -m http.server 8090
           <span class="device-live-badge"
             >DEVICE PREVIEW · EXPERIMENTAL RAW STREAM</span
           >
-          <h2 id="device-preview-title">Muse S · raw sensor preview</h2>
+          <h2 id="device-preview-title">Raw signal preview</h2>
           <div
             id="muse-status"
             class="device-status"
@@ -5314,7 +5245,7 @@ python3 -m http.server 8090
       </div>
       <div id="muse-packets" class="device-packets"></div>
       <p class="device-isolation">
-        <b>The recording below stays a demo or imported recording.</b> This
+        <b>The recording stays a demo or imported recording.</b> This
         device preview never enters its signals, reference, score, or JSON
         export. Raw packets remain in memory for at most 60 seconds, with a
         10,000-packet cap. Contact quality and physiological features are not
@@ -5852,7 +5783,7 @@ python3 -m http.server 8090
     </script>
 <!-- RESEARCH_ENGINE_START -->
 <script>
-/* Autonomic Telemetry research calculations. Pure, dependency-free, no storage,
+/* Autonomic research calculations. Pure, dependency-free, no storage,
  * network, fabricated channels, physiological classification, or device decoding.
  * Browser: TelemetryResearch. Node: import this file, then globalThis.TelemetryResearch. */
 (function (root) {
@@ -7184,8 +7115,7 @@ python3 -m http.server 8090
       Open a JSON array, or an object with <code>rr_intervals_ms</code>,
       containing a consecutive sequence of independently supplied RR intervals
       in milliseconds. An artifact-corrected sequence is required for
-      interpretation. The app does not create beat intervals from Hume heart
-      rate or raw Muse PPG.
+      interpretation. Heart rate summaries and raw optical samples cannot substitute for an RR interval file.
     </p>
     <button id="research-rr-open" type="button">
       Analyze RR interval file
@@ -7513,7 +7443,7 @@ python3 -m http.server 8090
             T.parseSession(JSON.stringify(session), "json", file.name),
           );
           q("research-status").textContent =
-            "Mind Monitor supplied ratios opened in the Lab. Missing heart, variability, and breathing data remain missing.";
+            "Mind Monitor supplied ratios opened in Replay. Missing heart, variability, and breathing data remain missing.";
         }
       } catch (error) {
         q("research-status").textContent = error.message;
@@ -8306,7 +8236,7 @@ python3 -m http.server 8090
   @media(max-width:450px) { #multivariate-replay .multi-row { grid-template-columns:1fr 1fr 45px; gap:8px; } }
 </style>
 <section id="multivariate-replay" aria-labelledby="multi-heading">
-  <div class="multi-head"><div><h2 id="multi-heading">Autonomic response</h2><p id="multi-status" class="small">Following the recording.</p></div><div><div class="multi-number" id="multi-value">—</div><span id="multi-label" class="small">Building a baseline</span></div></div>
+  <div class="multi-head"><div><h2 id="multi-heading">Reactivity</h2><p id="multi-status" class="small">Following the recording.</p></div><div><div class="multi-number" id="multi-value">—</div><span id="multi-label" class="small">Building a baseline</span></div></div>
   <div class="multi-actions"><button id="multi-open" class="secondary">Open session</button><button id="multi-recording" class="ghost" hidden>Follow the recording again</button></div>
   <input type="file" id="multi-file" accept=".json,application/json" hidden />
   <label id="multi-cursor-label" hidden>Inspect exported session <input id="multi-cursor" type="range" min="0" max="0" value="0" step="1" /></label>
@@ -8413,5 +8343,632 @@ python3 -m http.server 8090
 </script>
 
 <!-- MULTIVARIATE_REPLAY_END -->
+  <style>
+body.signal-lab.in-lab {
+ --sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--milk:#eeedfb;--slate:#b6b9cf;--honey:#d6d4ff;--aqua:#b8b7ff;--edge:rgba(191,194,236,.2);--ink:#101525;--paper:#1a2032;--glass:rgba(11,16,34,.38);--soft:rgba(184,183,255,.13);--text:var(--milk);--muted:#c9d0e6;--line:#dce7ff25;--mode-accent:var(--aqua);
+ font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;background:#080c1a;color:var(--milk);height:100dvh;overflow:hidden;margin:0;padding:0;
+}
+.in-lab [hidden],.in-lab .wrap[hidden]{display:none!important}
+#sky {position:fixed;inset:0;isolation:isolate;background:radial-gradient(ellipse at 56% 40%,#11162a66 10%,#050918 96%)}
+#night{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#sky button,#sky select,.in-lab dialog button,.in-lab dialog select{
+ font:400 13px var(--sans);color:inherit;cursor:pointer;white-space:nowrap;background:none;border:0;border-radius:999px;min-height:37px;padding:0 13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;touch-action:manipulation;box-shadow:none;text-transform:uppercase;font-variant-numeric:tabular-nums;transition:background .15s,color .15s
+}
+#sky button:hover,#sky select:hover,.in-lab dialog button:hover{color:white;background:var(--soft)}
+#sky button:disabled{opacity:.45;cursor:default}
+#sky button[aria-pressed=true]{color:#aff4e6;background:#91f2e214}
+#sky :is(button,a,select,summary,input):focus-visible,.in-lab dialog :focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+#sky .glyph{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+#cap,#bottom,#lab-sheet{position:fixed;z-index:3;text-transform:uppercase}
+#cap{left:0;right:0;top:0;padding:max(24px,env(safe-area-inset-top)) clamp(22px,3.3vw,52px);display:flex;align-items:center;gap:22px}
+#cap .signature{display:flex;align-items:center;gap:10px;font:450 15px/1 var(--sans);letter-spacing:.16em;text-shadow:0 1px 14px #000a;color:var(--milk);white-space:nowrap;text-decoration:none}
+.signature svg{width:36px;height:36px}
+#menu{display:flex;gap:9px;margin-left:auto;align-items:center}
+#menu button,#dock,#track{background:var(--glass);border:1px solid #d7e0ff25;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);box-shadow:0 5px 28px #03092018;border-radius:14px;transition:opacity .18s ease,background-color .18s ease,border-color .18s ease}
+#menu button{background:#080e211f;border-color:transparent;text-shadow:0 1px 6px #000;border-radius:7px;font-size:11px;letter-spacing:.095em;font-weight:500}
+#menu button:hover,#menu button[aria-expanded=true]{background:#11183188;border-color:var(--edge)}
+#menu #demo-button{background:#c3c6ff24;border-color:#d4d7ff54;color:var(--milk);padding:0 16px}
+#menu #demo-button:hover{background:#242a4c99}
+#menu .glyph{width:16px;height:16px}
+#bottom{left:10px;right:10px;bottom:max(20px,calc(env(safe-area-inset-bottom) + 10px));display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+#bottom>*{pointer-events:auto;display:flex;align-items:center;width:min(494px,100%)}
+#track{padding:2px 7px;gap:5px}
+#track button{font-size:11px;min-height:33px;padding:0 9px;letter-spacing:.045em}
+#track #elapsed{font:400 11px var(--sans);letter-spacing:.045em;color:var(--honey);font-variant-numeric:tabular-nums;min-width:96px;text-align:center}
+#sky input[type=range]{margin:0;min-width:0;flex:1;cursor:pointer;height:30px;touch-action:none;appearance:none;-webkit-appearance:none;background:none;border:0;padding:0}
+#sky input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--aqua) var(--pct,0%),#afb5e056 var(--pct,0%))}
+#sky input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;border-radius:50%;width:14px;height:14px;background:var(--milk);margin-top:-5.5px;box-shadow:0 0 0 3px #0003}
+#sky input[type=range]::-moz-range-track{height:3px;background:#afb5e056}
+#sky input[type=range]::-moz-range-thumb{border:0;border-radius:50%;background:var(--milk)}
+#dock{padding:7px 9px;gap:3px}
+#dock button{flex:1;flex-direction:column;font-size:9.5px;letter-spacing:.055em;font-weight:500;gap:6px;border-radius:9px;padding:10px 1px;color:#d8d9ed}
+#dock button svg{width:21px;height:21px;color:var(--milk)}
+#dock button[aria-expanded=true]{background:#dfddff14}
+#dock button[aria-expanded=true] svg{color:var(--aqua)}
+#dock i{display:block;height:30px;width:1px;margin:0 4px;background:var(--edge)}
+#lab-sheet,.in-lab dialog{
+ --panel:transparent;--panel2:transparent;--soft:#bdc5dc;
+ color:var(--milk);font:400 13px/1.5 var(--sans);padding:13px 21px 14px;width:342px;background:rgba(9,15,33,.52);border:1px solid #e4ebff26;border-radius:18px;backdrop-filter:blur(8px) saturate(110%);-webkit-backdrop-filter:blur(8px) saturate(110%);box-shadow:0 15px 40px #02071721;text-shadow:0 1px 5px #0305197a;transition:opacity .28s ease,background-color .24s ease,backdrop-filter .25s ease;opacity:.96;
+}
+#lab-sheet{top:88px;left:clamp(20px,3.3vw,52px);max-height:calc(100dvh - 112px);z-index:6;display:flex;flex-direction:column;overflow:hidden}
+#lab-sheet>.line{flex:none}
+#lab-sheet .line,#lab-sheet .kv{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#lab-sheet .inside{min-height:0;overflow:auto;overscroll-behavior:contain;margin:0 -12px -9px;padding:0 12px 9px;scroll-padding-block:8px;scrollbar-width:thin;scrollbar-color:#c7d1e966 transparent}
+#lab-sheet :is(h2,h3),.in-lab dialog h2,.in-lab dialog h3{font:550 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin:0;color:var(--milk)}
+#lab-sheet .inside :is(.panel,#device-preview,.primary-panel,#research-lenses,.research-cell,.signal,.advanced,.pacer,.notice,.more-device,.footer) {position:static;min-width:0;max-width:100%;width:100%;margin:10px 0 0;padding:0;background:none;box-shadow:none;border:0;border-radius:0;color:var(--milk);overflow-wrap:anywhere}
+#lab-sheet .inside :is(.panel-head,.row,.research-actions,.pair,.context-actions,.presets,.research-import){display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:9px 0 0}
+#lab-sheet .inside :is(.panel+.panel,.split,.research-cell,details,.research-import,.footer){margin-top:12px;padding-top:13px;border-top:1px solid #dce7ff25}
+#lab-sheet :is(button,select,label,details summary,.kv,.context-actions a,.value,.small,.badge,.event,.mono,output,.time),.in-lab dialog :is(label,button,select){font:450 11px/1.5 var(--sans);letter-spacing:.07em;font-variant-numeric:tabular-nums;text-transform:uppercase}
+#lab-sheet button,#lab-sheet select,.in-lab dialog button,.in-lab dialog select{background:transparent;border:none;color:#eeeefe;text-shadow:inherit;border-radius:7px;min-height:36px;flex:1;padding:0 9px;min-width:0}
+#lab-sheet button:hover,.in-lab dialog button:hover{background:#ecebff18;color:white}
+#lab-sheet button[aria-pressed=true]{color:#aff4e6;background:#91f2e214}
+#lab-sheet .cross,#lab-sheet #go-back{height:32px;min-height:31px;flex:none;width:32px;background:none;opacity:.85;padding:0}
+#lab-sheet #go-back{width:20px}
+#lab-sheet .cross{margin-left:auto}
+#lab-sheet .cross:hover,#lab-sheet #go-back:hover{background:#b8b7ff21}
+#lab-sheet .inside :is(.primary,#research-run),.in-lab dialog .primary{background:#d8d9ff26;box-shadow:inset 0 0 0 1px #d8d9ff33;color:var(--milk)}
+#lab-sheet .inside :is(.primary,#research-run):hover,.in-lab dialog .primary:hover{background:#ced5ff45}
+#lab-sheet select,.in-lab dialog :is(select,input,textarea),#lab-sheet input:not([type=range]){border:0;border-radius:6px;background-color:#090e2266;color:var(--milk);max-width:100%}
+#lab-sheet :is(.small,small,p,.footnote,.nothing,.event,.research-copy,.context-empty,.notice,.footer,.footer a,.device-grid a),.in-lab dialog :is(.small,p){font:400 10.5px/1.55 var(--sans);letter-spacing:.055em;color:#d6dbee;margin:10px 0 0;text-wrap:pretty;overflow-wrap:anywhere}
+#lab-sheet :is(small,.small,.badge,.event,.nothing){display:block}
+#lab-sheet :is(output,.time,.event time,.mono){color:var(--aqua);font-size:11px;letter-spacing:.045em}
+#lab-sheet .inside :is(.signals,.workspace,.research-grid,.advanced-grid,.summary-strip,.device-grid,.pacer,.device-grid,.context-metrics){display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#lab-sheet .inside :is(.pacer,.pacer>*){display:block;grid-row:auto;grid-column:auto}
+#lab-sheet .inside :is(.orb-stage){position:relative}
+#lab-sheet .inside .badge {padding:0;color:#9ee5db;letter-spacing:.05em;border:none;background:none;font-size:10px;margin:4px 0}
+#lab-sheet .panel-head{justify-content:space-between}
+#lab-sheet .badge.method:empty,#lab-sheet #empty-breakdown:has(+div),#multi-bars:not([hidden])~div #empty-breakdown{display:none}
+#lab-sheet .kv{padding:5px 0;color:#d6dbee}
+#lab-sheet .kv b{font-weight:450;text-align:right}
+#lab-sheet .event{margin-top:5px;padding-top:9px;overflow-wrap:anywhere}
+#lab-sheet .event time{color:#a4f2e7;font:450 11px var(--sans);letter-spacing:.06em}
+#lab-sheet .pair button{gap:6px;padding-inline:4px}
+#lab-sheet .inside .glyph{color:#b4eee8;stroke-width:1.45}
+#lab-sheet .inside details{margin-top:9px;padding-top:6px}
+#lab-sheet .inside details summary{list-style:none;min-height:32px;display:flex;align-items:center;justify-content:space-between;color:#d6dbee;cursor:pointer;padding:0;border:none;background:none}
+#lab-sheet summary::-webkit-details-marker{display:none}
+#lab-sheet details summary:after{content:'';margin:0 5px 3px 8px;width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0}
+#lab-sheet details[open] summary:after{transform:rotate(225deg);margin-block:3px 0}
+#lab-sheet .inside details[open] summary{margin-bottom:8px}
+#lab-sheet .inside .research-actions button,#lab-sheet .context-actions button{justify-content:flex-start;flex:1 1 100%;gap:10px}
+#lab-sheet .inside :is(.research-scroll,pre,canvas){max-width:100%}
+#lab-sheet .inside :is(pre,code){text-transform:none;overflow-wrap:anywhere}
+#lab-sheet .research-cell strong{font-size:15px;line-height:1.45;font-family:var(--sans)}
+#lab-sheet .research-cell small{margin:3px 0}
+#lab-sheet .research-actions button{white-space:normal}
+#lab-sheet .inside :is(.panel,.research-grid) [hidden]{display:none!important}
+#lab-sheet #presets button{flex:1 1 40%}
+#lab-sheet .summary-strip>div{display:flex;align-items:center;gap:8px;justify-content:space-between;background:none;border:none;padding:4px 0}
+#lab-sheet .summary-strip .value{margin:0;color:var(--aqua)}
+#lab-sheet .summary-strip .small{margin:0}
+#lab-sheet #source-label{color:#d6dbee}
+#lab-sheet #playback{margin-top:10px}
+#lab-sheet #playback label{display:flex;gap:12px;align-items:center}
+#lab-sheet #view-help .notice{display:block}
+#lab-sheet #view-help .footer{font-size:11px}
+#lab-sheet #view-help .footer a{display:block}
+#lab-sheet:has(#view-explore:not([hidden])){width:min(310px,calc(100vw - 20px));padding:13px 16px 16px}
+#lab-sheet:has(#view-explore:not([hidden]))>.line{position:absolute;top:14px;right:14px;z-index:1}
+#lab-sheet:has(#view-explore:not([hidden])) h3{position:absolute;width:1px;height:1px;clip-path:inset(100%)}
+#methods-list button{width:100%;display:grid;grid-template-columns:26px minmax(90px,auto) 1fr;gap:4px;text-align:left;justify-content:stretch;min-height:43px;padding:0 4px}
+#methods-list button:not(:hover,[aria-pressed=true]){background:transparent}
+#methods-list button+button{border-top:1px solid #c6c8f51c;border-radius:0}
+#lab-sheet #methods-list svg{color:#b4eee8;width:19px;height:19px;stroke-width:1.35}
+#methods-list b{font-weight:450;letter-spacing:.1em}
+#methods-list span{color:#cacfea;letter-spacing:.045em;font-size:9.5px;white-space:normal}
+#methods-list button:first-child{width:calc(100% - 32px)}
+#labstage{position:absolute;inset:max(88px,calc(env(safe-area-inset-top) + 64px)) 16px calc(164px + env(safe-area-inset-bottom));display:flex;align-items:center;flex-direction:column;justify-content:safe center;overflow-y:auto;text-align:center;gap:11px;scrollbar-width:thin}
+#labstage>*{width:min(810px,100%);flex:none}
+#labstage #multivariate-replay{background:none;margin:0;padding:0;border:0;box-shadow:none}
+#labstage #multivariate-replay .multi-head{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
+#labstage #multi-heading,#labstage #multi-label,#labstage #multi-status,#labstage #multi-cursor-label,#labstage #legend span{font:450 11px/1.55 var(--sans);text-transform:uppercase;letter-spacing:.12em;color:#dee1fa;text-align:center}
+#labstage #multi-heading{font-size:13px;letter-spacing:.22em;margin:0}
+#labstage #lab-interval {margin:8px auto 0;max-width:450px}
+#labstage #multi-status{font-size:10.5px;letter-spacing:.08em;margin:8px 0 0;color:#c1c8e1}
+#labstage #multi-value{color:#ececff;text-shadow:0 0 48px #b4a6ff4a;font:300 clamp(47px,min(9.2vh,9vw),96px)/1.01 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.045em;text-align:center}
+#labstage #multi-label{max-width:420px;margin:9px auto 0;color:#c4c1ff}
+#labstage :is(#timeline,.chart-wrap){background:none;border:0;margin:0;padding:0;overflow:hidden;min-width:0}
+#labstage .timeline-chart {display:block;width:100%;min-width:0;height:clamp(105px,21vh,210px)}
+#labstage .timeline-chart text{font-family:var(--sans);font-size:13px;fill:#c9d6e7}
+#labstage .timeline-chart path{filter:drop-shadow(0 0 4px #9fc3ff66)}
+#labstage .chart-key{justify-content:center;gap:8px 24px;margin:0;flex-wrap:wrap}
+#labstage #legend span{font-size:10px;letter-spacing:.07em}
+#labstage .multi-actions{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px auto}
+#labstage .multi-actions button{font-size:11px;font-weight:450;letter-spacing:.07em;border-radius:7px;background:#d8d9ff14;box-shadow:inset 0 0 0 1px #d8d9ff24}
+#labstage .multi-actions button:hover{background:#ced5ff45}
+#labstage #multi-cursor-label{display:block;max-width:min(480px,95%);margin:20px auto 0}
+#labstage #multi-cursor{display:block;width:100%;margin:4px 0}
+#sky.external :is(#curve,#legend,#bottom),#sky.external #menu button:disabled{display:none}
+#sky.external #labstage{bottom:72px}
+#sky #message.show{position:absolute;z-index:8;left:50%;transform:translateX(-50%);bottom:158px;max-width:min(440px,94vw);width:max-content;backdrop-filter:blur(12px);background:#101731d9;border:1px solid var(--edge);border-radius:12px;line-height:1.5;font-size:13px;pointer-events:none}
+.in-lab dialog{position:fixed;inset:0;margin:auto;background:#0e152add;max-width:calc(100vw - 22px);width:min(440px,calc(100vw - 22px));max-height:calc(100dvh - 28px);overflow:auto;padding:22px;text-transform:uppercase}
+.in-lab dialog::backdrop{background:#080b1a63;backdrop-filter:blur(4px)}
+.in-lab dialog input,.in-lab dialog textarea,.in-lab dialog select{background:#d8d9ff12;border-radius:7px;min-height:37px;border:1px solid #cedaff1a;font:400 14px var(--sans)}
+.in-lab dialog form label{display:block;margin:10px 0 4px}
+.in-lab dialog h2{margin-bottom:14px}
+.in-lab dialog button{white-space:normal}
+.in-lab #device-dialog{width:min(440px,calc(100vw - 22px));border:1px solid #e4ebff26;border-radius:18px;background:#0c1225dc}
+.in-lab #device-dialog .device-choices button{border:0;border-radius:7px}
+#sky .inside .advanced-grid .panel:last-child{grid-column:auto}
+#sky #signals .metric-row {font-size:14px}
+#sky #signals h3 {font-size:11px}
+#sky #signals .signal svg{max-height:48px}
+#sky #view-compare .gauge {margin:auto}
+#sky .inside #advanced>summary,#sky .inside #research-lenses>summary {display:none}
+#sky .inside :is(#advanced,#research-lenses) {margin:0;border:0}
+#lab-sheet .inside .pacer :is(.row,.orb-stage){margin:10px auto}
+#lab-sheet .inside .pacer .panel-head {display:none}
+#sky #lab-sheet .inside .pacer {display:block!important}
+#lab-sheet .inside .pacer .orb-text>strong{font-size:13px}
+@media(hover:hover){
+ #menu button:not(:hover,:focus-visible,[aria-expanded=true]),#dock:not(:hover,:focus-within),#track:not(:hover,:focus-within){opacity:.6}
+ #lab-sheet:not(:hover,:focus-within){background-color:#070d1e4d;opacity:.54;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+}
+@media(min-width:1020px){#sky.has-tool #labstage{left:calc(370px + min(3.3vw,52px));right:32px}}
+@media(max-width:1260px){#lab-sheet{top:78px;max-height:calc(100dvh - 242px - env(safe-area-inset-bottom))}}
+@media(max-width:1019px){
+ #cap{padding:18px 22px}
+ #menu{gap:5px}
+ #menu button,#menu #demo-button{padding:0 8px}
+ #sky.has-tool #labstage{opacity:.36;pointer-events:none}
+ #sky.has-tool #lab-sheet{opacity:1;background:#090f21ba;backdrop-filter:blur(12px)}
+}
+@media(max-width:860px){#menu button span{display:none}#menu button,#menu #demo-button{padding:0;width:36px}}
+@media(max-width:740px){
+ #lab-sheet{left:10px;width:min(340px,calc(100vw - 20px));top:max(60px,calc(46px + env(safe-area-inset-top)));max-height:calc(100dvh - 223px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}
+ #cap{padding:max(10px,env(safe-area-inset-top)) 10px;gap:6px}
+ #cap .signature{font-size:12px;letter-spacing:.095em}
+ #cap .signature svg{width:27px;height:27px}
+ #labstage{top:max(65px,calc(55px + env(safe-area-inset-top)));gap:7px}
+ #labstage .timeline-chart text {font-size:18px}
+ #labstage .chart-key{gap:8px}
+ #labstage .multi-actions{flex-wrap:wrap}
+ #labstage #legend span{font-size:9px}
+ #labstage #multi-status{font-size:10px}
+}
+@media(max-width:595px){
+ #dock{padding:5px;gap:1px}#dock i{margin:0 1px}
+ #dock button{gap:5px;padding:9px 0}
+ #dock button svg{width:19px;height:19px}
+ #bottom{bottom:max(12px,env(safe-area-inset-bottom))}
+ #labstage{bottom:calc(138px + env(safe-area-inset-bottom))}
+ #labstage .timeline-chart text{font-size:23px}
+ #labstage #legend span:nth-child(2){width:100%;order:3;justify-content:center}
+ #lab-sheet{max-height:calc(100dvh - 194px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}
+ #cap .signature{gap:6px}
+}
+@media(max-width:405px){
+ #lab-sheet{padding:13px 15px 12px}
+ #dock i{display:none}
+ #dock button{font-size:clamp(8px,2.24vw,9px);min-width:0}
+ #menu{gap:2px}#menu button,#menu #demo-button{width:32px}
+ #cap .signature{font-size:10px}
+ #labstage .timeline-chart text{font-size:25px}
+}
+@media(max-height:540px){
+ #lab-sheet{top:8px;max-height:calc(100dvh - 16px);background:#090f21df}
+ #cap{padding:5px 10px}
+ #bottom{gap:3px;bottom:6px}
+ #dock{padding:2px 6px}
+ #dock button{flex-direction:row;gap:4px;font-size:9px}
+ #dock button svg{width:15px;height:15px}
+ #labstage{top:50px;bottom:96px}
+ #labstage #multi-value{font-size:36px}
+ #labstage .timeline-chart{height:95px}
+}
+@media(prefers-contrast:more){#sky #lab-sheet:not([hidden]),#sky #menu button,#sky #dock,#sky #track{opacity:1;background-color:#10162af5}}
+@media(prefers-reduced-motion:reduce){#sky *{transition:none!important}}
+#bottom #dock{text-transform:none}
+#dock button,#lab-sheet button{line-height:normal}
+#lab-sheet .pair button{padding-inline:9px;gap:7px}
+#lab-sheet .pair{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:1px}
+#lab-sheet .inside .events{max-height:none;overflow:visible}
+#lab-sheet .inside .event{line-height:1.5}
+#lab-sheet .inside .event time{display:inline-block;min-width:56px;margin-right:6px}
+#lab-sheet .inside .event:first-child{border-top:0}
+#lab-sheet .inside .event{padding:7px 0}
+#lab-sheet .inside .index-layout{display:block;max-width:100%}
+#lab-sheet .inside .primary-panel .panel-head{display:none}
+#lab-sheet .inside .reading .value{font-size:36px;line-height:1}
+#lab-sheet .inside .reading small{display:inline}
+#lab-sheet .inside .reading .tier{font-size:10px;line-height:1.3;margin:7px 0}
+#lab-sheet .inside .index-copy{margin-top:16px}
+#lab-sheet .inside .pacer .orb-stage{display:grid;position:relative;place-items:center;width:100%;height:188px}
+#lab-sheet .inside .pacer .orb-text{position:absolute;inset:auto;text-align:center}
+#lab-sheet .inside .pacer .pacer-controls{display:flex;gap:9px;justify-content:center;align-items:center}
+#lab-sheet .pacer-controls button{flex:0 0 auto;min-width:67px}
+#lab-sheet .inside .pacer .pacer-controls .small{margin:0}
+#lab-sheet .inside .pacer .orb-text span{font-family:var(--sans);font-size:10px}
+#lab-sheet .inside #quality-body .kv b{flex:none;max-width:45%}
+#lab-sheet .inside #quality-body .kv{align-items:baseline}
+#lab-sheet #view-research .research-cell{padding-block:12px}
+#lab-sheet #view-research .research-scroll{overflow-x:auto}
+#sky #labstage svg.timeline-chart{height:auto;aspect-ratio:auto;width:100%;max-width:100%;overflow:visible}
+#sky #labstage svg.timeline-chart text{font-size:11px;letter-spacing:.025em}
+#sky #labstage #timeline{height:auto;max-height:none;min-height:0}
+#lab-sheet .inside #device-preview .device-readings{grid-template-columns:minmax(0,1fr)}
+#lab-sheet .inside #multi-bars .multi-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 54px;gap:7px}
+#lab-sheet .inside .footnote{margin:13px 0 0}
+@media(min-width:1300px){#sky.has-tool #labstage{left:16px;right:16px}#sky #labstage>*{width:min(810px,calc(100vw - 820px))}}
+@media(max-width:405px){#lab-sheet .pair button{padding-inline:4px;gap:5px;font-size:10.5px}}
+@media(max-width:348px){#lab-sheet .pair button{flex-direction:column;gap:4px}}
+@media(max-height:620px){#sky #labstage svg.timeline-chart{max-height:124px}}
+#sky #lab-sheet .inside details .small strong{font-size:13px}
+#lab-sheet .inside #signals h3{font-size:11px}
+#lab-sheet .inside #advanced .panel:last-child{grid-column:1}
+
+#lab-sheet .pair button{line-height:normal}#lab-sheet .inside .multi-row{font-size:11px;letter-spacing:.045em}
+#lab-sheet .inside #context-body .source-select{width:100%}
+
+body.signal-lab.in-lab[data-mode] dialog button,body.signal-lab.in-lab[data-mode] #device-dialog .device-choices button{font:450 11px var(--sans);letter-spacing:.07em;min-height:36px;padding:0 9px;border:0;background:transparent;border-radius:7px;color:var(--milk);box-shadow:none}
+body.signal-lab.in-lab[data-mode] dialog button.primary{background:#d8d9ff26;box-shadow:inset 0 0 0 1px #d8d9ff33;color:var(--milk)}
+body.signal-lab.in-lab[data-mode] dialog button:hover{background:#ced5ff45}
+#sky #labstage #timeline {overflow:visible;text-align:left;font:450 11px/1.4 var(--sans);font-variant-numeric:tabular-nums;cursor:crosshair}
+#timeline .track-block{position:relative}
+#timeline .track-block+.track-block{margin-top:14px}
+#timeline .track-name{display:flex;align-items:baseline;justify-content:space-between;color:var(--muted);gap:6px;font-size:11px;margin-bottom:5px}
+#timeline .track-name span:first-child {font-size:11px;color:var(--tint);font-weight:450}
+#timeline .track-name strong {color:var(--milk);font-size:11px;font-weight:450}
+#timeline .wave-trace{display:block;width:100%;height:auto;overflow:visible}
+#timeline .trace-data{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--tint) 38%,transparent))}
+#timeline .ticks {display:flex;justify-content:space-between;margin-top:7px;color:#bcc5df;font-size:11px}
+#timeline .ruler{position:relative;margin-bottom:2px;height:29px}
+#timeline .ruler time{position:absolute;top:0;transform:translateX(-50%);left:clamp(26px,var(--cursor),calc(100% - 26px));font-weight:450;padding:3px 9px;border-radius:6px;background:#d0d4ff20;color:#f1f1ff}
+#timeline .ruler:after{content:'';position:absolute;left:var(--cursor);bottom:0;width:5px;height:5px;transform:translateX(-50%) rotate(45deg);background:#dddfff}
+#sky #labstage #legend{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 19px}
+#sky #labstage #legend span{color:#b9c3de;font:450 10.5px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+#legend span:before{content:'';display:inline-block}
+#legend .key-flag:before{width:7px;height:7px;background:#8eebda;transform:rotate(45deg);border-radius:1px}
+#legend .key-gap:before{width:13px;height:11px;background:repeating-linear-gradient(-45deg,transparent 0 2px,#b8c7ea88 2px 3px)}
+#legend .key-cut:before{width:17px;border-top:1px dashed #ffcf94}
+#sky #labstage #file-actions button {background:transparent;box-shadow:none;color:#cfcee6}
+#sky #labstage #file-actions button:hover{background:#edf2ff12}
+#sky #labstage #file-actions .glyph{color:#bee8ee}
+
+#night{transition:opacity .55s}
+#sky #labstage{gap:clamp(10px,1.65vh,20px);padding-inline:6px}
+#sky #labstage .multi-head{gap:5px}
+#sky #labstage #multi-heading{font-size:12px;letter-spacing:.12em;font-weight:550;color:#ebefff}
+#sky #labstage #multi-status{margin:6px 0 0;font-size:11px;letter-spacing:.07em;max-width:none}
+#sky #labstage #multi-label{position:absolute;clip-path:inset(50%);height:1px;width:1px;white-space:nowrap;overflow:hidden}
+#sky #labstage #meter{--size:clamp(122px,calc(54vh - 250px),262px);position:relative;height:calc(var(--size) * .835);width:var(--size);display:grid;place-items:center;isolation:isolate}
+#sky.external #labstage #meter{--size:min(35vh,70vw,315px)}
+#sky #labstage #ring{position:absolute;inset:0;width:100%;height:auto;aspect-ratio:1;pointer-events:none;z-index:-1}
+#sky #labstage #multi-value{position:absolute;top:60%;left:50%;transform:translate(-50%,-50%);font:450 calc(var(--size) * .212)/1 var(--sans);color:var(--milk);letter-spacing:0;font-variant-numeric:tabular-nums}
+#sky #labstage #reading-caption{position:absolute;top:90%;width:160px;left:50%;transform:translate(-50%,-50%);font:450 10.5px/1.35 var(--sans);letter-spacing:.07em;color:#ffd9aa;text-transform:uppercase}
+#sky #labstage #reading-caption:empty{display:none}
+#sky #labstage #timeline,#sky #labstage #legend,#sky #labstage #multi-cursor-label,#sky #timeline :is(span,strong,time){font-family:var(--sans);font-weight:450;font-variant-numeric:tabular-nums;letter-spacing:.07em;text-transform:uppercase}
+#sky #labstage #legend{justify-content:center;gap:clamp(10px,3.6vw,32px);flex-wrap:nowrap}
+#sky #labstage #legend span{width:auto;order:unset;white-space:nowrap}
+#sky #labstage #timeline .track-name{margin-bottom:7px}
+#sky #labstage #timeline .track-name strong{color:var(--tint)}
+#sky #labstage #file-actions .multi-actions{margin:0}
+#sky #labstage #file-actions button{padding-inline:12px}
+#sky #labstage #file-actions button:focus-visible{outline:2px solid var(--aqua)}
+#sky #lab-sheet .inside :is(h2,h3,summary,label,button,select,output,.kv,.mono,.badge,.value,.small,.event,span,strong,b,small,.tier,time),.in-lab dialog :is(h2,h3,label,select,button,summary,small,span,strong,b){font-family:var(--sans);text-transform:uppercase;font-style:normal}
+#sky #lab-sheet .inside :is(.kv,.event,output,.badge,time,.small,.tier,b,strong,.value,small,span){font-weight:450;letter-spacing:.07em;font-variant-numeric:tabular-nums}
+#sky #lab-sheet .inside .eyebrow,#plain-heading{display:none}
+#sky #coverage{font:450 11px/1.55 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#c7cce5;margin-bottom:12px}
+#sky #coverage:empty{display:none}
+#sky #lab-sheet .inside :is(.reading .value,.research-cell strong){font-size:14px}
+#sky #lab-sheet .inside #quality-body .kv{font-size:10.5px}
+#sky #lab-sheet .inside :is(.panel-head,.context-metrics){gap:5px}
+#sky #lab-sheet .inside .events .event{overflow-wrap:anywhere}
+#sky #lab-sheet .inside .panel-head h3{margin:0}
+#sky #timeline .ruler{display:none}
+@media(max-width:595px){
+ #sky #labstage #legend span{font-size:10px;gap:6px}
+ #sky #labstage #legend{gap:13px}
+ #sky #labstage #file-actions .multi-actions{flex-wrap:wrap}
+}
+@media(max-width:360px){#sky #labstage #legend span{font-size:9px;gap:4px}#sky #labstage #legend{gap:10px}}
+@media(max-height:805px){
+ #sky #labstage{gap:9px;bottom:calc(145px + env(safe-area-inset-bottom))}
+ #timeline .track-block+.track-block{margin-top:9px}
+ #sky #bottom{bottom:max(8px,env(safe-area-inset-bottom));gap:5px}
+}
+@media(max-height:718px){
+ #sky #labstage{gap:8px;bottom:calc(133px + env(safe-area-inset-bottom))}
+ #sky #labstage #multivariate-replay .multi-head{gap:3px}
+ #sky #labstage #multi-status{margin-top:2px}
+ #sky #labstage #reading-caption{top:97%;font-size:10px}
+ #sky #labstage #meter{--size:118px}
+}
+@media(max-height:632px){
+ #sky #labstage{gap:6px;top:56px}
+ #sky #labstage #meter{--size:94px}
+ #sky #labstage #timeline .track-name{margin-bottom:2px}
+ #sky #labstage #reading-caption{top:97%;font-size:9px}
+}
+@media(max-height:540px){#sky #labstage{bottom:94px}}
+@media(prefers-reduced-motion:reduce){#night{transition:none}}
+
+#sky #lab-sheet .inside span.units,#sky #lab-sheet .inside .unit-symbol,#sky #lab-sheet .inside .event .marker-text{text-transform:none;letter-spacing:inherit;color:inherit}
+#sky #labstage .no-reading #reading-caption{top:87%;width:104px;max-width:54%;text-wrap:balance}
+@media(max-height:718px){#sky #labstage .no-reading #reading-caption{top:96%;font-size:9px;line-height:1.15}}
+@media(max-height:632px){#sky #labstage .no-reading #reading-caption{top:99%;max-width:80%}}
+
+body.in-lab #hume-form input[name=origin]{display:block;width:100%;padding:6px 10px;letter-spacing:normal;text-transform:none}
+body.in-lab #device-dialog .device-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:16px 0;border:1px solid #d8d9ff26;border-radius:10px;padding:4px}
+body.signal-lab.in-lab[data-mode] #device-dialog .device-choices button[aria-pressed=true]{background:#d8d9ff21;color:#c5edff}
+body.in-lab #device-dialog .device-kicker{display:none}
+body.in-lab #device-dialog .device-body h3{font-size:12px;letter-spacing:.12em}
+body.in-lab #device-dialog .device-body p,body.in-lab #device-dialog .device-body li{font-size:11px;line-height:1.55}
+body.in-lab #device-dialog .device-head h2{font-size:12px;letter-spacing:.12em}
+body.in-lab #device-dialog .device-body .device-actions{gap:6px;display:flex;flex-wrap:wrap}
+body.in-lab #device-dialog .device-body .device-actions button{flex:1;white-space:normal}
+body.in-lab #device-dialog .device-choices button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:400px){body.signal-lab.in-lab[data-mode] #device-dialog .device-choices button{font-size:10px;letter-spacing:.045em;padding:3px}}
+
+body.signal-lab.in-lab[data-mode] #device-dialog{padding:16px 21px;overflow:auto;max-height:calc(100dvh - 28px);background:#0d1429f2;box-shadow:0 15px 40px #02071721;border-radius:18px}
+body.signal-lab.in-lab[data-mode] #device-dialog .device-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0;border:0}
+body.signal-lab.in-lab[data-mode] #device-dialog .device-head h2{margin:0}
+body.signal-lab.in-lab[data-mode] #device-dialog #device-close{width:32px;min-width:32px;min-height:32px;height:32px;flex:none;font:400 20px/1 var(--sans);box-shadow:none;padding:0;color:var(--muted);border:0;border-radius:7px;background:transparent}
+body.signal-lab.in-lab[data-mode] #device-dialog #device-close:hover{background:#d8d9ff21}
+body.signal-lab.in-lab[data-mode] #device-dialog .device-body{padding:6px 0 0}
+body.signal-lab.in-lab[data-mode] #device-dialog .device-body :is(button,summary){font:450 11px/1.45 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+body.signal-lab.in-lab[data-mode] #device-dialog .device-body .device-actions button{min-width:0;padding:8px 6px;min-height:37px;box-shadow:inset 0 0 0 1px #d8d9ff24;color:var(--milk);background:#d8d9ff0a;border:0;border-radius:7px}
+body.signal-lab.in-lab[data-mode] #device-dialog .device-body .device-actions button.device-primary{background:#d8d9ff21}
+body.signal-lab.in-lab[data-mode] #device-dialog .device-body .device-actions button:hover{background:#ced5ff45}
+body.signal-lab.in-lab[data-mode] #device-dialog .device-body summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+body.signal-lab.in-lab[data-mode] #device-dialog .device-body summary:after{content:'';margin:0 5px 3px 8px;width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0}
+body.signal-lab.in-lab[data-mode] #device-dialog .device-body details[open] summary:after{transform:rotate(225deg)}
+body.signal-lab.in-lab[data-mode] #hume-form :is(select,input){font:450 12px/1.35 var(--sans);letter-spacing:.04em;min-width:0;max-width:100%}
+@media(max-width:380px){body.signal-lab.in-lab[data-mode] #device-dialog{padding:12px 15px}body.signal-lab.in-lab[data-mode] #device-dialog .device-body .device-actions button{font-size:10px;letter-spacing:.055em}}
+
+</style>
+<script>
+(() => {
+ "use strict";
+ const q=id=>document.getElementById(id), one=s=>document.querySelector(s);
+ const ui=document.createElement('div');
+ ui.id='sky';
+ const paths={
+  x:'M6 6l12 12M18 6 6 18', back:'m15 5-7 7 7 7',
+  record:'M3 7h5m4 0h9M3 17h9m4 0h5 M12 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M16 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  wave:'M2 12h5l3-8 4 16 3-8h5', note:'M6 21V4m0 1Q10 1 14 4T21 4v10q-3 2-7 0T6 15',
+  watch:'M8 6 9 2h6l1 4m0 12-1 4H9l-1-4M9 6h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3M9 12h6',
+  explore:'M21.5 12A9.5 9.5 0 1 1 2.5 12 9.5 9.5 0 0 1 21.5 12M16.6 7.4l-2.9 6.3-6.3 2.9 2.9-6.3ZM10.3 10.3l3.4 3.4',
+  pace:'M2 12C5 1 9 1 12 12s7 11 10 0M2 12c3 11 7 11 10 0s7-11 10 0',
+  open:'M2 18V5h7l3 3h8v3M2 19l3-8h17l-3 8z',
+  save:'M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5',demo:'M6 4l13 8-13 8Z',
+  info:'M21.5 12A9.5 9.5 0 1 1 2.5 12 9.5 9.5 0 0 1 21.5 12M12 11v6M12 7v.5',
+  input:'M2 10v4m4-9v14m4-17v20m4-15v10m4-13v16m4-11v6',
+  trace:'M3 4v16h18M6 14l5-6 4 3 6-8',
+  orbit:'M4 12c0-5 6-10 12-9s5 8 1 13C8 26-1 20 4 12Zm0-5c3-6 14 2 16 8S11 23 5 14Q1 9 4 7Z',
+  bars:'M4 6h14M4 12h8M4 18h17', heart:'M12 21 4 13C-3 5 7 0 12 7c5-7 15-2 8 6Z',
+  moon:'M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z', pen:'M12 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M15 6l3 3m-9 6 1-4L19 2l3 3-9 9-4 1Z'
+ };
+ const icon=key=>`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[key]}"/></svg>`;
+ const tools=[
+ ['session','record','Session'],['signals','wave','Signals'],['moments','note','Moments'],
+ ['daily','watch','Daily'],['explore','explore','Explore'],['pace','pace','Pace']];
+ const methods=[['research','orbit','Research','Time series'],['advanced','trace','Methods','Trends'],['compare','bars','Compare','Directional shift'],['details','input','Reactivity','Contributions']];
+ const button=(k,i,title)=>`<button id="show-${k}" type="button" aria-expanded="false" aria-controls="lab-sheet" data-tool="${k}">${icon(i)}<span>${title}</span></button>`;
+ ui.innerHTML=`<canvas aria-hidden="true" id="night"></canvas>
+   <header id="cap"><a class="signature" href="Autonomic_Telemetry_Console.html" aria-label="Autonomic · Work and Rest">
+    <svg viewBox="0 0 40 40" fill="none" stroke-width="1.1" aria-hidden="true">${Array.from({length:9},(_,i)=>'<ellipse cx="20" cy="20" rx="18" ry="9" transform="rotate('+i*20+' 20 20)" stroke="'+['#a8f1ff','#c5b5ff','#f2b995'][Math.floor(i/3)]+'"/>').join('')}</svg>
+    <span>Autonomic</span></a><nav id="menu" aria-label="Files and devices">${button('help','info','Guide')}</nav></header>
+   <main id="labstage" tabindex="-1"><div id="read"></div><div id="curve"></div><div id="legend"></div><div id="file-actions"></div></main>
+   <aside id="lab-sheet" aria-labelledby="tool-title" hidden>
+     <div class="line"><button type="button" id="go-back" aria-label="Back to Explore" hidden>${icon('back')}</button>
+      <h3 id="tool-title"></h3><button type="button" id="close-tool" class="cross" aria-label="Close panel">${icon('x')}</button></div>
+     <div class="inside"></div>
+   </aside>
+   <footer id="bottom">
+    <div id="track"></div><nav id="dock" aria-label="Recording tools">${tools.map((row,i)=>(i===3?'<i></i>':'')+button(...row)).join('')}</nav>
+   </footer>`;
+ document.body.append(ui);
+ const mount=(dest,...nodes)=>{for(const n of nodes)(typeof dest==='string'?q(dest):dest).append(typeof n==='string'?q(n):n)};
+ const sheet=q('lab-sheet'), shelf=sheet.querySelector('.inside'), holders={}, labels={};
+ const slot=(name,title,...nodes)=>{
+   let el=document.createElement('div');el.id='view-'+name;el.hidden=true;shelf.append(el);holders[name]=el;labels[name]=title;
+   mount(el,...nodes);return el;
+ };
+ const piece=(html)=>{let e=document.createElement('div');e.innerHTML=html;return e};
+ const label=(id,code,name)=>{
+   let b=q(id);b.setAttribute('aria-label',name); b.title=name;
+   b.innerHTML=icon(code)+'<span>'+name+'</span>';return b
+ };
+ for(let [id,code,name] of [['connect-devices','input','Inputs'],['demo-button','demo','Explore demo'],['import-button','open','Open recording'],['export-button','save','Export JSON']]){
+    const b=label(id,code,name);q('menu').insertBefore(b,q('show-help'))
+ }
+ q('show-help').setAttribute('aria-label','Guide');
+ one('.skip').href='#labstage';
+ mount('read','multivariate-replay');
+ const moveActions=one('#multivariate-replay .multi-actions');
+ mount('curve','timeline');q('legend').innerHTML='<span class="key-flag">Markers</span><span class="key-gap">Gaps</span><span class="key-cut">Threshold 3</span>';
+ const brief=document.createElement('div');brief.id='reading-caption';q('multi-value').after(brief);
+
+ const dial=q('multi-value').parentElement;
+ dial.id='meter';
+ const ring=document.createElement('canvas');
+ ring.id='ring';ring.setAttribute('aria-hidden','true');dial.prepend(ring);
+ const tau=2*Math.PI, start=0.74*Math.PI, span=1.52*Math.PI;
+ const ringCtx=ring.getContext('2d');let lastArc='';
+ function drawRing(score){
+   const size=ring.clientWidth;if(!size||!ringCtx)return;
+   const key=[size,devicePixelRatio,score].join('|');
+   if(lastArc===key)return;lastArc=key;
+   const px=Math.ceil(size*Math.min(3,devicePixelRatio||1));ring.width=ring.height=px;
+   const g=ringCtx;g.setTransform(px/240,0,0,px/240,px/2,px/2);
+   const value=Number.isFinite(score)?score/100:null,edge=start+span*(value||0);
+   const wash=g.createLinearGradient(-84,3,83,0);
+   wash.addColorStop(0,'#7fede7');wash.addColorStop(.48,'#a6c4ff');wash.addColorStop(.78,'#d5acff');wash.addColorStop(1,'#ffcca2');
+   const arc=(r,a,b,c,l,k)=>{g.globalAlpha=k;g.beginPath();g.arc(0,0,r,a,b);g.strokeStyle=c;g.lineWidth=l;g.stroke()};
+   g.lineCap='round';
+   arc(86,start+(value===null ? .18 : 0),start+span-(value===null ? .18 : 0),'#b9bfe8',1.1,.28);
+   for(let i=0;i<=50;i++){
+     if(value===null&&(i<2||i>48))continue;
+     let a=start+span*i/50,r=i%5===0?99:94;
+     g.globalAlpha=i%5===0?.72:.31;g.beginPath();g.moveTo(91*Math.cos(a),91*Math.sin(a));g.lineTo(r*Math.cos(a),r*Math.sin(a));g.strokeStyle='#c1d5fa';g.lineWidth=1;g.stroke()
+   }
+   if(value===null)return;
+   g.globalCompositeOperation='lighter';
+   for(let i=0;i<39;i++){
+     const t=i/38;
+     g.globalAlpha=.08+.08*Math.pow(Math.sin(t*Math.PI),3);g.beginPath();
+     for(let j=0;j<=200;j++){
+       let u=j/200,a=start+span*u;
+       let q=Math.sin(Math.PI*u),w=2.4+7*q+6*Math.exp(-Math.pow((u-value)*7,2));
+       let r=74+w*(.51*Math.sin(a*3.1+3.95*t+value*.9)+.4*Math.cos(a*6.8-5.9*t-value*2.3)-.39*t)*q;
+       g.lineTo(r*Math.cos(a),r*Math.sin(a))
+     }
+     g.lineWidth=.76;g.strokeStyle=wash;g.stroke();
+   }
+   g.shadowBlur=px*.045;g.shadowColor='#968cff';if(value>0)arc(86,start,edge,wash,2.15,.89);
+   const x=86*Math.cos(edge),y=86*Math.sin(edge);
+   let halo=g.createRadialGradient(x,y,0,x,y,16);halo.addColorStop(0,'#edffff');halo.addColorStop(.2,'#b9edffc2');halo.addColorStop(1,'#a9caff00');
+   g.globalAlpha=.95;g.fillStyle=halo;g.fillRect(x-16,y-16,32,32);
+   g.beginPath();g.arc(x,y,3.5,0,tau);g.fillStyle='#fcfbff';g.fill();
+ }
+ const coverage=piece('');coverage.id='coverage';
+ const refreshArc=()=>drawRing(Number(q('multi-value').textContent));
+ new ResizeObserver(refreshArc).observe(dial);
+ function status(){
+   const source=q('multi-status'), parts=source.textContent.split(' · ');
+   if(parts.length>=3){
+     coverage.textContent=parts.slice(3).join(' · ');
+     source.textContent=parts.filter((part,i)=>i===0||i===2||i===1&&part==='Session').join(' · ');
+   }
+   refreshArc();
+   let num=q('multi-value'), label=q('multi-label'),desc=label.textContent.trim();
+   let paused=num.textContent==='—';
+   q('read').classList.toggle('no-reading',paused);
+   brief.textContent=paused?(/movement/i.test(desc)?'Motion excluded':/reference|baseline/i.test(desc)?'Baseline':'Unavailable'):'';
+   num.setAttribute('aria-label',paused?desc:num.textContent+' out of 100');
+   q('read').setAttribute('aria-label',desc);
+   let t=+num.textContent;
+   q('night').style.opacity=Number.isFinite(t)?String(.67+.33*t/100):'.52';
+ }
+ new MutationObserver(status).observe(q('multi-label'),{childList:true,subtree:true,characterData:true});status();
+ let toastTimer;
+ new MutationObserver(()=>{let m=q('message');if(m.classList.contains('show')&&/^(Session opened|Exported |Health context loaded)/.test(m.textContent)){clearTimeout(toastTimer);toastTimer=setTimeout(()=>m.classList.remove('show'),4200)}}).observe(q('message'),{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ mount('file-actions',moveActions);
+ mount('track','play-button','seek','elapsed');
+ q('seek').setAttribute('aria-label','Recording time');
+ q('multi-open').setAttribute('aria-label','Open session');
+ q('multi-open').innerHTML=icon('open')+'Open session';
+ q('multi-recording').textContent='Follow recording';q('multi-cursor-label').firstChild.textContent='Session frame';
+ const view=slot('session','Session','source-badge','source-label',piece('<div class="line" id="playback"></div>'),'presets','session-summary',one('#signal-timeline .footnote'));
+ mount('playback',one('label[for=speed]'),'restart-button');
+ q('session-summary').setAttribute('aria-label','Session summary');
+ slot('signals','Signals','signals');
+ const markers=one('#custom-marker').parentNode;
+ markers.removeAttribute('style');markers.className='pair';
+ markers.querySelector('span').remove();
+ markers.querySelector('[data-marker=Rest]').innerHTML=icon('moon')+'Rest';
+ markers.querySelector('[data-marker=Movement]').innerHTML=icon('wave')+'Movement';
+ q('custom-marker').innerHTML=icon('pen')+'Note';
+ slot('moments','Moments','quality-body',piece('<div class="line split"><h3>Markers</h3><output id="mark-clock"></output></div>'),markers,'events',
+   piece('<small>Markers record observations only.</small>'));
+ q('hume-button').setAttribute('aria-label','Add reading');one('#hume-form button[type=submit]')?.setAttribute('aria-label','Save reading');q('hume-button').innerHTML=icon('watch')+'Add reading';
+ q('health-button').innerHTML=icon('heart')+'Open Health XML';
+ const devices=one('.more-device'),how=piece('<details><summary>File formats</summary></details>');
+ how.firstChild.append(devices);devices.querySelector('.eyebrow').remove();
+ slot('daily','Daily','context-badge','context-body',one('.context-actions'),one('[aria-labelledby=context-heading] .footnote'),how);
+ const listing=piece(methods.map(([id,i,t,d])=>`<button type="button" data-child="${id}">${icon(i)}<b>${t}</b><span>${d}</span></button>`).join(''));
+ listing.id='methods-list';slot('explore','Explore',listing);
+ const titles=Object.fromEntries(methods.map(([id,i,t])=>[id,t]));
+ slot('advanced','Methods','advanced');slot('research','Research','research-lenses');
+ slot('compare','Compare','signal-index');
+ slot('details','Reactivity',coverage,'multi-bars','multi-analysis',piece('<small id="empty-breakdown">Optical response</small>'));
+ slot('pace','Pace',one('.practice-workspace .pacer'));
+ slot('preview','Device preview','device-preview');
+ slot('help','Guide',one('.notice'),piece('<p>Reactivity shows change from baseline on a 0–100 scale. A dash means no reading. Open session loads a Work or Rest export. Open recording loads a session CSV or JSON file.</p>'),one('.lab-intro p:last-child'),one('.footer'));
+ 
+ one('#view-help .footer p:last-child').textContent='Experimental estimates for education. Not a medical device.';
+ for(const id of ['signals','signal-index','advanced']){q(id).removeAttribute('data-page');q(id).hidden=false}
+ const old=one('.wrap');old.hidden=true;old.setAttribute('inert','');
+ mount(ui,'message');
+ let last=null,tool=null;
+ 
+ function select(key,focus=true){
+   tool=key;
+   const child=key in titles;
+   Object.entries(holders).forEach(([name,node])=>node.hidden=name!==key);
+   ui.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-expanded',String(b.dataset.tool===(child?'explore':key))));
+   sheet.hidden=!key;
+   ui.classList.toggle('has-tool',!!key);
+   if(!key){if(focus&&last&&!last.disabled)last.focus({preventScroll:true});return}
+   q('tool-title').textContent=labels[key];q('go-back').hidden=!child;
+   if(key==='research'||key==='advanced')q(key==='research'?'research-lenses':'advanced').open=true;
+   shelf.scrollTop=0;
+   if(focus)(child?q('go-back'):q('close-tool')).focus({preventScroll:true});
+ }
+ ui.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    let a=b.dataset.tool;if(a){last=b;select(a===tool?null:a)}
+    if(b.dataset.child)select(b.dataset.child);
+ });
+ q('go-back').onclick=()=>{const prev=tool;select('explore',false);listing.querySelector('[data-child="'+prev+'"]').focus()};
+ q('close-tool').onclick=()=>select(null);
+ document.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&tool&&!one('dialog[open]')){e.preventDefault();select(null)}
+ });
+ const current=()=>{let v=q('seek');v.style.setProperty('--pct',(100*Number(v.value)/Math.max(1,Number(v.max)))+'%');
+    q('mark-clock').textContent=q('elapsed').textContent.split('/')[0].trim();
+    for(const b of q('presets').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.seek===v.value));
+ };
+ window.addEventListener('telemetry:cursor',current);current();
+ const external=()=>{
+   const ext=!q('multi-cursor-label').hidden;ui.classList.toggle('external',ext);
+   if(ext){if(q('play-button').textContent==='Pause')q('play-button').click();if(tool&&tool!=='help')select(null,false)}
+   for(let id of ['export-button','import-button','demo-button'])q(id).disabled=ext;
+ };
+ new MutationObserver(external).observe(q('multi-cursor-label'),{attributes:true,attributeFilter:['hidden']});external();
+ new MutationObserver(()=>{if(!q('device-preview').hidden){select('preview');if(!q('show-preview'))q('menu').insertAdjacentHTML('beforeend',button('preview','input','Preview'))}else {if(tool==='preview')select(null);q('show-preview')?.remove()}}).observe(q('device-preview'),{attributes:true,attributeFilter:['hidden']});
+ for(let id of ['research-lenses','advanced'])q(id).addEventListener('toggle',()=>{if(!q(id).open&&!q(id).parentElement.hidden)select('explore')});
+ document.body.classList.add('in-lab');
+ const redraw=()=>window.dispatchEvent(new Event('lab:resize'));redraw();
+ new ResizeObserver(redraw).observe(q('curve'));
+ for(const id of ['pacer-rate','multi-cursor']){
+ const fill=()=>{let t=q(id);t.style.setProperty('--pct',(100*(+t.value-Number(t.min))/Math.max(1,t.max-t.min))+'%')};
+ q(id).addEventListener('input',fill);fill();new MutationObserver(fill).observe(q(id),{attributeFilter:['max']});
+ }
+ 
+})();
+(() => {
+  const c=document.getElementById('night'),ctx=c.getContext('2d');let resize;
+  function paint(){
+    const w=innerWidth,h=innerHeight,d=Math.min(2,devicePixelRatio||1);c.width=w*d;c.height=h*d;
+    ctx.setTransform(d,0,0,d,0,0);let seed=4104;
+    const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+    const glow=(x,y,r,clr,a)=>{const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+clr+','+a+')');g.addColorStop(1,'rgba('+clr+',0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)};
+    ctx.globalCompositeOperation='lighter';
+    const band=x=>h*(.69-.42*x+.07*Math.sin(7*x-.9));
+    for(let j=0;j<148;j++){let t=rand()*1.2-.1;glow(w*t,band(t)+h*(rand()-.5)*.31,(.055+rand()*.22)*h,t<.48?'122,92,198':'66,126,201',.004+rand()*.017)}
+    for(let j=0;j<1200;j++){
+      const x=w*rand(),y=h*rand(),p=rand()**8;
+      if(p>.77)glow(x,y,5+10*p,'139,169,238',p*.135);
+      ctx.fillStyle='rgba(196,206,246,'+(.07+p*.52)+')';ctx.beginPath();ctx.arc(x,y,.18+p*.8,0,2*Math.PI);ctx.fill()
+    }
+    for(let j=0;j<46;j++){
+      const a=rand()*1.6-.8;ctx.beginPath();
+      ctx.moveTo(-.25*w,h*(1+a*.6));ctx.bezierCurveTo(.15*w,h*(.03+a*.45),.88*w,h*(1.05+a*.28),1.15*w,h*(-.32+a*.24));
+      ctx.strokeStyle=j%4?'rgba(117,139,245,.033)':'rgba(174,136,239,.045)';ctx.lineWidth=.3+rand()*.9;ctx.stroke()
+    }
+    for(let side of [0,1]){
+      ctx.save();
+      if(side){ctx.translate(w,h);ctx.rotate(Math.PI)}
+      const radius=Math.min(h,w*.74), pivot=h*.61;
+      for(let i=0;i<14800;i++){
+        const t=rand()*2-1, k=rand(),b=Math.floor(k*5),phase=(k*5-b)*Math.PI*2;
+        const x=-.16*radius+radius*(.5*t*t+.10*Math.cos(t*2.7+.28*b)+(.038+.02*b)*Math.sin(phase+t*(3+b*.26))+.04*(rand()+rand()-1));
+        const y=pivot+radius*(.64*t+.10*Math.sin(phase+t*2.7+b));
+        const alpha=rand()**5*(side?.44:.36);
+        const clr=b===3?'245,185,145':side?'110,189,235':'175,153,255';
+        ctx.fillStyle='rgba('+clr+','+alpha+')';ctx.fillRect(x,y,rand()*1.6+.2,1);
+        if(i%33===0)glow(x,y,radius*(.006+.045*rand()),clr,.022)
+      }
+      ctx.restore()
+    }
+    ctx.globalCompositeOperation='source-over';
+    glow(w*.5,h*.49,w*.45,'5,9,23',.59)
+  }
+  paint();addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(paint,120)})
+})();
+</script>
+
   </body>
 </html>

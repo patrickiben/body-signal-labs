@@ -19,7 +19,7 @@ This matrix describes executable behavior after the multivariate restoration, no
 | Actual RR pNN50 / SD1 / SD2 | Recording research tool | Requires independently supplied interval series |
 | LF/HF / respiratory spectral concentration | Unavailable | Requires a suitable interval-timestamp series and defensible spectral processing; the short original shortcut is not restored |
 | Respiratory–cardiac amplitude/RSA claim | Unavailable as a measured physiological quantity | Lead–lag association remains available; no invented respiration or measured-RSA claim |
-| Apple Watch / Hume daily context | Retained in Signal Lab | Context remains distinct from current live feature frames |
+| Manual and imported daily context | Retained in Replay | Context remains distinct from current live feature frames |
 | Original OSC listener | Not restored | Mac bridge supplies supported BLE routes; Mind Monitor CSV import remains available |
 
 Work and Rest share the multivariate model and differ in interaction: continuous monitoring with an optional sustained cue, versus breathing guidance, a within-session settling trend, and a hands-off view of the session as a lensed lattice of 10-second moments, with only Record (save the session file) and Leave at the edge. No task-management features are introduced.

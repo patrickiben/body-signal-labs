@@ -35,7 +35,8 @@ async function open(options = {}) {
   page.on('request', request => { if (/^https?:/.test(request.url())) external.push(request.url()); });
   await page.goto(url);
   await page.waitForFunction(() => window.TelemetryResearchPanel && window.TelemetryResearch);
-  await page.locator('#research-lenses summary').click();
+  await page.locator('#show-explore').click();
+  await page.locator('[data-child=research]').click();
   await load(page);
   return { page, close: () => context.close() };
 }

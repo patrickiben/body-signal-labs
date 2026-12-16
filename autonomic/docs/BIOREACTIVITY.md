@@ -20,6 +20,6 @@ Move the pointer, tap or press Tab to reveal the toolbar. Press Esc to leave Res
 
 1. Open **Signals** and check the source and baseline. Expand **Signal details** to see the available measurements.
 2. Choose **Export session**. Keep personal exports private.
-3. In [Signal Lab](../Autonomic_Telemetry_Signal_Lab.html), find **Autonomic response**, choose **Open session** and move the slider.
+3. In [Replay](../Autonomic_Telemetry_Signal_Lab.html), find **Reactivity**, choose **Open session** and move the slider.
 
 Read [Methods](METHODS.md) for the baseline, input checks and time window.

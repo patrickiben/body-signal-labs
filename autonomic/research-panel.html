@@ -143,8 +143,7 @@
       Open a JSON array, or an object with <code>rr_intervals_ms</code>,
       containing a consecutive sequence of independently supplied RR intervals
       in milliseconds. An artifact-corrected sequence is required for
-      interpretation. The app does not create beat intervals from Hume heart
-      rate or raw Muse PPG.
+      interpretation. Heart rate summaries and raw optical samples cannot substitute for an RR interval file.
     </p>
     <button id="research-rr-open" type="button">
       Analyze RR interval file
@@ -472,7 +471,7 @@
             T.parseSession(JSON.stringify(session), "json", file.name),
           );
           q("research-status").textContent =
-            "Mind Monitor supplied ratios opened in the Lab. Missing heart, variability, and breathing data remain missing.";
+            "Mind Monitor supplied ratios opened in Replay. Missing heart, variability, and breathing data remain missing.";
         }
       } catch (error) {
         q("research-status").textContent = error.message;

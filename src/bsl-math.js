@@ -1,5 +1,5 @@
 /**
- * Autonomic Telemetry — mathematical engine for heart, breathing and sensor signals
+ * Autonomic — mathematical engine for heart, breathing and sensor signals
  *
  * Implements:
  * 1. Spatial and topological metrics of physiological state manifolds:

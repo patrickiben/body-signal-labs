@@ -1,6 +1,6 @@
 /* bio.js: the sensors, the features and the inference, with no pictures in it.
    Real sensors, the demo and a session replay all end in the same readings. The page labels the source separately.
-   The index comes from Autonomic Telemetry's own engine, multivariate-1, unchanged (src/vendor/autonomic). */
+   The index comes from Autonomic's own engine, multivariate-1, unchanged (src/vendor/autonomic). */
 (function (global) {
   'use strict';
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);

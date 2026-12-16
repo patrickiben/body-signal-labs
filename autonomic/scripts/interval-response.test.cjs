@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..');
 assert.equal(fs.realpathSync(__filename),path.join(root,'scripts','interval-response.test.cjs'));
 const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 const files=['research-math.js','multivariate-engine.js','arousal-index.js','interval-response.js'];
-const pins=['873b561e9a6c291b4268240c786b3e0297e29745a5bfed3dc3c41db9f5bd39ab','9376ef8fc1ab40e9ddc73d45e1265362895ee2b43c5cdc5e7c71189eeb48ae4a','f57dd49b5da0bbbc1089773eb47f643f25c3bd90d414ac1f9418d21318b2aaf8'];
+const pins=['f78ad7e8cd9d99d09ef59636ea3988dbcf89df0ef150a4cc805a9332b7d9458e','9376ef8fc1ab40e9ddc73d45e1265362895ee2b43c5cdc5e7c71189eeb48ae4a','f57dd49b5da0bbbc1089773eb47f643f25c3bd90d414ac1f9418d21318b2aaf8'];
 const inputs=files.map(f=>sha(path.join(root,f)));
 assert.deepEqual(inputs.slice(0,3),pins);
 console.log(JSON.stringify({argv:process.argv,cwd:process.cwd(),entry:sha(__filename),inputs,node:process.version}));

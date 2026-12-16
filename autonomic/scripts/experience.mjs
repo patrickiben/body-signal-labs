@@ -886,7 +886,7 @@ try {
       assert.equal(await page.locator("#rest-record").isDisabled(), true);
       assert.match(await page.locator("#rest-record").innerText(), /Nothing recorded yet/i);
       assert.match(await page.locator("#scene-caption").textContent(), /ambient lattice/i);
-      assert.match(await page.locator("#field").getAttribute("aria-label"), /No current arousal estimate is encoded/);
+      assert.match(await page.locator("#field").getAttribute("aria-label"), /^No reading available[.]/);
       await close();
     },
   );

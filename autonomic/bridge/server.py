@@ -431,7 +431,7 @@ def main():
     addresses = ["127.0.0.1"] if args.host == "127.0.0.1" else local_addresses()
     phone_address = next((address for address in addresses if address != "127.0.0.1" and args.host in ("0.0.0.0", address)), None)
     server.phone_url = f"http://{phone_address}:{port}/{token}/" if phone_address else ""
-    print("\nAutonomic Telemetry · local iPhone bridge", flush=True)
+    print("\nAutonomic · local iPhone bridge", flush=True)
     print("SYNTHETIC TEST — no wearable data" if args.simulate else "Ready · Bluetooth starts only when you choose Scan / Connect.", flush=True)
     print("Keep this Mac awake. Open a private link below on your iPhone on the same trusted Wi-Fi.", flush=True)
     for address in addresses:

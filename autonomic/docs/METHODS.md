@@ -1,10 +1,10 @@
 # How the reading is calculated
 
-Work, Rest and the **Autonomic response** panel in Signal Lab use the same selection rules. The 0–100 reading is an experimental personal estimate. It cannot tell you how you feel or diagnose a medical condition.
+Work, Rest and the **Reactivity** panel in Replay use the same selection rules. The 0–100 reading is an experimental personal estimate. It cannot tell you how you feel or diagnose a medical condition.
 
 ## Optical pulse with optional EEG
 
-The labeled demo uses a synthetic baseline and generated signals. For a wearable, Muse optical features with motion data select the optical calculation. A held or expired optical signal cannot silently switch to a heart-rate-only score. Pulse variability requires agreement across optical channels. If Hume supplies heart rate, its fresh reading must agree with the Muse rate to within the larger of 8 beats/min and 15% of the optical rate. The calculation uses the optical rate.
+The labeled demo uses a synthetic baseline and generated signals. For a wearable, Muse optical features with motion data select the optical calculation. A held or expired optical signal cannot silently switch to a heart-rate-only score. Pulse variability requires agreement across optical channels. If Hume supplies heart rate, its fresh reading must agree with the Muse rate to within the larger of 8 beats/min and 15% of the reported heart rate. The calculation uses the optical rate.
 
 [Pulse projection](../arousal-index.js) fits the full two-minute baseline and each half separately. Each feature has a median center, a scale equal to the larger of 1.4826 times its median absolute deviation and a fixed floor, and a quiet band set by the nearest-rank 90th percentile of absolute deviations. Floors are 3 beats/min for rate, 5 ms each for pulse RMSSD and SDNN, and 0.15 for EEG beta/alpha.
 
@@ -111,7 +111,7 @@ See [Reading the light](BIOREACTIVITY.md) for the orbit, ten-second layers, brea
 
 ## Replay, references, and privacy
 
-**Export session** downloads accepted feature frames, their browser observation times, provenance, model version, and an explicit imported-reference seed when applicable. The first 20,000 frames per live/demo recording context are held in memory; reaching that limit stops recording with a visible notice while live analysis continues. No automatic file or cloud save occurs. Signal Lab’s **Autonomic response → Open session** replays these frames through the identical engine at their original feature and observation timestamps, preserving delivery-age quality decisions. Its cursor cannot train on future observations. The existing normalized recording format maps supplied features into the same engine with explicit source/quality labels. The older three-signal directional score and separate recording research lenses remain available as comparison tools.
+**Export session** downloads accepted feature frames, their browser observation times, provenance, model version, and an explicit imported-reference seed when applicable. The first 20,000 frames per live/demo recording context are held in memory; reaching that limit stops recording with a visible notice while live analysis continues. No automatic file or cloud save occurs. Replay’s **Reactivity → Open session** replays these frames through the identical engine at their original feature and observation timestamps, preserving delivery-age quality decisions. Its cursor cannot train on future observations. The existing normalized recording format maps supplied features into the same engine with explicit source/quality labels. The older three-signal directional score and separate recording research lenses remain available as comparison tools.
 
 On supported multivariate profiles, **Save baseline** and **Load baseline** provide explicit local reference files. Imports validate model version, synthetic/personal provenance, feature profile, means/scales, correlation matrix, and source labels. An imported reference never restores a live score; fresh matching-source data are required. A synthetic reference cannot seed a personal session.
 

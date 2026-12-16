@@ -269,7 +269,7 @@ try {
         return {
           firstExcluded,
           path: document
-            .querySelector('#timeline path[stroke="#8bd5c5"]')
+            .querySelector('#timeline .track-block path.trace-data')
             .getAttribute("d"),
           noveltyAfterGap: T.getState().derived[150].novelty,
         };
@@ -448,6 +448,7 @@ try {
   await check(
     "Health context chooses newest timestamps and preserves device sources without changing the model",
     async () => {
+      await page.locator("#show-daily").click();
       const xml = `<?xml version="1.0"?><HealthData>
       <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" sourceName="Apple Watch" unit="ms" value="78" startDate="2026-10-20 08:00:00 -0400"/>
       <Record type="HKQuantityTypeIdentifierHeartRateVariabilitySDNN" sourceName="Apple Watch" unit="ms" value="12" startDate="2026-10-19 08:00:00 -0400"/>
@@ -491,7 +492,13 @@ try {
       assert.match(stored, /Hume/);
       assert.match(stored, /Apple Watch/);
       assert.match(result.text, /SDNN/);
-      assert.match(result.text, /Hume/);
+      assert.deepEqual(await page.locator("#context-source option").allTextContents(), ["Apple Watch", "Hume"]);
+      assert.equal(await page.locator("#context-source").inputValue(),"Hume");
+      await page.locator("#context-source").selectOption("Apple Watch");
+      assert.match(await page.locator("#context-body").innerText(), /78[.]0/);
+      assert.equal(await page.evaluate(()=>Telemetry.getExport().context.selectedSource),"Apple Watch");
+      await page.evaluate(text => Telemetry.loadHealth(text), xml.replace('10-21','10-15'));
+      assert.equal(await page.locator("#context-source").inputValue(),"Apple Watch");
     },
   );
 
@@ -541,7 +548,7 @@ try {
   );
 
   await check(
-    "Hume entry keeps unspecified HRV and confirmed RMSSD separate, exports context, and clears it",
+    "Daily entry keeps unspecified HRV and confirmed RMSSD separate, exports context, and clears it",
     async () => {
       const fingerprint = () =>
         page.evaluate(() => {
@@ -553,21 +560,22 @@ try {
           });
         });
       const before = await fingerprint();
+      if (!(await page.locator("#view-daily").isVisible())) await page.locator("#show-daily").click();
       const form = page.locator("#hume-form");
       await page
-        .getByRole("button", { name: "Add Hume reading", exact: true })
+        .getByRole("button", { name: "Add reading", exact: true })
         .click();
       await form.locator('[name="date"]').fill("2026-01-01");
       await form.locator('[name="restHR"]').fill("58");
       await form.locator('[name="hrv"]').fill("64");
       await form.locator('[name="resp"]').fill("12");
       await form
-        .getByRole("button", { name: "Keep in this session", exact: true })
+        .getByRole("button", { name: "Save reading", exact: true })
         .click();
       let context = await page.evaluate(
         () => window.Telemetry.getState().context,
       );
-      assert.equal(context.kind, "manual");
+      assert.equal(context.kind, "manual");assert.equal(context.selectedSource, "Unspecified source");assert.ok(context.records.every(r=>r.source==="Unspecified source"));
       assert.equal(
         context.records.find((record) => record.metric === "hrv")?.value,
         64,
@@ -579,20 +587,20 @@ try {
       );
       assert.match(
         await page.locator("#context-body").innerText(),
-        /definition unconfirmed/,
+        /DEFINITION UNCONFIRMED/,
       );
 
       await page
-        .getByRole("button", { name: "Add Hume reading", exact: true })
+        .getByRole("button", { name: "Add reading", exact: true })
         .click();
       await form.locator('[name="date"]').fill("2026-01-02");
-      await form.locator('[name="hrv"]').fill("62");
+      await form.locator('[name="origin"]').fill("  Example Watch  ");await form.locator('[name="hrv"]').fill("62");
       await form.locator('[name="definition"]').selectOption("rmssd");
       await form
-        .getByRole("button", { name: "Keep in this session", exact: true })
+        .getByRole("button", { name: "Save reading", exact: true })
         .click();
       const exported = await page.evaluate(() => window.Telemetry.getExport());
-      context = exported.context;
+      context = exported.context;assert.equal(context.selectedSource,"Example Watch");assert.ok(context.records.every(r=>r.source==="Example Watch"));
       assert.equal(
         context.records.find((record) => record.metric === "rmssd")?.value,
         62,
@@ -622,6 +630,7 @@ try {
       const before = await page.evaluate(() =>
         JSON.stringify(window.Telemetry.getState().derived),
       );
+      await page.locator("#show-pace").click();
       const control = page.locator("#pacer-rate");
       await control.focus();
       assert.equal(
@@ -635,16 +644,16 @@ try {
       await page.waitForFunction(
         () => document.querySelector("#orb").getAttribute("r") === "52",
       );
-      assert.equal(await page.locator("#pacer-toggle").innerText(), "Pause");
+      assert.equal(await page.locator("#pacer-toggle").innerText(), "PAUSE");
       assert.match(
         await page.locator("#pacer-cue").innerText(),
-        /^Breathe (in|out)$/,
+        /^BREATHE (IN|OUT)$/,
       );
       await page.locator("#pacer-toggle").click();
-      assert.equal(await page.locator("#pacer-toggle").innerText(), "Start");
+      assert.equal(await page.locator("#pacer-toggle").innerText(), "START");
       assert.equal(
         await page.locator("#pacer-cue").innerText(),
-        "At your own pace",
+        "PAUSED",
       );
       assert.equal(
         await page.evaluate(() =>
@@ -704,7 +713,7 @@ try {
       const picker = page.locator("#session-file");
       const chosen = page.waitForEvent("filechooser");
       await page
-        .getByRole("button", { name: "Open session", exact: true })
+        .getByRole("button", { name: "Open recording", exact: true })
         .click();
       await chosen;
       await picker.dispatchEvent("cancel");
@@ -767,7 +776,7 @@ try {
     async () => {
       const pending = page.waitForEvent("download");
       await page
-        .getByRole("button", { name: "Export JSON ↓", exact: true })
+        .getByRole("button", { name: "Export JSON", exact: true })
         .click();
       const download = await pending;
       assert.match(download.suggestedFilename(), /SYNTHETIC.*\.json$/);

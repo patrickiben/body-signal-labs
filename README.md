@@ -1,12 +1,12 @@
 # Body Signal Labs
 
-**[Open the home page](https://patrickiben.github.io/body-signal-labs/)** · [Autonomic Telemetry](https://patrickiben.github.io/body-signal-labs/autonomic/Autonomic_Telemetry_Console.html) · [Endless Cockpit](https://patrickiben.github.io/body-signal-labs/endless-cockpit.html) · [Biofeedback Path Cockpit](https://patrickiben.github.io/body-signal-labs/biofeedback-path-cockpit.html) · [Field guide](https://patrickiben.github.io/body-signal-labs/field-guide.html)
+**[Open the home page](https://patrickiben.github.io/body-signal-labs/)** · [Autonomic](https://patrickiben.github.io/body-signal-labs/autonomic/Autonomic_Telemetry_Console.html) · [Endless Cockpit](https://patrickiben.github.io/body-signal-labs/endless-cockpit.html) · [Biofeedback Path Cockpit](https://patrickiben.github.io/body-signal-labs/biofeedback-path-cockpit.html) · [Field guide](https://patrickiben.github.io/body-signal-labs/field-guide.html)
 
 Immersive scenes that follow signals from your body, in the browser. Each page reads a signal from you and says plainly what it measured and what it inferred. No page here is a medical device.
 
-![Autonomic Telemetry during its labeled synthetic demo](docs/autonomic-telemetry.jpg)
+![Autonomic during its labeled synthetic demo](docs/autonomic-telemetry.jpg)
 
-**Autonomic Telemetry** turns changes from a personal baseline into light. In Work, follow a bright point around a galaxy. In Rest, see time as layers of light and try an optional breathing guide. Start with simulated signals or connect a wearable. [Explore the controls and methods](autonomic/).
+**Autonomic** turns changes from a personal baseline into light. In Work, follow a bright point around a galaxy. In Rest, see time as layers of light and try an optional breathing guide. Start with simulated signals or connect a wearable. [Explore the controls and methods](autonomic/).
 
 ![Endless Cockpit on the Autumn Lake lakeside road](docs/new-england-autumn.jpg)
 
@@ -14,7 +14,7 @@ Immersive scenes that follow signals from your body, in the browser. Each page r
 
 ![Biofeedback Path Cockpit with unified scene controls, brainwaves power, and cardiac recovery pacing](docs/biofeedback-brainwaves.jpg)
 
-**Biofeedback Path Cockpit** brings the full nine-scene catalog and on-screen scenebar together with body-driven weather, fog controls, and smart trainer FTMS incline sync. **Watch mode** engages automatically whenever the bike stops moving for 2.5 seconds, tilting the camera skyward to guide cardiac recovery pacing (6 breaths/min) and returning forward as soon as you pedal; resting state also reflects a heart shift: Autonomic Telemetry's engine scoring how far your heart rate and its beat-to-beat variability have moved from your first 2 minutes, from one heart-rate sensor. **Ride mode** uses cadence with natural momentum, optional heart-rate grade-load, and Bluetooth FTMS smart trainer resistance. Or power Ride with **Brainwaves** using Muse S EEG through the local Mac bridge, with personal calibration and visible signal quality without cadence or a heart sensor. **Train mode** turns paced heart-rate variability into a fog-clearing coherence game.
+**Biofeedback Path Cockpit** brings the full nine-scene catalog and on-screen scenebar together with body-driven weather, fog controls, and smart trainer FTMS incline sync. **Watch mode** engages automatically whenever the bike stops moving for 2.5 seconds, tilting the camera skyward to guide cardiac recovery pacing (6 breaths/min) and returning forward as soon as you pedal; resting state also reflects a heart shift: Autonomic's engine scoring how far your heart rate and its beat-to-beat variability have moved from your first 2 minutes, from one heart-rate sensor. **Ride mode** uses cadence with natural momentum, optional heart-rate grade-load, and Bluetooth FTMS smart trainer resistance. Or power Ride with **Brainwaves** using Muse S EEG through the local Mac bridge, with personal calibration and visible signal quality without cadence or a heart sensor. **Train mode** turns paced heart-rate variability into a fog-clearing coherence game.
 
 ### Controls & Shortcuts
 
@@ -45,7 +45,7 @@ python3 -m http.server 8090
 
 For Muse S Brainwaves drive, use the [optional bridge launcher](docs/EEG_SETUP.md), which serves the cockpit and EEG stream from the same private local address. The static page alone does not connect to Muse.
 
-Edit `src/`, then run `python3 build.py`, which inlines everything into the pages. The suite bar links to Autonomic Telemetry in `autonomic/` by a relative path, so the bar works on disk too.
+Edit `src/`, then run `python3 build.py`, which inlines everything into the pages. The suite bar links to Autonomic in `autonomic/` by a relative path, so the bar works on disk too.
 
 ## Read more
 
@@ -58,6 +58,6 @@ Edit `src/`, then run `python3 build.py`, which inlines everything into the page
 
 ## Credit
 
-No outside code is included, apart from Autonomic Telemetry's own engine, which Biofeedback Path Cockpit carries under the same license. The feedback loop follows an idea from [Butterchurn](https://github.com/jberg/butterchurn) (MIT), and the Hume Band's commands follow [j2208-band-tools](https://github.com/brendangooden/j2208-band-tools) (MIT).
+No outside code is included, apart from Autonomic's own engine, which Biofeedback Path Cockpit carries under the same license. The feedback loop follows an idea from [Butterchurn](https://github.com/jberg/butterchurn) (MIT), and the Hume Band's commands follow [j2208-band-tools](https://github.com/brendangooden/j2208-band-tools) (MIT).
 
 MIT license.

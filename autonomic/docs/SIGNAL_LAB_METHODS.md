@@ -1,10 +1,10 @@
-# Advanced Signal Lab methods
+# Replay methods
 
-[Signal Lab](../Autonomic_Telemetry_Signal_Lab.html) now begins its analytical views with **Integrated arousal model**: the same `multivariate-1` engine that drives the main visual. It automatically replays the normalized recording through its cursor, or opens an exact feature export from the main page. Its formula, two-minute fixed profile, zero-reference scale, quality gates, and causal event detector are documented in [Live multivariate methods](METHODS.md). Rewinding replays only the available prefix; future observations cannot train the current result.
+[Replay](../Autonomic_Telemetry_Signal_Lab.html) now begins its analytical views with **Reactivity**: the same `multivariate-1` engine that drives the main visual. It automatically replays the normalized recording through its cursor, or opens an exact feature export from the main page. Its formula, two-minute fixed profile, zero-reference scale, quality gates, and causal event detector are documented in [Live multivariate methods](METHODS.md). Rewinding replays only the available prefix; future observations cannot train the current result.
 
 The remaining sections below document the retained **Directional shift · comparison model**, its normalized recording schema, fixed reference, first-difference novelty, descriptive lenses, markers, JSON export, and retrospective wearable context. That three-signal model is deliberately separate from the integrated headline. Both are experimental; their thresholds are not clinical cutoffs. Raw Bluetooth diagnostics do not silently turn a demo recording into measured data.
 
-The Lab's retained direct-browser Muse diagnostics use the Classic transport and have not been physically verified here. The immersive canvas's Mac bridge separately supports Classic and Athena transport, plus Hume's reported rate; its hardware evidence does not validate this recording model or imply Athena support in the Lab's browser adapter. See [Devices](DEVICES.md).
+The replay view’s retained direct-browser Muse diagnostics use the Classic transport and have not been physically verified here. The immersive canvas's Mac bridge separately supports Classic and Athena transport, plus Hume's reported rate; its hardware evidence does not validate this recording model or imply Athena support in the replay view's browser adapter. See [Devices](DEVICES.md).
 
 The additional **Original research lenses** are documented separately in [Research engine methods](RESEARCH_ENGINE.md): rolling AR(1)/EWMA surprise, regularized multivariate distance, covariance/PCA concentration, sample entropy, signed cross-lags, and RR-only interval metrics. They restore research capabilities with explicit mathematical definitions and input requirements; they are not an unchanged copy of the prototype or clinical measures. The core first-difference novelty below remains distinct from AR prediction-error surprise, and the core HR/RMSSD portrait remains distinct from a PCA lens.
 
@@ -120,21 +120,21 @@ No LF/HF, spectral power, RSA amplitude, critical-transition predictor, or causa
 
 ## 6. Retrospective wearable context
 
-The Lab can import Apple Health `export.xml` as context and accept a dated manual Hume reading. Context cannot seed the reference, fill a missing recording channel, or enter the index. Apple's SDNN is not substituted for RMSSD. An unspecified HRV definition stays unspecified.
+Replay can import Apple Health `export.xml` as context and accept a dated manual reading. Context cannot seed the reference, fill a missing recording channel, or enter the index. Apple's SDNN is not substituted for RMSSD. An unspecified HRV definition stays unspecified.
 
 Health XML is limited to 100 MB. Within each original source name, the latest supported record is selected by timestamp, not by XML order. Supported quantities are resting HR, SDNN, respiratory rate, and oxygen saturation, with unit and value checks. Each metric shows its date; records at least 30 days old receive an age warning. No sleep stage or overnight-recovery estimate is derived. One context snapshot is held at a time.
 
-The live Hume Mac adapter is a different path, providing device-reported current heart rate to the immersive canvas. It does not convert a sparse Health export into a live feed or create the Lab's RMSSD/respiratory features.
+The live Hume Mac adapter is a different path, providing device-reported current heart rate to the immersive canvas. It does not convert a sparse Health export into a live feed or create the replay view's RMSSD/respiratory features.
 
 ## 7. Provenance, export, and privacy
 
-Synthetic examples remain labeled synthetic. User-supplied recordings are not certified measurements. Missing values remain null. JSON export preserves the complete loaded recording, markers, and context, including content that may be sensitive. The Lab's recording and context remain in page memory unless explicitly exported; its reference is not automatically saved.
+Synthetic examples remain labeled synthetic. User-supplied recordings are not certified measurements. Missing values remain null. JSON export preserves the complete loaded recording, markers, and context, including content that may be sensitive. The replay view’s recording and context remain in page memory unless explicitly exported; its reference is not automatically saved.
 
 The bundled eight-minute synthetic example supplies one summary per second. Playback, seeking, and moment presets change the view of that recording; they do not change sample timestamps or acquire real measurements. A software test can verify tested arithmetic or import behavior, not physiological validity.
 
 ## Sources and claim boundaries
 
-- [Billman (2013)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3576706/): cautions about LF/HF interpretation; the Lab omits that ratio.
+- [Billman (2013)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3576706/): cautions about LF/HF interpretation; the replay view omits that ratio.
 - [Laborde, Mosley & Thayer (2017)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5316555/): careful HRV design, analysis, and reporting.
 - [Apple HealthKit SDNN definition](https://developer.apple.com/documentation/healthkit/hkquantitytypeidentifier/heartratevariabilitysdnn).
 

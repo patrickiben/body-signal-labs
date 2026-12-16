@@ -1,4 +1,4 @@
-/* Autonomic Telemetry research calculations. Pure, dependency-free, no storage,
+/* Autonomic research calculations. Pure, dependency-free, no storage,
  * network, fabricated channels, physiological classification, or device decoding.
  * Browser: TelemetryResearch. Node: import this file, then globalThis.TelemetryResearch. */
 (function (root) {

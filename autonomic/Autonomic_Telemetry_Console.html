@@ -12,7 +12,7 @@
       name="description"
       content="A quiet, living space for work and rest. Ambient by default; responsive to your wearable when connected."
     />
-    <title>Autonomic Telemetry</title>
+    <title>Autonomic</title>
     <style>
       :root {
         color-scheme: dark;
@@ -325,7 +325,7 @@
       <canvas id="rest-field" aria-hidden="true" hidden></canvas>
       <div class="vignette"></div>
       <header class="header">
-        <h1 class="brand"><svg class="emblem" viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="18" rx="6" ry="16" transform="rotate(-72 18 18)" stroke="#8de0ff"/><ellipse cx="18" cy="18" rx="6.35" ry="16" transform="rotate(-48 18 18)" stroke="#8de0ff"/><ellipse cx="18" cy="18" rx="6.7" ry="16" transform="rotate(-24 18 18)" stroke="#cec8ff"/><ellipse cx="18" cy="18" rx="7.05" ry="16" transform="rotate(0 18 18)" stroke="#cec8ff"/><ellipse cx="18" cy="18" rx="7.4" ry="16" transform="rotate(24 18 18)" stroke="#cec8ff"/><ellipse cx="18" cy="18" rx="7.75" ry="16" transform="rotate(48 18 18)" stroke="#ffc499"/><ellipse cx="18" cy="18" rx="8.1" ry="16" transform="rotate(72 18 18)" stroke="#ffc499"/></svg><span>Autonomic <b>Telemetry</b></span></h1>
+        <h1 class="brand"><svg class="emblem" viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="18" rx="6" ry="16" transform="rotate(-72 18 18)" stroke="#8de0ff"/><ellipse cx="18" cy="18" rx="6.35" ry="16" transform="rotate(-48 18 18)" stroke="#8de0ff"/><ellipse cx="18" cy="18" rx="6.7" ry="16" transform="rotate(-24 18 18)" stroke="#cec8ff"/><ellipse cx="18" cy="18" rx="7.05" ry="16" transform="rotate(0 18 18)" stroke="#cec8ff"/><ellipse cx="18" cy="18" rx="7.4" ry="16" transform="rotate(24 18 18)" stroke="#cec8ff"/><ellipse cx="18" cy="18" rx="7.75" ry="16" transform="rotate(48 18 18)" stroke="#ffc499"/><ellipse cx="18" cy="18" rx="8.1" ry="16" transform="rotate(72 18 18)" stroke="#ffc499"/></svg><span>Autonomic</span></h1>
         <nav class="hud-actions" aria-label="Session">
           <button class="source-badge" id="source-badge" data-source="ambient" aria-haspopup="dialog"><span class="dot" aria-hidden="true"></span><span id="source-label">Ambient</span></button>
           <button id="demo-button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span id="demo-label">Try a demo</span></button>
@@ -359,7 +359,7 @@
       <div class="dock-wrap">
         <div class="arousal-center">
           <button class="arousal-button" id="arousal-button" aria-haspopup="dialog" aria-controls="arousal-sheet">
-            <span class="arousal-kicker" id="score-model">Inferred arousal</span>
+            <span class="arousal-kicker" id="score-model">Reactivity</span>
             <span class="reference-track" id="arousal-scale" hidden><span id="arousal-position"></span></span>
             <span class="arousal-label" id="arousal-label">Waiting for a signal</span>
             <span class="arousal-number" id="arousal-value">—</span>
@@ -376,7 +376,7 @@
           <i class="dock-divider"></i>
           <button class="mode-action" id="mode-action" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="action-icon" d="M5 17h14c-4-6 1-13-7-13s-3 7-7 13M11 20h2"/></svg><span id="action-name">Cue off</span></button>
           <button id="space-button" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><span>Space</span></button>
-          <button id="lab-button" title="Open Signal Lab in a new window"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14h18M6 14l5-5 3 3 7-8m-6 0h6v6"/></svg><span>Signal Lab</span></button>
+          <button id="lab-button" title="Open recording replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v14h18M6 14l5-5 3 3 7-8m-6 0h6v6"/></svg><span>Replay</span></button>
           <button id="about-button" aria-haspopup="dialog" aria-expanded="false" aria-label="About this space"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.6 2.6q-1.6 1-1.6 2.4m0 3h.01"/></svg><span>Guide</span></button>
         </nav>
       </div>
@@ -401,8 +401,7 @@
         </button>
       </div>
       <div class="connection-note" id="relay-note">
-        On iPhone, open the address shown by your nearby Mac bridge. On a
-        supported computer, Muse can also connect directly.
+        Try the demo without a device or choose a supported input.
       </div>
       <div
         id="phone-pairing"
@@ -430,10 +429,10 @@
           </svg>
         </div>
         <div class="device-info">
-          <strong>Muse S</strong>
-          <p id="muse-detail">Raw EEG, optical pulse &amp; movement</p>
+          <strong>Headband</strong>
+          <p id="muse-detail">Muse S · EEG, pulse &amp; motion</p>
         </div>
-        <button class="pill" id="muse-connect">Connect</button>
+        <button class="pill" id="muse-connect" aria-describedby="muse-detail">Connect</button>
       </div>
       <div class="device-card">
         <div class="device-icon">
@@ -443,10 +442,10 @@
           </svg>
         </div>
         <div class="device-info">
-          <strong>Hume Band</strong>
-          <p id="hume-detail">Reported heart rate · via your Mac</p>
+          <strong>Heart rate</strong>
+          <p id="hume-detail">Hume Band · Mac bridge</p>
         </div>
-        <button class="pill" id="hume-connect">Connect</button>
+        <button class="pill" id="hume-connect" aria-describedby="hume-detail">Connect</button>
       </div>
       <p class="status-message" id="connection-status" role="status"></p>
       <div class="device-results" id="device-results"></div>
@@ -465,10 +464,10 @@
       <p style="margin: 20px 0 0">
         <a
           class="quiet-link"
-          href="../field-guide.html#autonomic-apple-watch"
+          href="../field-guide.html#autonomic-devices"
           target="_blank"
           rel="noopener"
-          >Using Apple Watch? Setup notes ↗</a
+          >Device compatibility ↗</a
         >
       </p>
       <button class="secondary wide" id="sheet-demo">
@@ -602,8 +601,8 @@
     </dialog>
     <dialog class="sheet" id="arousal-sheet" aria-labelledby="arousal-title">
       <div class="sheet-head">
-        <h2 id="arousal-title">Autonomic response</h2>
-        <button class="close" data-close aria-label="Close arousal details">
+        <h2 id="arousal-title">Signals</h2>
+        <button class="close" data-close aria-label="Close reactivity details">
           <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
       </div>
@@ -617,7 +616,7 @@
         <strong>With the breathing guide</strong>
         <p id="guide-heart-text"></p>
       </div>
-      <details class="fold"><summary>Signal details</summary>
+      <details class="fold"><summary>Signal details</summary><p class="sheet-intro">Reactivity shows change from baseline on a 0–100 scale. A dash means no reading. The score cannot identify a feeling or a cause.</p>
         <div id="arousal-components"></div>
       </details>
       <details class="fold" id="analysis-fold"><summary>Signal analysis</summary><div id="live-analysis"></div></details>
@@ -638,7 +637,7 @@
     </dialog>
     <dialog class="sheet" id="about-sheet" aria-labelledby="about-title">
       <div class="sheet-head">
-        <h2 id="about-title">About Autonomic Telemetry</h2>
+        <h2 id="about-title">About</h2>
         <button class="close" data-close aria-label="Close about">
           <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
@@ -651,7 +650,7 @@
         <li><strong>Privacy</strong> · Readings stay on your device or travel over your local network when you use the bridge.</li>
       </ul>
       <p class="guide-links">
-        <a href="Autonomic_Telemetry_Signal_Lab.html" target="_blank" rel="noopener">Signal Lab ↗</a>
+        <a href="Autonomic_Telemetry_Signal_Lab.html" target="_blank" rel="noopener">Replay ↗</a>
         <a href="../offline.html" target="_blank" rel="noopener">Offline Workbench ↗</a>
         <a href="../field-guide.html#autonomic" target="_blank" rel="noopener">Field guide ↗</a>
       </p>
@@ -701,7 +700,7 @@
 
 </style>
 <script>
-/* Autonomic Telemetry research calculations. Pure, dependency-free, no storage,
+/* Autonomic research calculations. Pure, dependency-free, no storage,
  * network, fabricated channels, physiological classification, or device decoding.
  * Browser: TelemetryResearch. Node: import this file, then globalThis.TelemetryResearch. */
 (function (root) {
@@ -3804,8 +3803,8 @@ void main(){
             : "Connect a wearable or try a demo";
 
           $("field").setAttribute("aria-label", ready
-            ? `${synthetic ? "Synthetic demo" : "Experimental personal"} arousal ${Number(a.value.toFixed(1))} of 100. ${a.value > 1 ? "Expanded beyond" : "At"} the baseline orbit. ${a.coverage || ""}.${state.paused ? " Image paused." : ""}`
-            : "Ambient galaxy. No current arousal estimate is encoded.");
+            ? `${synthetic ? "Synthetic demo" : "Experimental personal"} reactivity ${Number(a.value.toFixed(1))} of 100. ${a.value > 1 ? "Expanded beyond" : "At"} the baseline orbit. ${a.coverage || ""}.${state.paused ? " Image paused." : ""}`
+            : "Ambient galaxy. No reading available.");
           if (state.mode === "rest") describeRest(a, ready, synthetic);
           const resting=state.mode==="rest";
           $("action-name").textContent=resting ? "Breathe" : state.elevationCue ? "Cue on" : "Cue off";
@@ -3898,7 +3897,7 @@ void main(){
             ? "Recording full. Export saves the first 20,000 frames. Start a new baseline to record again."
             : "";
           $("arousal-button").setAttribute("aria-label",[
-            "Inferred arousal",ready?Number(a.value.toFixed(1))+" of 100":$("arousal-label").textContent,
+            "Reactivity",ready?Number(a.value.toFixed(1))+" of 100":$("arousal-label").textContent,
             $("arousal-coverage").textContent,"Open signals"
           ].join(". "));
 
@@ -4385,8 +4384,8 @@ void main(){
             : window.qt?.webChannelTransport && location.protocol==="file:"
               ? "Press ⇧⌘B to open the local wearable window. Choose Connect there to scan."
             : navigator.bluetooth && window.isSecureContext
-              ? "Muse can connect directly from this browser. Hume uses your nearby Mac bridge."
-              : "On iPhone, open the address shown by your nearby Mac bridge. On a supported computer, Muse can also connect directly.";
+              ? "Classic headbands support direct pairing. Other listed devices require the Mac bridge."
+              : "Live input requires the Mac bridge in this browser. The demo works without a device.";
           for (const name of ["muse", "hume"]) {
             const d = state.devices[name],
               active = [
@@ -4407,8 +4406,8 @@ void main(){
                 : d.state === "stale"
                   ? "Signal interrupted"
                   : name === "muse"
-                    ? "Raw EEG, optical pulse & movement"
-                    : "Reported heart rate · via your Mac";
+                    ? "Muse S · EEG, pulse & motion"
+                    : "Hume Band · Mac bridge";
           }
           const fresh = Object.values(state.devices).some(deviceFresh);
           $("trace-block").hidden = !fresh && !state.demo;
@@ -5188,8 +5187,8 @@ void main(){
           $("rest-trend").dataset.direction = $("arousal-trend").dataset.direction;
           renderGuide();
           $("field").setAttribute("aria-label", (ready
-            ? `${synthetic ? "Synthetic demo" : "Experimental personal"} arousal ${Number(a.value.toFixed(1))} of 100, shown as warmth and density.`
-            : "No current arousal estimate is encoded.") +
+            ? `${synthetic ? "Synthetic demo" : "Experimental personal"} reactivity ${Number(a.value.toFixed(1))} of 100, shown as warmth and density.`
+            : "No reading available.") +
             ` A lattice of light, one layer for each 10 seconds of this session, newest nearest; ${encoded} of ${tl.list.length} past layers carry an estimate.` + breath);
         }
         function initialTier() {
