@@ -2,11 +2,15 @@
 
 **[Open the home page](https://patrickiben.github.io/body-signal-labs/)** · [Autonomic](https://patrickiben.github.io/body-signal-labs/autonomic/Autonomic_Telemetry_Console.html) · [Endless Cockpit](https://patrickiben.github.io/body-signal-labs/endless-cockpit.html) · [Biofeedback Path Cockpit](https://patrickiben.github.io/body-signal-labs/biofeedback-path-cockpit.html) · [Field guide](https://patrickiben.github.io/body-signal-labs/field-guide.html)
 
-Immersive scenes that follow signals from your body, in the browser. Each page reads a signal from you and says plainly what it measured and what it inferred. No page here is a medical device.
+**A pulse can change the color of a galaxy. A pedal stroke can carry you through an autumn forest.** Three browser experiences turn heart rate, cycling cadence and brain signals into light, movement and weather.
+
+Start with Autonomic’s simulated session, use the pedal button in Endless Cockpit or try a breathing exercise in Biofeedback Path Cockpit. The displays distinguish measurements, estimates and simulations. These are experimental visualizations for personal exploration. No page here is a medical device.
+
+**[Watch the Autonomic tutorial · 29:09](https://youtu.be/dZqz1fkPHvA)** · [Read the field guide](https://patrickiben.github.io/body-signal-labs/field-guide.html#autonomic) · [Inspect signals in the lab](https://patrickiben.github.io/body-signal-labs/autonomic/Autonomic_Telemetry_Signal_Lab.html)
 
 ![Autonomic during its labeled synthetic demo](docs/autonomic-telemetry.jpg)
 
-**Autonomic** turns changes from a personal baseline into light. In Work, follow a bright point around a galaxy. In Rest, see time as layers of light and try an optional breathing guide. Start with simulated signals or connect a wearable. [Explore the controls and methods](autonomic/). [Watch the Autonomic tutorial on YouTube (29:09)](https://youtu.be/dZqz1fkPHvA).
+**Autonomic** turns changes from a personal baseline into light. In Work, follow a bright point around a galaxy. In Rest, see time as layers of light and try an optional breathing guide. Start with simulated signals or connect a wearable. [Explore the controls and methods](autonomic/).
 
 ![Endless Cockpit on the Autumn Lake lakeside road](docs/new-england-autumn.jpg)
 
