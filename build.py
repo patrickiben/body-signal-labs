@@ -46,7 +46,7 @@ def script(*names):
 def page(out, title, description, scripts, theme="#101525", extra_css="", base=("family.js", "chrome.js", "gl.js")):
     if ONLY and out not in ONLY:
         return
-    css = (SRC / "shell.css").read_text() + (SRC / "family.css").read_text() + extra_css
+    css = (SRC / "base.css").read_text() + "\n" + (SRC / "shell.css").read_text() + (SRC / "family.css").read_text() + extra_css
     html = HEAD.format(title=title, description=description, theme=theme, icon=ICON, css=css)
     html += '<body>\n<main class="scene" id="scene" aria-label="' + title + '">\n'
     html += '<canvas id="stage" role="img" aria-label="' + description + '"></canvas>\n</main>\n'
@@ -59,7 +59,7 @@ def page(out, title, description, scripts, theme="#101525", extra_css="", base=(
 def static(out, src, title, description):
     if ONLY and out not in ONLY:
         return
-    css = (SRC / "shell.css").read_text() + (SRC / "family.css").read_text() + (SRC / "site.css").read_text()
+    css = (SRC / "base.css").read_text() + "\n" + (SRC / "family.css").read_text() + (SRC / "site.css").read_text()
     html = HEAD.format(title=title, description=description, theme="#101525", icon=ICON, css=css)
     html += (SRC / src).read_text()
     html = fill(html)
